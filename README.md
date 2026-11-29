@@ -12,9 +12,9 @@ kết quả, tài liệu, báo cáo, slide) và có `README.md` riêng:
 > Mọi số liệu, biểu đồ, log trong `results/` phải do nhóm **tự chạy thật** bằng script trong kho.
 
 ## Nhóm
-| Vai trò | Thành viên | GitHub | Phụ trách chính |
+| Vai trò | Thành viên | MSSV | Phụ trách chính |
 |---|---|---|---|
-| TV1 (trưởng nhóm) | [điền] | [điền] | Lõi thuật toán, bản tuần tự, kho Git, báo cáo |
+| TV1 (trưởng nhóm) | Lê Thanh Tùng | 20227162 | Lõi thuật toán, bản tuần tự, kho Git, báo cáo |
 | TV2 | [điền] | [điền] | Song song hóa OpenMP |
 | TV3 | [điền] | [điền] | Kiểm thử, benchmark, biểu đồ, README, AI_USAGE |
 
@@ -24,7 +24,7 @@ Nguồn/giấy phép ngoài: [THIRD_PARTY.md](THIRD_PARTY.md) · Quy ước làm
 ## Bắt đầu nhanh
 ```bash
 git clone <url> && cd <tên-kho>
-pip install -r requirements.txt            # chỉ cho các script sinh dữ liệu/vẽ biểu đồ
+pip install -r requirements.txt            
 
 # Bài 1
 cd bai1-dot-product
@@ -56,6 +56,6 @@ docs/                       (dự phòng cho tài liệu dùng chung)
 
 ## Tạo issue/milestone/label trên GitHub
 ```bash
-python3 scripts/setup_github.py --dry-run                    # xem trước
-python3 scripts/setup_github.py --start <YYYY-MM-DD>         # tạo thật (cần gh CLI đã đăng nhập)
+python3 scripts/setup_github.py --dry-run                    
+python3 scripts/setup_github.py --start <YYYY-MM-DD>         
 ```
