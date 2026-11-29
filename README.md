@@ -1,0 +1,61 @@
+# Đồ án nhóm — Lập trình tính toán song song (2026-1)
+
+Kho này gồm **hai phần**, mỗi phần tự đủ (mã tuần tự và song song, test, script chạy thí nghiệm, dữ liệu mẫu,
+kết quả, tài liệu, báo cáo, slide) và có `README.md` riêng:
+
+| Phần | Thư mục | Nội dung | Công nghệ |
+|---|---|---|---|
+| **Bài 1** (A1, bài chung) | [`bai1-dot-product/`](bai1-dot-product/) | Tích vô hướng của 2 vector | C++17 + OpenMP |
+| **Bài 2** (A2, đề riêng) | [`bai2-huffman/`](bai2-huffman/) | Chủ đề 11: nén dữ liệu bằng mã Huffman | C++17 + OpenMP |
+
+> Trạng thái: **khung ban đầu**. Hàm lõi còn là `TODO` (bài 1: nhóm đưa mã đã có vào; bài 2: nhóm tự cài đặt).
+> Mọi số liệu, biểu đồ, log trong `results/` phải do nhóm **tự chạy thật** bằng script trong kho.
+
+## Nhóm
+| Vai trò | Thành viên | GitHub | Phụ trách chính |
+|---|---|---|---|
+| TV1 (trưởng nhóm) | [điền] | [điền] | Lõi thuật toán, bản tuần tự, kho Git, báo cáo |
+| TV2 | [điền] | [điền] | Song song hóa OpenMP |
+| TV3 | [điền] | [điền] | Kiểm thử, benchmark, biểu đồ, README, AI_USAGE |
+
+Chi tiết: [CONTRIBUTIONS.md](CONTRIBUTIONS.md) · Khai báo dùng AI: [AI_USAGE.md](AI_USAGE.md) ·
+Nguồn/giấy phép ngoài: [THIRD_PARTY.md](THIRD_PARTY.md) · Quy ước làm việc: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+## Bắt đầu nhanh
+```bash
+git clone <url> && cd <tên-kho>
+pip install -r requirements.txt            # chỉ cho các script sinh dữ liệu/vẽ biểu đồ
+
+# Bài 1
+cd bai1-dot-product
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+python3 scripts/gen_vectors.py && scripts/run_tests.sh build
+
+# Bài 2
+cd ../bai2-huffman
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+python3 scripts/gen_data.py --samples && scripts/run_tests.sh build
+```
+(Khung chưa cài đặt hàm lõi nên test sẽ báo FAIL cho đến khi nhóm hoàn thành — đó là hành vi mong đợi.)
+
+## Cấu trúc kho
+```
+README.md  AI_USAGE.md  CONTRIBUTIONS.md  THIRD_PARTY.md  CONTRIBUTING.md  LICENSE  requirements.txt
+.github/                    mẫu pull request và issue
+scripts/setup_github.py     tạo label, milestone, issue từ scripts/issues.csv (chạy 1 lần, bởi TV1)
+bai1-dot-product/           src/ tests/ scripts/ data/sample/ results/ docs/ deliverables/ README.md CMakeLists.txt
+bai2-huffman/               src/ tests/ scripts/ data/sample/ results/ docs/ deliverables/ README.md CMakeLists.txt
+docs/                       (dự phòng cho tài liệu dùng chung)
+```
+
+## Quy tắc quan trọng (theo đề)
+- Mỗi thành viên commit bằng **tài khoản riêng**, commit có ý nghĩa và rải đều theo tuần; kho tạo trong 2 tuần đầu.
+- Benchmark chính thức chỉ chạy trên **mã đã đóng băng** (tag `bai1-v1.0` cho bài 1, `v1.0` cho bài 2), một máy cố định, ≥ 3 kích thước dữ liệu (có một cỡ đủ lớn), ≥ 5 lần/cấu hình (median + min–max/IQR/độ lệch chuẩn).
+- Mọi lần dùng AI ghi vào `AI_USAGE.md` ngay sau khi dùng; không dùng AI tạo số liệu/biểu đồ/log/trích dẫn giả.
+- Thư viện, mã, dữ liệu bên ngoài ghi vào `THIRD_PARTY.md` (nguồn, phiên bản, giấy phép).
+
+## Tạo issue/milestone/label trên GitHub
+```bash
+python3 scripts/setup_github.py --dry-run                    # xem trước
+python3 scripts/setup_github.py --start <YYYY-MM-DD>         # tạo thật (cần gh CLI đã đăng nhập)
+```

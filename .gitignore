@@ -1,0 +1,21 @@
+# build
+build/
+build-*/
+cmake-build-*/
+*.o
+# dữ liệu sinh ra (dữ liệu lớn: chỉ commit script sinh, KHÔNG commit file)
+**/data/generated/
+*.huf
+*.dec
+# log tạm của bộ test
+**/tests/logs/
+# IDE / hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
+*.pyc
+# bí mật: tuyệt đối không commit
+.env
+*.key
+*.pem

@@ -1,0 +1,43 @@
+cmake_minimum_required(VERSION 3.16)
+project(huffman_omp LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+# Release: -O3 (không dùng -march=native để dễ tái lập; nếu dùng, ghi rõ trong docs/04_environment.md)
+set(CMAKE_CXX_FLAGS_RELEASE "-O3")
+
+find_package(OpenMP REQUIRED)
+
+# Sanitizer (chỉ để kiểm thử đúng/sai, KHÔNG dùng để đo thời gian): -DSANITIZE=thread | address
+set(SANITIZE "" CACHE STRING "thread | address | (rỗng = tắt)")
+
+add_executable(huffman
+  src/main.cpp
+  src/common/format.cpp
+  src/common/canonical.cpp
+  src/common/decode_table.cpp
+  src/seq/seq_codec.cpp
+  src/par/histogram.cpp
+  src/par/offsets.cpp
+  src/par/encode.cpp
+  src/par/decode.cpp
+  src/par/par_codec.cpp
+)
+target_include_directories(huffman PRIVATE src)
+target_compile_options(huffman PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(huffman PRIVATE OpenMP::OpenMP_CXX)
+
+if(SANITIZE STREQUAL "thread")
+  target_compile_options(huffman PRIVATE -fsanitize=thread -fno-omit-frame-pointer -g)
+  target_link_options(huffman PRIVATE -fsanitize=thread)
+elseif(SANITIZE STREQUAL "address")
+  target_compile_options(huffman PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -g)
+  target_link_options(huffman PRIVATE -fsanitize=address,undefined)
+elseif(NOT SANITIZE STREQUAL "")
+  message(FATAL_ERROR "SANITIZE phải là thread hoặc address")
+endif()

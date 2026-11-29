@@ -1,0 +1,4 @@
+# Chỉ dùng cho scripts/ (sinh dữ liệu, vẽ biểu đồ). Ghi phiên bản thật vào docs/04_environment.md.
+numpy
+pandas
+matplotlib

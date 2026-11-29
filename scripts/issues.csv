@@ -1,0 +1,67 @@
+part,id,member,week,day_from,day_to,content,output,y,reviewer,collab,priority,gate
+bai1,P1-01,TV2,Tuần 1,2,4,"Đưa mã đã có (dot_product, random_generator) vào bai1-dot-product/src/lib: bỏ windows.h, đổi int thành size_t, dùng tham số dòng lệnh thay std::cin; build được bằng CMake trên Linux",src/lib/*.cpp chạy được; build CMake sạch; commit,Y03,TV1,TV3,P0,B1
+bai1,P1-02,TV1,Tuần 1,6,7,"Viết PCAM cho tích vô hướng (docs/01_pcam.md): chia, trao đổi, gộp, gán; điền các điểm cần tự phân tích",docs/01_pcam.md đã chỉnh bởi nhóm,Y01,TV2,,P0,B1
+bai1,P1-03,TV1,Tuần 2,8,9,"Chốt đặc tả biến thể, dung sai sai số, quy tắc đo (docs/02_variants_accuracy.md) và các quyết định ở docs/00_scope.md","docs/00_scope.md, docs/02_variants_accuracy.md đã chốt",Y04,TV3,TV2,P0,B1
+bai1,P1-04,TV2,Tuần 2,5,8,"Rà soát và hoàn thiện các biến thể OpenMP (reduction, simd, block_simd, tùy chọn cộng bù sai số); tránh false sharing; tự giải thích được từng dòng",src/lib/dot_product.cpp + commit,Y03,TV1,,P0,B1
+bai1,P1-05,TV2,Tuần 2,10,11,Khảo sát sơ bộ block size và schedule cho block_simd trên dữ liệu thử; ghi kết luận sơ bộ (chưa phải benchmark chính thức),Ghi chú trong docs/ + CSV thử,Y06,TV3,TV3,P1,B1
+bai1,P1-06,TV3,Tuần 2,9,10,"Hoàn thiện tests/test_dotprod.cpp (thêm biến thể nếu có), chạy scripts/run_tests.sh và lưu log",Log tests PASS trong results/,Y09,TV2,,P0,B1
+bai1,P1-07,TV2,Tuần 2,12,13,Chạy ThreadSanitizer và AddressSanitizer cho bộ test bài 1; ghi lại kết quả (kể cả báo cáo dương tính giả do OpenMP nếu có),Log TSan/ASan trong results/,Y09,TV3,TV3,P0,B1
+bai1,P1-08,TV3,Tuần 1,4,4,"Sinh dữ liệu mẫu nhỏ bằng scripts/gen_vectors.py, commit data/sample (kèm expected.json); đối chiếu đáp án math.fsum",data/sample/* + expected.json,Y09,TV1,,P1,B1
+bai1,P1-09,TV3,Tuần 2,11,12,Chạy benchmark thử nhỏ bằng scripts/run_bench.py để kiểm độ ổn định phép đo; điền docs/03_environment.md (cùng máy với bài 2),docs/03_environment.md + results/pilot*.csv,Y07,TV1,,P0,B1
+bai1,P1-10,TV2,Tuần 2,14,14,"Đóng băng mã bài 1: chạy lại toàn bộ test trên đúng commit, gắn tag bai1-v1.0, ghi commit hash; bàn giao cho TV3 (benchmark chỉ chạy trên tag này)",Tag bai1-v1.0 + commit hash trong docs/03_environment.md,Y03,TV1,TV3,P0,B1
+bai1,P1-11,TV3,Tuần 3,15,16,"Benchmark chính thức trên bai1-v1.0: ≥3 kích thước (có một cỡ đủ lớn), ≥5 lần/cấu hình, các số thread; xuất CSV/JSON và biểu đồ. Chạy khi máy không bận việc khác (không trùng bài 2)","results/bench_*.csv, env.json, figures/",Y05,TV1,TV2,P0,B1
+bai1,P1-12,TV1,Tuần 3,17,20,"Phân tích speedup, efficiency, băng thông hiệu dụng và giới hạn bộ nhớ; viết phần báo cáo bài 1",deliverables/report/ (phần bài 1),Y06,TV2,TV3,P0,B1
+bai1,P1-13,TV1,Tuần 4,22,24,"Soạn slide phần bài 1; đưa nội dung bài 1 vào 2 lần tổng duyệt (T1-16, T2-15): mỗi người giải thích được mọi dòng mã của cả hai bài",deliverables/slides/ (phần bài 1),Y10,TV3,TV2,P1,B1
+bai2,T1-01,TV1,Tuần 1,1,1,Tạo kho Git (GitHub/GitLab) với cấu trúc src/ tests/ scripts/ docs/ data/ results/; mời đủ 3 thành viên; mỗi người cấu hình git user riêng (không dùng chung tài khoản),URL kho; commit đầu có tác giả đúng từng người,Y08,TV3,TV2 / TV3,P0,G0
+bai2,T1-02,TV1,Tuần 1,1,2,"Chốt môi trường và phạm vi: C++17 + OpenMP, compiler, cờ tối ưu; ghi quyết định",docs/00_scope.md,Y07,TV2,TV2,P0,G0
+bai2,T1-03,TV1,Tuần 1,2,4,"Viết thiết kế PCAM cho 4 pha: histogram, dựng cây/canonical code, mã hóa, giải nén",docs/01_pcam.md,Y01,TV2,TV2,P0,G1
+bai2,T1-04,TV1,Tuần 1,3,5,"Chốt định dạng file nén: magic, kích thước gốc (64-bit), chunk size/số chunk, độ dài mã canonical của 256 ký hiệu, bit offset từng chunk (64-bit), độ dài mã tối đa và quy tắc khi vượt, quy tắc xử lý byte biên chunk, kiểm tra header",docs/02_format_spec.md,Y02,TV2,TV2,P0,G1
+bai2,T1-05,TV1,Tuần 1,4,7,"Cài đặt tuần tự: đếm tần suất, dựng cây Huffman, sinh canonical code có giới hạn độ dài mã (package-merge hoặc điều chỉnh heuristic; kiểm bất đẳng thức Kraft)",src/seq/ (phần dựng mã) + commit,Y02,TV3,,P0,G1
+bai2,T1-06,TV1,Tuần 2,8,10,Cài đặt mã hóa và giải mã tuần tự; ghi/đọc file nén theo định dạng đã chốt,src/seq/ encode+decode,Y02,TV3,,P0,G2
+bai2,T1-07,TV1,Tuần 2,10,11,"Xử lý trường hợp biên: file rỗng, 1 byte, chỉ 1 loại ký tự, file nhỏ hơn 1 chunk; header sai/file nén hỏng phải báo lỗi rõ ràng, không crash (Q13)",commit + test case biên + test file nén hỏng (Q13),Y02,TV3,TV3,P0,G2
+bai2,T1-08,TV1,Tuần 2,11,12,"Viết CLI chung compress/decompress với tham số --mode seq|par, --threads, --chunk, --in, --out",src/main.cpp,Y09,TV2,TV2,P0,G2
+bai2,T1-09,TV1,Tuần 2,13,14,Gắn tag v0.1 (bản tuần tự pass bộ test) và bàn giao cho TV2/TV3,git tag v0.1 + ghi bàn giao H03,Y08,TV3,TV2 / TV3,P0,G2
+bai2,T1-10,TV1,Tuần 3,15,20,"Review pull request bản song song của TV2 (xong trước khi đóng băng v1.0): tính đúng, race condition, tài nguyên; ghi comment trên PR",comment trên PR,Y03,TV3,TV2,P0,G3
+bai2,T1-11,TV1,Tuần 3,15,21,"Viết báo cáo: giới thiệu bài toán, thuật toán Huffman, thiết kế PCAM",deliverables/report/01_intro_pcam.md,Y10,TV2,,P1,G3
+bai2,T1-12,TV1,Tuần 4,22,25,"Viết báo cáo: cài đặt tuần tự, định dạng file nén, xử lý trường hợp biên",deliverables/report/02_sequential.md,Y10,TV3,,P1,G4
+bai2,T1-13,TV1,Tuần 4,26,28,"Ghép báo cáo hoàn chỉnh: mục lục, tài liệu tham khảo, nguồn mã/thư viện ngoài và giấy phép",deliverables/Report.docx (hoặc PDF),Y10,TV3,TV2 / TV3,P1,G4
+bai2,T1-14,TV1,Tuần 4,26,28,"Chuẩn bị slide: giới thiệu, PCAM, thiết kế, cài đặt tuần tự",file slide v0,Y10,TV2,,P1,G4
+bai2,T1-15,TV1,Cuối kỳ,29,30,"Rà soát lần cuối và hoàn thiện AI_USAGE.md phần của TV1 (đã cập nhật hằng tuần): công cụ, ngày, mục đích, prompt, phần dùng, kiểm chứng, commit liên quan",AI_USAGE.md,Y12,TV3,,P0,G5
+bai2,T1-16,TV1,Cuối kỳ,29,31,"Chủ trì 2 lần tổng duyệt; kiểm lịch sử Git (mỗi thành viên có commit, không dồn cuối); kiểm gói nộp",biên bản tổng duyệt + checklist Chot_nop,Y08,TV3,TV2 / TV3,P1,G5
+bai2,T1-17,TV1,Tuần 3,15,16,Cài đặt bảng tra giải mã canonical (lookup table) dùng chung cho bản tuần tự và song song; kiểm cho kết quả giống giải mã tuần tự; bàn giao TV2 dùng trong giải nén song song,src/common/decode_table.* + test,Y03,TV2,TV2,P0,G3
+bai2,T2-01,TV2,Tuần 1,1,3,"Nghiên cứu OpenMP cho bài toán: histogram cục bộ vs atomic, prefix sum, thứ tự ghi bit; ghi chú ngắn",docs/03_parallel_notes.md,Y03,TV1,,P0,G0
+bai2,T2-02,TV2,Tuần 1,4,7,Prototype histogram song song hai phương án: atomic và histogram cục bộ rồi reduction,src/par/histogram.cpp,Y03,TV1,,P0,G1
+bai2,T2-03,TV2,Tuần 2,8,10,Hoàn thiện histogram song song; kiểm đúng với bản tuần tự trên dữ liệu phân phối đều và lệch,commit + kết quả kiểm,Y03,TV3,TV3,P0,G2
+bai2,T2-04,TV2,Tuần 2,10,12,Tính kích thước bit từng chunk và prefix sum bit offset (song song),src/par/offsets.cpp,Y03,TV1,,P0,G2
+bai2,T2-05,TV2,Tuần 2,12,14,Mã hóa song song: ghi vào buffer theo bit offset; xử lý byte biên giữa hai chunk (padding hoặc atomic OR) và ghi lại quyết định,src/par/encode.cpp + ghi chú quyết định,Y03,TV1,TV1,P0,G2
+bai2,T2-06,TV2,Tuần 3,15,17,Giải nén song song theo chunk dùng bit offset 64-bit trong header; dùng bảng tra giải mã từ T1-17,src/par/decode.cpp,Y03,TV1,TV1,P0,G3
+bai2,T2-07,TV2,Tuần 3,17,18,"Tham số hóa: số thread, chunk size, schedule static/dynamic; cờ chọn xử lý byte biên (padding mặc định, atomic OR/ghép byte nếu cài thêm)",commit + CLI hỗ trợ tham số,Y03,TV3,TV3,P0,G3
+bai2,T2-08,TV2,Tuần 3,18,19,"Kiểm race condition và rò rỉ: ThreadSanitizer, AddressSanitizer/Valgrind; lưu log","logs/tsan.log, logs/asan.log",Y03,TV1,TV3,P0,G3
+bai2,T2-09,TV2,Tuần 3,19,19,"Gắn tag v0.2 khi bản song song đầy đủ pass Q01–Q12 (đúng, sạch race/rò rỉ); bàn giao TV3 để chạy benchmark thử",tag v0.2 + ghi bàn giao H05,Y03,TV3,TV3,P0,G3
+bai2,T2-10,TV2,Tuần 3,21,21,"Đóng băng mã v1.0: chạy lại Q01–Q13 trên đúng tag, ghi commit hash. Từ đây chỉ sửa lỗi đúng/sai; mọi sửa phải tạo tag v1.0.x và báo TV3 chạy lại các cấu hình bị ảnh hưởng",tag v1.0 + ghi bàn giao H09,Y03,TV1,TV3,P0,G3
+bai2,T2-11,TV2,Tuần 4,22,26,"Viết báo cáo: cài đặt song song, xử lý ranh giới chunk, đồng bộ, bộ nhớ phụ",deliverables/report/03_parallel.md,Y10,TV1,,P1,G4
+bai2,T2-12,TV2,Tuần 4,26,28,"Phân tích speedup/efficiency cùng TV3: phần tuần tự (dựng cây, I/O), giới hạn Amdahl",đoạn phân tích trong báo cáo,Y06,TV1,TV3,P1,G4
+bai2,T2-13,TV2,Tuần 4,26,28,Chuẩn bị slide phần cài đặt song song và kết quả,file slide phần song song,Y10,TV1,,P1,G4
+bai2,T2-14,TV2,Cuối kỳ,29,30,Rà soát lần cuối AI_USAGE.md phần của TV2 (đã cập nhật hằng tuần),AI_USAGE.md,Y12,TV3,,P0,G5
+bai2,T2-15,TV2,Cuối kỳ,29,31,Tổng duyệt; chuẩn bị trả lời câu hỏi từng dòng mã phần song song,biên bản tổng duyệt,Y03,TV1,,P1,G5
+bai2,T2-16,TV2,Tuần 3,20,21,"Tối ưu theo kết quả benchmark thử của TV3: tránh false sharing, buffer theo thread, cân bằng chunk; chạy lại test và TSan/ASan sau mỗi thay đổi",commit + log test/TSan/ASan chạy lại,Y06,TV1,TV3,P1,G3
+bai2,T3-01,TV3,Tuần 1,1,3,Tạo khung AI_USAGE.md và CONTRIBUTIONS.md theo mẫu của đề; thống nhất quy ước commit message,"AI_USAGE.md, CONTRIBUTIONS.md (khung)",Y12,TV1,TV1 / TV2,P0,G0
+bai2,T3-02,TV3,Tuần 1,3,6,"Viết script sinh dữ liệu: văn bản, ngẫu nhiên, lệch mạnh, nhị phân ở 3 mức kích thước cụ thể (gợi ý 10 MB / 100 MB / 1 GB; mức lớn phải vượt xa cache, vừa RAM để tránh swap); thêm ít nhất 1 bộ dữ liệu công khai (ghi nguồn/giấy phép); dữ liệu mẫu nhỏ trong repo","scripts/gen_data.py, data/sample/",Y09,TV2,,P0,G1
+bai2,T3-03,TV3,Tuần 1,5,7,"Dựng khung kiểm thử: script round-trip so SHA-256, danh sách test biên",tests/,Y09,TV1,,P0,G1
+bai2,T3-04,TV3,Tuần 2,8,10,"Hoàn thiện bộ test tự động trên bản tuần tự, gồm Q01–Q06 và Q16–Q18 (offset 64-bit, giới hạn độ dài mã, nhiều chunk size; Q18 chạy lại cho bản song song)",tests/ + log chạy,Y09,TV1,,P0,G2
+bai2,T3-05,TV3,Tuần 2,10,12,"Thêm bộ đo thời gian theo pha: I/O, histogram, dựng cây, mã hóa, giải mã, tổng; xuất CSV",src/timer.hpp + CSV mẫu,Y04,TV2,TV1 / TV2,P0,G2
+bai2,T3-06,TV3,Tuần 2,12,14,"Script chạy benchmark: ≥5 lần mỗi cấu hình, tính median, min-max, IQR/độ lệch chuẩn; lưu env.json","scripts/run_bench.py, results/env.json",Y05,TV1,,P0,G2
+bai2,T3-07,TV3,Tuần 2,13,14,"Ghi môi trường thực nghiệm: CPU, số lõi vật lý/luồng logic (SMT), RAM, OS, compiler, cờ tối ưu, phiên bản thư viện, cách ghim luồng (OMP_PROC_BIND/OMP_PLACES), chế độ CPU governor",docs/04_environment.md,Y07,TV2,,P0,G2
+bai2,T3-08,TV3,Tuần 3,17,18,"Chạy bộ test cho bản song song với 1, 2, 4, 8 thread (sau khi giải nén song song T2-06 xong); báo lỗi cho TV2 qua issue",log test + issue,Y09,TV2,TV2,P0,G3
+bai2,T3-09,TV3,Tuần 3,18,19,"Chạy benchmark thử trên dữ liệu nhỏ/vừa (bản song song đầy đủ) để kiểm tra script, độ ổn định phép đo và tìm điểm nghẽn; gửi kết quả cho TV2 để tối ưu",results/pilot.csv,Y05,TV1,,P0,G3
+bai2,T3-10,TV3,Tuần 4,22,24,"Chạy benchmark chính thức trên mã đóng băng v1.0 (ghi commit hash): bản tuần tự thuần và bản song song (cả 1 thread), ≥3 kích thước (có mức đủ lớn), 4 loại dữ liệu, số thread tăng dần tới số lõi vật lý và luồng logic, ≥5 lần/cấu hình, cùng một máy, ghim luồng",results/*.csv (dữ liệu thật),Y05,TV1,TV2,P0,G4
+bai2,T3-11,TV3,Tuần 4,25,26,"Khảo sát tham số trên v1.0 (chạy sau T3-10, trên cùng máy, không chạy song song với benchmark chính): chunk size, schedule, histogram atomic vs cục bộ, padding vs atomic OR (nếu cài), dữ liệu đều vs lệch",results/params.csv,Y06,TV2,,P0,G4
+bai2,T3-12,TV3,Tuần 3,19,21,"Viết script vẽ biểu đồ speedup, efficiency, throughput, compression ratio từ CSV; thử trên results/pilot.csv",scripts/plot.py + biểu đồ thử từ pilot (biểu đồ cuối xuất ở T3-13),Y11,TV1,,P0,G3
+bai2,T3-13,TV3,Tuần 4,26,28,"Xuất biểu đồ cuối từ CSV chính thức; phân tích kết quả: speedup, efficiency, compression ratio, nhận xét và giới hạn",results/figures/ (bản cuối) + deliverables/report/04_results.md,Y06,TV1,TV2,P1,G4
+bai2,T3-14,TV3,Tuần 4,26,28,"Viết README.md tái lập (build, chạy, sinh dữ liệu, benchmark, vẽ biểu đồ) và slide phần thực nghiệm",README.md + slide thực nghiệm,Y09,TV2,,P1,G4
+bai2,T3-15,TV3,Cuối kỳ,29,30,Rà soát AI_USAGE.md cuối (phần của TV3 và cả nhóm) và hoàn thiện CONTRIBUTIONS.md cho cả nhóm,"AI_USAGE.md, CONTRIBUTIONS.md",Y12,TV1,TV1 / TV2,P0,G5
+bai2,T3-16,TV3,Cuối kỳ,29,31,"Kiểm tái lập từ đầu trên máy sạch: clone, build, chạy test, chạy benchmark nhỏ theo README",log tái lập,Y09,TV1,TV1 / TV2,P0,G5
+bai2,T3-17,TV3,Tuần 1,6,7,"Kiểm AI_USAGE.md cuối tuần 1: mỗi TV đã ghi mọi lần dùng AI trong tuần (công cụ, ngày, mục đích, prompt, phần dùng, kiểm chứng, commit liên quan) và tự commit phần của mình",commit AI_USAGE.md có mục của cả 3 TV trong tuần 1,Y12,TV1,TV1 / TV2,P0,G1
+bai2,T3-18,TV3,Tuần 2,13,14,"Kiểm AI_USAGE.md cuối tuần 2: mỗi TV đã ghi mọi lần dùng AI trong tuần (công cụ, ngày, mục đích, prompt, phần dùng, kiểm chứng, commit liên quan) và tự commit phần của mình",commit AI_USAGE.md có mục của cả 3 TV trong tuần 2,Y12,TV1,TV1 / TV2,P0,G2
+bai2,T3-19,TV3,Tuần 3,20,21,"Kiểm AI_USAGE.md cuối tuần 3: mỗi TV đã ghi mọi lần dùng AI trong tuần (công cụ, ngày, mục đích, prompt, phần dùng, kiểm chứng, commit liên quan) và tự commit phần của mình",commit AI_USAGE.md có mục của cả 3 TV trong tuần 3,Y12,TV1,TV1 / TV2,P0,G3
+bai2,T3-20,TV3,Tuần 4,27,28,"Kiểm AI_USAGE.md cuối tuần 4: mỗi TV đã ghi mọi lần dùng AI trong tuần (công cụ, ngày, mục đích, prompt, phần dùng, kiểm chứng, commit liên quan) và tự commit phần của mình",commit AI_USAGE.md có mục của cả 3 TV trong tuần 4,Y12,TV1,TV1 / TV2,P0,G4
