@@ -5,7 +5,7 @@
 
 | Thành viên | Tài khoản GitHub | Số commit (cập nhật cuối kỳ) | Số PR đã review |
 |---|---|---|---|
-| TV1 — [tên] | [@...] | [điền] | [điền] |
+| TV1 — Lê Thanh Tùng | @lttung-ai | [điền] | [điền] |
 | TV2 — [tên] | [@...] | [điền] | [điền] |
 | TV3 — [tên] | [@...] | [điền] | [điền] |
 
