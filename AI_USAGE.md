@@ -76,6 +76,16 @@
 - Kiểm chứng: Build CMake với GCC 14.2, OpenMP và `-Werror`. Q08 đạt trên dữ liệu rỗng, một byte, phân phối đều và lệch với 1, 2, 4, 8 luồng; đạt khi chạy lại với `OMP_THREAD_LIMIT=3`.
 - Commit liên quan: `test(bai2/omp): đối chiếu histogram tuần tự và song song T2-03`.
 
+### 7
+
+- Thời gian: 05/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-04 (TV2)
+- Tóm tắt yêu cầu: Tính số bit từng chunk, vị trí bit bắt đầu và kiểm lại bằng Q09.
+- Phần đã sử dụng: Tính số bit mỗi chunk bằng OpenMP. Dùng một lượt cộng dồn tuần tự theo đề xuất T2-01 và kiểm tràn 64 bit trong cả `pad` lẫn `pack`.
+- Kiểm chứng: Build CMake với GCC 14.2, OpenMP và `-Werror`. Q08 và Q09 đạt qua năm lần chạy và đạt thêm một lần với `OMP_THREAD_LIMIT=3`. Q09 kiểm ví dụ tính tay, file rỗng, chunk cuối ngắn và các giá trị 32/64 bit biên. CLI cũng build được với `BUILD_TESTING=OFF`.
+- Commit liên quan: `feat(bai2/omp): tính số bit và offset theo chunk T2-04`.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố

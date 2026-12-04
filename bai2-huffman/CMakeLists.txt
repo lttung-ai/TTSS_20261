@@ -28,25 +28,24 @@ add_executable(huffman
   src/par/decode.cpp
   src/par/par_codec.cpp
 )
-target_include_directories(huffman PRIVATE src)
-target_compile_options(huffman PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(huffman PRIVATE OpenMP::OpenMP_CXX)
-
 include(CTest)
 set(huffman_targets huffman)
 if(BUILD_TESTING)
   add_executable(test_histogram tests/unit_histogram.cpp src/par/histogram.cpp src/common/canonical.cpp)
-  target_include_directories(test_histogram PRIVATE src)
-  target_compile_options(test_histogram PRIVATE -Wall -Wextra -Wpedantic)
-  target_link_libraries(test_histogram PRIVATE OpenMP::OpenMP_CXX)
+  add_executable(test_offsets tests/unit_offsets.cpp src/par/offsets.cpp)
   add_test(NAME Q08_histogram COMMAND test_histogram)
-  list(APPEND huffman_targets test_histogram)
+  add_test(NAME Q09_offsets COMMAND test_offsets)
+  list(APPEND huffman_targets test_histogram test_offsets)
 endif()
 
 if(NOT SANITIZE STREQUAL "" AND NOT SANITIZE STREQUAL "thread" AND NOT SANITIZE STREQUAL "address")
   message(FATAL_ERROR "SANITIZE phải là thread hoặc address")
 endif()
 foreach(target IN LISTS huffman_targets)
+  target_include_directories(${target} PRIVATE src)
+  target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+  target_link_libraries(${target} PRIVATE OpenMP::OpenMP_CXX)
+
   if(SANITIZE STREQUAL "thread")
     target_compile_options(${target} PRIVATE -fsanitize=thread -fno-omit-frame-pointer -g)
     target_link_options(${target} PRIVATE -fsanitize=thread)
