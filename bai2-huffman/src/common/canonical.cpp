@@ -3,8 +3,12 @@
 
 namespace huf {
 
-Freq count_frequencies_seq(const uint8_t*, uint64_t) {
-    throw std::runtime_error("count_frequencies_seq: chưa cài đặt");
+Freq count_frequencies_seq(const uint8_t* data, uint64_t n) {
+    Freq counts{};
+    for (uint64_t i = 0; i < n; ++i) {
+        ++counts[data[i]];
+    }
+    return counts;
 }
 
 CodeLens build_code_lengths(const Freq&, int) {
