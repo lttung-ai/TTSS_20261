@@ -1,13 +1,15 @@
 #include "lib/dot_product.h"
+#include <algorithm>
 #include <stdexcept>
 
 namespace dot {
 
-// Mỗi hàm dưới đây là khung: nhóm cài đặt (hoặc đưa mã đã có từ lib/dot_product.cpp vào) rồi xóa dòng throw.
-// Chú ý khi đưa mã cũ vào: bỏ phụ thuộc windows.h; kiểu kích thước dùng size_t thay vì int (n lớn > 2^31).
-
-double dot_product_seq(const double*, const double*, std::size_t) {
-    throw std::runtime_error("dot_product_seq: chưa cài đặt");
+double dot_product_seq(const double* a, const double* b, std::size_t n) {
+    double result = 0.0;
+    for (std::size_t i = 0; i < n; ++i) {
+        result += a[i] * b[i];
+    }
+    return result;
 }
 
 double dotProduct_seq(const std::vector<double>& a, const std::vector<double>& b) {
@@ -15,16 +17,42 @@ double dotProduct_seq(const std::vector<double>& a, const std::vector<double>& b
     return dot_product_seq(a.data(), b.data(), a.size());
 }
 
-double dot_product_omp_reduction(const double*, const double*, std::size_t) {
-    throw std::runtime_error("dot_product_omp_reduction: chưa cài đặt");
+double dot_product_omp_reduction(const double* a, const double* b, std::size_t n) {
+    double result = 0.0;
+    #pragma omp parallel for schedule(static) reduction(+:result)
+    for (std::size_t i = 0; i < n; ++i) {
+        result += a[i] * b[i];
+    }
+    return result;
 }
 
-double dot_product_omp_simd(const double*, const double*, std::size_t) {
-    throw std::runtime_error("dot_product_omp_simd: chưa cài đặt");
+double dot_product_omp_simd(const double* a, const double* b, std::size_t n) {
+    double result = 0.0;
+    #pragma omp parallel for simd schedule(static) reduction(+:result)
+    for (std::size_t i = 0; i < n; ++i) {
+        result += a[i] * b[i];
+    }
+    return result;
 }
 
-double dot_product_omp_block_simd(const double*, const double*, std::size_t, std::size_t) {
-    throw std::runtime_error("dot_product_omp_block_simd: chưa cài đặt");
+double dot_product_omp_block_simd(const double* a, const double* b, std::size_t n, std::size_t block) {
+    constexpr std::size_t default_block = 2048;
+    if (block == 0) block = default_block;
+    const std::size_t num_blocks = n / block + (n % block != 0);
+
+    double result = 0.0;
+    #pragma omp parallel for schedule(static) reduction(+:result)
+    for (std::size_t block_index = 0; block_index < num_blocks; ++block_index) {
+        const std::size_t start = block_index * block;
+        const std::size_t end = start + std::min(block, n - start);
+        double local_sum = 0.0;
+        #pragma omp simd reduction(+:local_sum)
+        for (std::size_t i = start; i < end; ++i) {
+            local_sum += a[i] * b[i];
+        }
+        result += local_sum;
+    }
+    return result;
 }
 
 double dot_product_compensated(const double*, const double*, std::size_t) {
