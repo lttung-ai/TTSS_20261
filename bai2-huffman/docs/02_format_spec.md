@@ -1,8 +1,8 @@
 # 02 — Đặc tả định dạng file nén (`.huf`)
 
 > Chủ sở hữu: TV1. Hạn chốt: ngày 5 (T1-04, bàn giao H01). TV2 và TV3 phải đọc và xác nhận trước khi code.
-> Bản **NHÁP do AI đề xuất** (ghi AI_USAGE.md mục 2). Sau khi cả nhóm chốt, **không đổi tùy tiện**:
-> đổi định dạng kéo theo sửa cả mã hóa lẫn giải nén (rủi ro R01).
+> Bản **NHÁP do AI đề xuất** (ghi AI_USAGE.md mục 2), **đã chốt các quyết định ở mục 7**. Từ khi cả nhóm xác nhận (H01),
+> **không đổi tùy tiện**: đổi định dạng kéo theo sửa cả mã hóa lẫn giải nén (rủi ro R01).
 
 ## 1. Quy ước chung
 - Mọi số nguyên nhiều byte: **little-endian**.
@@ -34,8 +34,9 @@ Chỉ lưu độ dài mã. Gán mã: sắp ký hiệu theo (độ dài tăng, gi
 mã kế = (mã trước + 1), khi sang độ dài lớn hơn thì dịch trái bằng hiệu độ dài. Bộ giải mã dựng lại bảng từ `code_len`.
 
 ## 4. Độ dài mã tối đa và trường hợp suy biến
-- `max_code_len` ≤ **15**. Nếu cây Huffman tự nhiên sâu hơn, phải giới hạn (package-merge, hoặc điều chỉnh độ dài rồi sửa đến khi
-  thỏa bất đẳng thức Kraft). 256 ký hiệu luôn thỏa được với 15 bit.
+- `max_code_len` ≤ **15**. Nếu cây Huffman tự nhiên sâu hơn, phải giới hạn theo cách ở dòng kế tiếp.
+  256 ký hiệu luôn thỏa được với 15 bit.
+- **Cách giới hạn độ dài mã** (phương pháp của bzip2, đơn giản và luôn cho mã đầy): dựng cây; nếu độ sâu lớn nhất > 15 thì với mọi ký hiệu có tần suất f > 0 đặt `f ← 1 + f/2` (chia nguyên) rồi dựng lại cây; lặp đến khi độ sâu ≤ 15. Dùng tần suất đã thu nhỏ **chỉ để tính độ dài mã**; histogram gốc không đổi. Kết quả tất định và luôn thỏa Kraft bằng 1 (khi có ≥ 2 ký hiệu).
 - **Quy tắc phá hòa** khi dựng cây (để mọi cách chạy cho cùng kết quả): ưu tiên nút có tần suất nhỏ hơn; nếu bằng nhau,
   ưu tiên nút có giá trị byte nhỏ nhất trong cây con; nút lá đứng trước nút trong. Bản song song và tuần tự phải dùng đúng quy tắc này.
 - File rỗng: `original_size = 0`, `num_chunks = 0`, mọi `code_len = 0`, `payload_bits = 0`, không có payload.
@@ -56,8 +57,11 @@ mã kế = (mã trước + 1), khi sang độ dài lớn hơn thì dịch trái 
 5. Kích thước payload thực ≥ ceil(`payload_bits`/8); khi giải mã không đọc vượt payload; mã không khớp bảng → lỗi.
 6. Kết thúc: số byte giải ra = `original_size`.
 
-## 7. Câu hỏi nhóm cần chốt (xóa khi đã quyết)
-- [ ] `max_code_len` = 15 có hợp với bảng tra giải mã dự định (2^15 phần tử)?
-- [ ] Có cần `header_crc32` hay chỉ kiểm hợp lệ cấu trúc? (đang đề xuất có)
-- [ ] `flags.bit0 = pack` có cài ở bản đầu hay chỉ `pad`? (đề xuất: `pad` trước, `pack` nếu còn thời gian)
-- [ ] `chunk_size` mặc định 1 MiB — đủ cho 3 kích thước dữ liệu của benchmark?
+## 7. Quyết định đã chốt (do TV1 chọn phương án tốt nhất; TV2, TV3 xác nhận trên pull request)
+
+| # | Câu hỏi | Quyết định | Lý do |
+|---|---|---|---|
+| 1 | `max_code_len` | **15** | Bảng tra giải mã 2^15 phần tử (64 KiB với `uint16_t`) vừa trong cache L2; 256 ký hiệu luôn mã hóa được với 15 bit |
+| 2 | `header_crc32` | **Có** | Phát hiện header hỏng (Q13) ngay từ đầu, chi phí không đáng kể |
+| 3 | Chế độ byte biên | **Cài `pad` trước**; `pack` (atomic OR) chỉ làm nếu còn thời gian, dùng để so sánh ở T3-11 | `pad` không tranh chấp giữa các thread, dễ chứng minh đúng |
+| 4 | `chunk_size` mặc định | **1 MiB** | Header mỗi chunk chỉ 8 byte (~0,0008%). File 100 MB cho ≈ 100 chunk, file 1 GB cho ≈ 1000 chunk (đủ cho 20 luồng); file 10 MB chỉ được ≈ 10 chunk nên cần chunk nhỏ hơn (≤ 128 KiB). Khảo sát lại ở T3-11 |
