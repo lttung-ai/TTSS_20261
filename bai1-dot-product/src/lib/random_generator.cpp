@@ -2,7 +2,6 @@
 
 #include <omp.h>
 
-#include <cstdio>
 #include <fstream>
 #include <iomanip>
 #include <stdexcept>
@@ -22,12 +21,11 @@ std::vector<double> generateRandomVector_parallel(std::size_t n, double lo, doub
     std::vector<double> v(n);
     const std::uint64_t base = splitmix64(seed ^ splitmix64(stream + 0xD1B54A32D192ED03ull));
     const double scale = (hi - lo) * (1.0 / 9007199254740992.0);  // 2^-53
-    const long long nn = static_cast<long long>(n);
-    int th = threads > 0 ? threads : omp_get_max_threads();
+    const int th = threads > 0 ? threads : omp_get_max_threads();
 #pragma omp parallel for num_threads(th) schedule(static)
-    for (long long i = 0; i < nn; ++i) {
-        std::uint64_t r = splitmix64(base + static_cast<std::uint64_t>(i));
-        v[static_cast<std::size_t>(i)] = lo + scale * static_cast<double>(r >> 11);  // 53 bit cao
+    for (std::size_t i = 0; i < n; ++i) {
+        const std::uint64_t r = splitmix64(base + static_cast<std::uint64_t>(i));
+        v[i] = lo + scale * static_cast<double>(r >> 11);  // 53 bit cao
     }
     return v;
 }
@@ -41,12 +39,24 @@ void writeVectorToFile(const std::string& path, const std::vector<double>& v, in
 }
 
 std::vector<double> readVectorFromFile(const std::string& path) {
-    std::ifstream f(path);
+    std::ifstream f(path, std::ios::binary);
     if (!f) throw std::runtime_error("không mở được file đọc: " + path);
+
+    // Bộ ghi của mã cũ thêm BOM UTF-8 ở đầu file.
+    if (f.peek() == 0xEF) {
+        f.get();
+        if (f.get() != 0xBB || f.get() != 0xBF) {
+            throw std::runtime_error("BOM UTF-8 không hợp lệ trong file: " + path);
+        }
+    }
+
     std::vector<double> v;
-    double x;
-    while (f >> x) v.push_back(x);
-    if (!f.eof()) throw std::runtime_error("sai định dạng số trong file: " + path);
+    while (f >> std::ws && !f.eof()) {
+        double x;
+        if (!(f >> x)) throw std::runtime_error("sai định dạng số trong file: " + path);
+        v.push_back(x);
+    }
+    if (f.bad()) throw std::runtime_error("lỗi đọc file: " + path);
     return v;
 }
 

@@ -47,6 +47,16 @@
 
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
+### P1-01
+
+- Thời gian: 05/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: P1-01 (TV2)
+- Tóm tắt yêu cầu: Chuyển mã tích vô hướng vào repo, rà soát và đẩy lên GitHub.
+- Phần đã sử dụng: Chuyển các vòng lặp trong mã cũ `Nhan_VoHuong` sang API hiện có, bổ sung biến thể reduction cho CLI và giữ block mặc định 2048 phần tử. Giữ bộ sinh vector tất định của repo, dùng `std::size_t` và đọc được file có BOM của bộ ghi cũ.
+- Kiểm chứng: Build CMake trên Windows với GCC 14.2 và OpenMP 4.5. Đạt 1211 kiểm thử đơn vị, 64 cấu hình dữ liệu mẫu và 16 cấu hình dữ liệu sinh từ CLI. Kiểm thêm file cũ có BOM, file rỗng, input sai và block lớn hơn chiều dài vector. Cần xác nhận build trên Linux.
+- Commit liên quan: `feat(bai1/omp): chuyển mã tích vô hướng P1-01`.
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
