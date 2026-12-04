@@ -13,7 +13,7 @@ mục có ⚠ **chưa** được script bao phủ — nhóm phải tự bổ sun
 | Q06 | Đủ 256 giá trị byte | TV3 | `run_tests.sh` (`Q06_all256.bin`) |
 | Q07 | song song = tuần tự, 1/2/4/8 thread | TV3 | `run_tests.sh` (round-trip + so sánh `cmp` file nén seq/par) |
 | Q08 | Histogram atomic = cục bộ = tuần tự | TV2 | `ctest --test-dir build -R Q08 --output-on-failure`. So cả 256 bộ đếm trên dữ liệu đều, lệch, rỗng và ít byte với 1, 2, 4, 8 luồng. |
-| Q09 | Bit offset / prefix sum đúng | TV2 | ⚠ cần test đơn vị cho `chunk_bit_sizes`, `exclusive_prefix_sum`; gián tiếp qua round-trip |
+| Q09 | Bit offset / prefix sum đúng | TV2 | `ctest --test-dir build -R Q09 --output-on-failure`. Kiểm `pad` và `pack`, chunk cuối ngắn, offset vượt 32 bit và báo tràn 64 bit. |
 | Q10 | Tất định | TV3 | `run_tests.sh` (chạy lặp 5 lần + so seq/par); bổ sung chạy lặp nhiều số thread |
 | Q11 | ThreadSanitizer sạch | TV2 | Build `-DSANITIZE=thread` rồi `scripts/run_tests.sh build-tsan`; lưu log làm minh chứng |
 | Q12 | AddressSanitizer/Valgrind sạch | TV2 | Build `-DSANITIZE=address` rồi `scripts/run_tests.sh build-asan`; có thể thêm `valgrind` |

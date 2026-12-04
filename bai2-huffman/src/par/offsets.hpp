@@ -5,8 +5,9 @@
 #include <vector>
 
 namespace huf {
-// TODO(TV2): số bit mã của từng chunk (song song). pad=true: làm tròn mỗi chunk lên bội của 8 bit khi tính offset.
+// Tính số bit hữu ích của từng chunk bằng OpenMP. Dữ liệu rỗng cho kết quả rỗng.
 std::vector<uint64_t> chunk_bit_sizes(const uint8_t* data, uint64_t n, uint32_t chunk, const CodeLens& len, int threads);
-// TODO(TV2): offset đầu mỗi chunk (exclusive prefix sum); trả về tổng bit qua `total_bits`.
+// Trả về offset bit đầu từng chunk. Khi pad=true, làm tròn kích thước của mỗi chunk lên bội của 8.
+// total_bits là số bit cần lưu (gồm cả đệm); trường payload_bits của header dùng tổng sizes.
 std::vector<uint64_t> exclusive_prefix_sum(const std::vector<uint64_t>& sizes, bool pad, uint64_t& total_bits);
 } // namespace huf
