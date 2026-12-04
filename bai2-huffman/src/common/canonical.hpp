@@ -13,7 +13,7 @@ struct CanonicalCode {
     std::array<uint32_t, 256> code{};      // mã (căn phải, `len` bit thấp)
 };
 
-// TODO(TV1): đếm tần suất tuần tự (bản tham chiếu để so với histogram song song).
+// Đếm tần suất tuần tự, dùng làm mốc đối chiếu histogram song song.
 Freq count_frequencies_seq(const uint8_t* data, uint64_t n);
 
 // TODO(TV1): dựng độ dài mã từ tần suất, giới hạn <= max_len, tất định (quy tắc phá hòa trong spec).

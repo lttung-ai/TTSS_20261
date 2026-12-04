@@ -66,6 +66,16 @@
 - Rà soát trước khi push: Kiểm tra cách đồng bộ và gộp bộ đếm. Build toàn bộ CLI với `-Werror`. Mỗi cách đếm khớp bộ đếm độc lập qua 660 lượt so sánh trên 22 đầu vào, kèm một ví dụ đếm tay ở mỗi lần chạy.
 - Commit liên quan: `feat(bai2/omp): thử nghiệm histogram song song T2-02`.
 
+### 6
+
+- Thời gian: 05/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-03 (TV2)
+- Tóm tắt yêu cầu: Hoàn thiện đối chiếu hai histogram OpenMP với bản tuần tự của dự án.
+- Phần đã sử dụng: Cài riêng hàm đếm tuần tự để chạy Q08, rồi kiểm đồng thời bản tuần tự và hai cách đếm song song bằng CTest.
+- Kiểm chứng: Build CMake với GCC 14.2, OpenMP và `-Werror`. Q08 đạt trên dữ liệu rỗng, một byte, phân phối đều và lệch với 1, 2, 4, 8 luồng; đạt khi chạy lại với `OMP_THREAD_LIMIT=3`.
+- Commit liên quan: `test(bai2/omp): đối chiếu histogram tuần tự và song song T2-03`.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố

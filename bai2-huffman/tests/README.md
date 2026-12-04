@@ -12,7 +12,7 @@ mục có ⚠ **chưa** được script bao phủ — nhóm phải tự bổ sun
 | Q05 | Nhỏ hơn 1 chunk / không chia hết chunk | TV3 | `run_tests.sh` (`Q05_lt_chunk`, `Q06_not_multiple`, nhiều chunk size) |
 | Q06 | Đủ 256 giá trị byte | TV3 | `run_tests.sh` (`Q06_all256.bin`) |
 | Q07 | song song = tuần tự, 1/2/4/8 thread | TV3 | `run_tests.sh` (round-trip + so sánh `cmp` file nén seq/par) |
-| Q08 | Histogram atomic = cục bộ = tuần tự | TV2 | ⚠ cần test đơn vị (ví dụ chế độ `huffman selftest` hoặc `tests/unit_histogram.cpp`) |
+| Q08 | Histogram atomic = cục bộ = tuần tự | TV2 | `ctest --test-dir build -R Q08 --output-on-failure`. So cả 256 bộ đếm trên dữ liệu đều, lệch, rỗng và ít byte với 1, 2, 4, 8 luồng. |
 | Q09 | Bit offset / prefix sum đúng | TV2 | ⚠ cần test đơn vị cho `chunk_bit_sizes`, `exclusive_prefix_sum`; gián tiếp qua round-trip |
 | Q10 | Tất định | TV3 | `run_tests.sh` (chạy lặp 5 lần + so seq/par); bổ sung chạy lặp nhiều số thread |
 | Q11 | ThreadSanitizer sạch | TV2 | Build `-DSANITIZE=thread` rồi `scripts/run_tests.sh build-tsan`; lưu log làm minh chứng |
