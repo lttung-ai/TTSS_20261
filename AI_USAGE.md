@@ -55,6 +55,17 @@
 - Kiểm chứng trong phiên: Đối chiếu tài liệu OpenMP chính thức, đặc tả file nén và danh sách Q08/Q09/Q11/Q13. Kiểm lại offset và byte đầu ra của ví dụ `pad`/`pack` bằng Python. Điểm cần TV1 xác nhận về giới hạn offset ở chế độ `pad` được ghi trong tài liệu.
 - Commit liên quan: `docs(bai2/omp): hoàn thiện ghi chú T2-01`.
 
+### 5
+
+- Thời gian: 04/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-02 (TV2)
+- Tóm tắt yêu cầu: Thực hiện bản thử nghiệm hai cách đếm tần suất byte bằng OpenMP.
+- Phần đã sử dụng: Mảng đếm chung với cập nhật nguyên tử và mảng đếm riêng của từng luồng rồi cộng lại trong [histogram.cpp](bai2-huffman/src/par/histogram.cpp).
+- Kiểm chứng trong phiên: Build Huffman bằng GCC 14.2 và OpenMP. So sánh từng ô của hai histogram với bộ đếm tham chiếu độc lập trên 6 đầu vào, với số luồng mặc định và các mức 1, 2, 4, 8. Chạy lại với giới hạn 3 luồng để kiểm tra trường hợp OpenMP tạo ít luồng hơn yêu cầu. Đối chiếu với hàm tuần tự của dự án thuộc T2-03.
+- Rà soát trước khi push: Kiểm tra cách đồng bộ và gộp bộ đếm. Build toàn bộ CLI với `-Werror`. Mỗi cách đếm khớp bộ đếm độc lập qua 660 lượt so sánh trên 22 đầu vào, kèm một ví dụ đếm tay ở mỗi lần chạy.
+- Commit liên quan: `feat(bai2/omp): thử nghiệm histogram song song T2-02`.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
