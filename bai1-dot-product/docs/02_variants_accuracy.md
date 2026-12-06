@@ -15,6 +15,7 @@
 
 - `omp` chia vòng lặp theo phần tử và dùng tổng riêng của mỗi luồng. `simd` thêm phép gộp cho các làn SIMD. Cả hai dùng `schedule(static)`.
 - `block_simd` chia theo block, giới hạn block cuối theo số phần tử còn lại và chỉ tạo nhóm đa luồng khi có ít nhất hai block. Mỗi block tính tổng cục bộ rồi gộp qua reduction. Cách này tránh việc các luồng cùng ghi vào các ô liền kề trong một mảng tổng tạm.
+- CLI dùng `static` cho `block_simd` khi không đặt `OMP_SCHEDULE`. Đặt `OMP_SCHEDULE=dynamic,1` để mỗi luồng nhận một block mỗi lần phân việc. Số `1` ở đây tính theo block, còn `--block` tính theo phần tử.
 - Đề xuất để TV1 duyệt: giữ `comp` ngoài phạm vi P1-04. Dùng đáp án cộng bù Neumaier sẵn có để kiểm độ chính xác. Chỉ bổ sung `comp` riêng nếu nhóm cần đo chi phí đổi lấy độ chính xác cao hơn.
 
 ## 2. Độ chính xác (kiểm đúng)

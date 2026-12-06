@@ -67,6 +67,15 @@
 - Kiểm chứng: Build CMake trên Windows với GCC 14.2, OpenMP 4.5 và `-Werror`. Đạt 1241/1241 kiểm thử đơn vị ở mỗi lượt với `OMP_THREAD_LIMIT=16` và `3`. Cả 64 cấu hình CLI đạt `--verify` và khớp đáp án mẫu trong dung sai quy định.
 - Issue liên quan: #4.
 
+### P1-05
+
+- Thời gian: 07/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: P1-05 (TV2)
+- Phần đã sử dụng: Cho `block_simd` đọc lịch từ OpenMP, giữ mặc định CLI là `static` và đổi đồng hồ đo để xử lý các lần chạy ngắn trên Windows. Codex chạy script của repo và đối chiếu các CSV.
+- Kiểm chứng: CMake Release với GCC 14.2/OpenMP và `-Werror`. CSV cuối gồm 72 cấu hình, 1080 mẫu thực đo và tất cả tiến trình đều qua `--verify`. Tính lại median từ CSV thô để đối chiếu với CSV tóm tắt.
+- Issue liên quan: #5.
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
