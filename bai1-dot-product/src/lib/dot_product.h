@@ -21,6 +21,7 @@ double dot_product_omp_simd(const double* a, const double* b, std::size_t n);
 
 // [3] Chia block cho các thread, mỗi block tính tổng riêng (SIMD) rồi gộp.
 //     block = 0: dùng 2048 phần tử mỗi block như mã cũ.
+//     Lịch chia block lấy từ thiết lập runtime của OpenMP (OMP_SCHEDULE).
 double dot_product_omp_block_simd(const double* a, const double* b, std::size_t n, std::size_t block = 0);
 
 // [4] (tùy chọn) Biến thể chính xác hơn: cộng bù (Kahan/Neumaier) hoặc cộng theo cặp (pairwise),

@@ -42,7 +42,7 @@ double dot_product_omp_block_simd(const double* a, const double* b, std::size_t 
 
     double result = 0.0;
     // Các luồng gộp tổng qua reduction. Một block vẫn chạy SIMD trong một luồng.
-    #pragma omp parallel for if(num_blocks > 1) schedule(static) reduction(+:result)
+    #pragma omp parallel for if(num_blocks > 1) schedule(runtime) reduction(+:result)
     for (std::size_t block_index = 0; block_index < num_blocks; ++block_index) {
         const std::size_t start = block_index * block_size;
         const std::size_t end = start + std::min(block_size, n - start);
