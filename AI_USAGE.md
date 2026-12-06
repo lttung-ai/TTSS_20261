@@ -57,6 +57,16 @@
 - Kiểm chứng: Build CMake trên Windows với GCC 14.2 và OpenMP 4.5. Đạt 1211 kiểm thử đơn vị, 64 cấu hình dữ liệu mẫu và 16 cấu hình dữ liệu sinh từ CLI. Kiểm thêm file cũ có BOM, file rỗng, input sai và block lớn hơn chiều dài vector. Cần xác nhận build trên Linux.
 - Commit liên quan: `feat(bai1/omp): chuyển mã tích vô hướng P1-01`.
 
+### P1-04
+
+- Thời gian: 07/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: P1-04 (TV2)
+- Tóm tắt yêu cầu: Rà soát ba biến thể OpenMP, kiểm các trường hợp biên rồi push kết quả.
+- Phần đã sử dụng: Điều chỉnh `block_simd` để chỉ tạo nhóm đa luồng khi có từ hai block. Bổ sung ca kiểm tra phần đuôi và trường hợp số luồng lớn hơn số phần tử. Ghi đề xuất về biến thể tùy chọn `comp` để TV1 duyệt.
+- Kiểm chứng: Build CMake trên Windows với GCC 14.2, OpenMP 4.5 và `-Werror`. Đạt 1241/1241 kiểm thử đơn vị ở mỗi lượt với `OMP_THREAD_LIMIT=16` và `3`. Cả 64 cấu hình CLI đạt `--verify` và khớp đáp án mẫu trong dung sai quy định.
+- Issue liên quan: #4.
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.

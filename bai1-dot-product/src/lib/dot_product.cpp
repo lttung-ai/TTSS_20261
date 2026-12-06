@@ -37,14 +37,15 @@ double dot_product_omp_simd(const double* a, const double* b, std::size_t n) {
 
 double dot_product_omp_block_simd(const double* a, const double* b, std::size_t n, std::size_t block) {
     constexpr std::size_t default_block = 2048;
-    if (block == 0) block = default_block;
-    const std::size_t num_blocks = n / block + (n % block != 0);
+    const std::size_t block_size = block == 0 ? default_block : block;
+    const std::size_t num_blocks = n / block_size + (n % block_size != 0);
 
     double result = 0.0;
-    #pragma omp parallel for schedule(static) reduction(+:result)
+    // Các luồng gộp tổng qua reduction. Một block vẫn chạy SIMD trong một luồng.
+    #pragma omp parallel for if(num_blocks > 1) schedule(static) reduction(+:result)
     for (std::size_t block_index = 0; block_index < num_blocks; ++block_index) {
-        const std::size_t start = block_index * block;
-        const std::size_t end = start + std::min(block, n - start);
+        const std::size_t start = block_index * block_size;
+        const std::size_t end = start + std::min(block_size, n - start);
         double local_sum = 0.0;
         #pragma omp simd reduction(+:local_sum)
         for (std::size_t i = start; i < end; ++i) {

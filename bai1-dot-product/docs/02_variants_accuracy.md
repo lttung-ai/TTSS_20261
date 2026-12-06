@@ -8,8 +8,14 @@
 | `seq` | `dot_product_seq` | Vòng lặp tuần tự thuần, không pragma; **mốc** để tính speedup |
 | `omp` | `dot_product_omp_reduction` | `parallel for reduction(+:sum)` |
 | `simd` | `dot_product_omp_simd` | `parallel for simd reduction(+:sum)` |
-| `block_simd` | `dot_product_omp_block_simd(…, block)` | Chia block, tổng riêng từng block (simd), gộp cuối; `--block 0` = mặc định |
+| `block_simd` | `dot_product_omp_block_simd(…, block)` | Chia block, tính tổng SIMD cho từng block rồi gộp bằng OpenMP reduction. `--block 0` dùng 2048 phần tử. |
 | `comp` | `dot_product_compensated` | (tùy chọn) cộng bù sai số |
+
+### Rà soát P1-04
+
+- `omp` chia vòng lặp theo phần tử và dùng tổng riêng của mỗi luồng. `simd` thêm phép gộp cho các làn SIMD. Cả hai dùng `schedule(static)`.
+- `block_simd` chia theo block, giới hạn block cuối theo số phần tử còn lại và chỉ tạo nhóm đa luồng khi có ít nhất hai block. Mỗi block tính tổng cục bộ rồi gộp qua reduction. Cách này tránh việc các luồng cùng ghi vào các ô liền kề trong một mảng tổng tạm.
+- Đề xuất để TV1 duyệt: giữ `comp` ngoài phạm vi P1-04. Dùng đáp án cộng bù Neumaier sẵn có để kiểm độ chính xác. Chỉ bổ sung `comp` riêng nếu nhóm cần đo chi phí đổi lấy độ chính xác cao hơn.
 
 ## 2. Độ chính xác (kiểm đúng)
 - Cộng dấu phẩy động không có tính kết hợp: song song đổi thứ tự cộng, nên **kết quả có thể khác ở bit cuối** giữa các biến thể và giữa các số thread (đôi khi giữa các lần chạy).
