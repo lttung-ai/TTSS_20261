@@ -6,7 +6,8 @@
 #include <vector>
 
 namespace huf {
-// TODO(TV2): mỗi chunk ghi vào vùng bit riêng theo offset; xử lý byte biên (pad hoặc atomic OR) theo opt.boundary.
+// Mã hóa MSB trước theo offset bit do T2-04 tính ở chế độ pad.
+// Mỗi chunk ghi vào vùng byte riêng, đệm 0 ở cuối. Kết quả thay thế payload khi thành công.
 void encode_chunks(const uint8_t* data, uint64_t n, const Options& opt, const CanonicalCode& cc,
                    const std::vector<uint64_t>& offsets, std::vector<uint8_t>& payload);
 } // namespace huf
