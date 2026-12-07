@@ -86,6 +86,16 @@
 - Kiểm chứng: Build CMake với GCC 14.2, OpenMP và `-Werror`. Q08 và Q09 đạt qua năm lần chạy và đạt thêm một lần với `OMP_THREAD_LIMIT=3`. Q09 kiểm ví dụ tính tay, file rỗng, chunk cuối ngắn và các giá trị 32/64 bit biên. CLI cũng build được với `BUILD_TESTING=OFF`.
 - Commit liên quan: `feat(bai2/omp): tính số bit và offset theo chunk T2-04`.
 
+### T2-05
+
+- Thời gian: 07/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-05 (TV2)
+- Tóm tắt yêu cầu: Cài đặt mã hóa song song theo chunk, đánh giá kết quả rồi push.
+- Phần đã sử dụng: Viết bộ ghi MSB trước cho `pad`, dùng offset của T2-04 để tách vùng ghi, kiểm giới hạn vùng đích và báo lỗi sau khi kết thúc vùng OpenMP.
+- Kiểm chứng: Build Release bằng CMake với GCC 14.2, OpenMP và `-Werror`. Q08, Q09 và T2_05 đều đạt qua 5 lần lặp và khi giới hạn OpenMP còn 3 luồng. Test T2_05 cũng đạt dưới AddressSanitizer với Clang 19.1.7 và libomp trên Windows. Kiểm từng byte, dữ liệu rỗng, chunk cuối ngắn, mã 15 bit và offset sai.
+- Issue liên quan: #35.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
