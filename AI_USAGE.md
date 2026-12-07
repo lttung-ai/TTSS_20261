@@ -76,6 +76,16 @@
 - Kiểm chứng: CMake Release với GCC 14.2/OpenMP và `-Werror`. CSV cuối gồm 72 cấu hình, 1080 mẫu thực đo và tất cả tiến trình đều qua `--verify`. Tính lại median từ CSV thô để đối chiếu với CSV tóm tắt.
 - Issue liên quan: #5.
 
+### P1-07
+
+- Thời gian: 07/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: P1-07 (TV2)
+- Tóm tắt yêu cầu: Hoàn tất kiểm tra ThreadSanitizer và AddressSanitizer cho Bài 1.
+- Phần đã sử dụng: Chuẩn bị máy ảo Debian, chạy TSan và Archer trên bản mã `a7a0d52`, rà soát log ASan đã tạo trên Windows và ghi cách tái lập.
+- Kiểm chứng: Với từng lịch `static` và `dynamic,1`, cả TSan và ASan đều đạt 1.241 kiểm thử đơn vị và 64 cấu hình CLI. TSan chạy với Clang 16.0.6 và Archer trên Debian 12. Kết quả và giới hạn của mỗi lượt được ghi trong [ghi chú P1-07](bai1-dot-product/docs/06_sanitizer_checks.md).
+- Issue liên quan: #7.
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
