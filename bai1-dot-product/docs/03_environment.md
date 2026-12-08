@@ -21,8 +21,14 @@
 | Python + numpy/pandas/matplotlib (cho script) | [điền] |
 | Biến môi trường OpenMP (`OMP_PROC_BIND`, `OMP_PLACES`, `OMP_NUM_THREADS`) | [điền] |
 | Tiến trình nền đã tắt / chế độ hiệu năng | [điền] |
-| Commit/tag của mã khi đo | [điền — phải là `bai1-v1.0`] |
+| Commit/tag của mã khi đo | `bai1-v1.0` (xem mốc bàn giao bên dưới) |
 | Ngày đo | [điền] |
+
+## Mốc bàn giao P1-10
+
+Tag `bai1-v1.0` xác định phiên bản để TV3 chạy benchmark chính thức. Kiểm tra mã commit bằng `git rev-parse 'bai1-v1.0^{commit}'` và dùng `--require-tag bai1-v1.0` khi chạy `scripts/run_bench.py`. Script kiểm tra phiên bản và cây làm việc trước khi đo.
+
+Build `Release` mới trên máy đo. Ghi cấu hình máy và ngày đo vào bảng sau khi thu thập thông tin thực tế. Kết quả kiểm thử đóng băng và số liệu khảo sát P1-05 phục vụ hai việc khác nhau. Số liệu benchmark chính thức do TV3 chạy trên tag đã chốt.
 
 ## Giới hạn đã biết
 - [điền: ví dụ laptop giảm xung khi nóng, số lõi ít, ...]
