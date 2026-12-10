@@ -55,9 +55,9 @@ build/huffman decompress --mode par --threads 8 --in x.huf --out x.dec
 |---|---|---|
 | `--mode seq\|par` | bản tuần tự / song song | `seq` |
 | `--threads N` | số thread OpenMP (chỉ `par`) | số lõi logic |
-| `--chunk BYTES` | kích thước chunk dữ liệu gốc | `1048576` |
-| `--schedule static\|dynamic` | lịch OpenMP | `static` |
-| `--boundary pad\|or` | xử lý byte biên chunk: padding / atomic OR | `pad` |
+| `--chunk BYTES` | kích thước chunk khi nén. Khi giải nén, kích thước lấy từ header. | `1048576` |
+| `--schedule static\|dynamic` | lịch OpenMP cho các pha tính kích thước bit, mã hóa và giải mã theo chunk | `static` |
+| `--boundary pad` | đệm bit 0 để mỗi chunk bắt đầu ở ranh giới byte | `pad` |
 | `--timing-csv FILE` | thêm 1 dòng thời gian theo pha vào FILE | tắt |
 
 Định dạng file nén: [docs/02_format_spec.md](docs/02_format_spec.md).

@@ -1,4 +1,5 @@
 #include "par/offsets.hpp"
+#include "par/schedule.hpp"
 
 #include <cstdint>
 #include <iostream>
@@ -46,6 +47,14 @@ int main() {
         repeated_expected.push_back(15);
 
         expect(huf::chunk_bit_sizes(nullptr, 0, 0, lengths, 0).empty(), "empty input");
+        omp_set_schedule(omp_sched_guided, 3);
+        {
+            huf::ScopedChunkSchedule schedule("dynamic");
+            omp_sched_t selected;
+            int work_size;
+            omp_get_schedule(&selected, &work_size);
+            expect(selected == omp_sched_dynamic && work_size == 1, "dynamic schedule should assign one chunk at a time");
+        }
         for (int threads : {0, 1, 2, 4, 8}) {
             expect(huf::chunk_bit_sizes(mixed.data(), mixed.size(), 2, lengths, threads)
                    == std::vector<uint64_t>{16, 5, 1}, "short final chunk");
@@ -53,6 +62,8 @@ int main() {
                    == std::vector<uint64_t>{22}, "single chunk");
             expect(huf::chunk_bit_sizes(repeated.data(), repeated.size(), 256, lengths, threads)
                    == repeated_expected, "multiple full chunks and one trailing byte");
+            expect(huf::chunk_bit_sizes(repeated.data(), repeated.size(), 256, lengths, threads, "dynamic")
+                   == repeated_expected, "dynamic schedule changed the bit sizes");
         }
         try {
             huf::chunk_bit_sizes(mixed.data(), mixed.size(), 0, lengths, 1);
@@ -60,6 +71,10 @@ int main() {
         } catch (const std::invalid_argument&) {
             // Expected for nonempty input.
         }
+        omp_sched_t restored;
+        int restored_work_size;
+        omp_get_schedule(&restored, &restored_work_size);
+        expect(restored == omp_sched_guided && restored_work_size == 3, "chunk operations changed caller's OpenMP schedule");
 
         check_offsets({}, false, {}, 0, "empty pack layout");
         check_offsets({}, true, {}, 0, "empty padded layout");
