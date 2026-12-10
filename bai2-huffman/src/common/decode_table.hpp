@@ -8,11 +8,11 @@ namespace huf {
 
 struct DecodeTable {
     int max_len = 0;
-    // TODO(TV1): thiết kế (ví dụ bảng 2^max_len phần tử: {ký hiệu, độ dài}) — chỉ đọc khi giải mã song song nên an toàn đa luồng.
+    // Chỉ số là tiền tố max_len bit. Byte cao chứa độ dài mã, byte thấp chứa ký hiệu.
+    // Giá trị 0 đánh dấu một tiền tố không được gán mã.
     std::vector<uint16_t> entries;
 };
 
-// TODO(TV1): dựng bảng từ mã chuẩn tắc.
 DecodeTable build_decode_table(const CanonicalCode& cc);
 
 } // namespace huf
