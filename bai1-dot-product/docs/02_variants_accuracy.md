@@ -34,7 +34,8 @@
 - Benchmark chính thức chạy trên mã đóng băng (tag `bai1-v1.0`), một máy cố định, không chạy ứng dụng khác.
 - Ghi rõ nếu đã bật/tắt `-O3`, `-march=native`, `-ffast-math` (ảnh hưởng thứ tự cộng và kết quả).
 
-## 5. Câu hỏi nhóm cần chốt (xóa khi đã quyết)
-- [ ] Có làm biến thể cộng bù (`comp`) hay chỉ phân tích lý thuyết?
-- [ ] Kích thước n ba mức và mức "đủ lớn" (vừa RAM, vượt xa cache L3)?
-- [ ] Có khảo sát block size (ví dụ 1K, 4K, 16K, 64K phần tử) không?
+## 5. Quyết định đã chốt (09/12/2026)
+- **Biến thể `comp`:** tùy chọn; không nằm trong benchmark chính. Nếu cài thì đo thêm một cấu hình 1 thread để so sánh sai số và thời gian với `seq`; nếu không cài thì phân tích bằng lý thuyết.
+- **Kích thước n:** 10⁶, 10⁷, 10⁸ phần tử (hai vector lần lượt 16 MB, 160 MB, 1,6 GB); mức lớn nhất vừa bộ nhớ của máy đo.
+- **Khảo sát block size:** {1024, 4096, 16384, 65536} phần tử cho `block_simd`; mặc định 4096.
+- **Số thread:** 1, 2, 4, 6, 8, 12, 14, 16, 20 (máy có 14 lõi vật lý, 20 luồng logic; xem docs/03_environment.md).
