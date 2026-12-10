@@ -53,8 +53,10 @@ void decode_chunks(const uint8_t* payload, uint64_t payload_size, const Header& 
         throw std::runtime_error("decode_chunks: phiên bản hoặc cờ định dạng không hợp lệ");
     }
     if (h.original_size == 0) {
-        if (h.num_chunks != 0 || !h.chunk_bit_offset.empty() || h.payload_bits != 0 || payload_size != 0) {
-            throw std::runtime_error("decode_chunks: thông tin chunk hoặc payload của file rỗng không hợp lệ");
+        if (h.num_chunks != 0 || !h.chunk_bit_offset.empty() || h.payload_bits != 0 || payload_size != 0 ||
+            h.max_code_len != 0 || std::any_of(h.code_len.begin(), h.code_len.end(),
+                                              [](uint8_t length) { return length != 0; })) {
+            throw std::runtime_error("decode_chunks: header hoặc payload của file rỗng không hợp lệ");
         }
         out.clear();
         return;
@@ -63,6 +65,7 @@ void decode_chunks(const uint8_t* payload, uint64_t payload_size, const Header& 
     const bool packed = h.flags == 1;
     const uint64_t useful_bytes = h.payload_bits / 8 + (h.payload_bits % 8 != 0);
     if (payload == nullptr || h.payload_bits < h.original_size || payload_size < useful_bytes ||
+        (packed && payload_size != useful_bytes) ||
         payload_size > std::numeric_limits<std::size_t>::max() ||
         (!packed && payload_size > std::numeric_limits<uint64_t>::max() / 8)) {
         throw std::runtime_error("decode_chunks: kích thước payload không hợp lệ");
