@@ -3,7 +3,7 @@
 > Chủ sở hữu: TV1. Hạn: ngày 2 của kế hoạch (T1-02). Cập nhật khi có quyết định mới; ghi ngày và người quyết.
 
 ## Bài toán
-Nén/giải nén dữ liệu bằng mã Huffman (đề chủ đề 11). Bỏ qua bài chung (tích vô hướng 2 vector).
+Nén/giải nén dữ liệu bằng mã Huffman (đề chủ đề 11). Bài chung (tích vô hướng 2 vector).
 
 ## Phạm vi
 - Có: bản tuần tự, bản song song OpenMP, đo thời gian theo pha, benchmark (≥3 kích thước, ≥5 lần/cấu hình), phân tích speedup/efficiency, kiểm thử, báo cáo, slide.
@@ -12,9 +12,9 @@ Nén/giải nén dữ liệu bằng mã Huffman (đề chủ đề 11). Bỏ qua
 ## Quyết định (điền khi chốt)
 | # | Quyết định | Lựa chọn | Ngày | Người quyết | Lý do |
 |---|---|---|---|---|---|
-| D1 | Ngôn ngữ / chuẩn | C++17 | [điền] | [điền] | Theo kế hoạch |
-| D2 | Song song | OpenMP | [điền] | [điền] | Theo kế hoạch |
-| D3 | Compiler + phiên bản | [điền] | | | |
+| D1 | Ngôn ngữ / chuẩn | C++17 | 22/11 | Lê Thanh Tùng | Theo kế hoạch |
+| D2 | Song song | OpenMP | 22/11 | Lê Thanh Tùng | Theo kế hoạch |
+| D3 | Compiler + phiên bản | g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0 | | | |
 | D4 | Cờ tối ưu | `-O3` (không `-march=native` trừ khi ghi rõ) | | | Dễ tái lập |
 | D5 | Cây Huffman | Một cây toàn cục cho cả file | | | Đơn giản; đổi phải sửa format |
 | D6 | Mã chuẩn tắc (canonical) | Có | | | Header gọn, giải mã bằng bảng tra |
