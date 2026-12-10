@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Bộ test tự động (T3-03/T3-04, TV3). Dùng:
-#   scripts/run_tests.sh [build_dir] [--big]
+#   scripts/run_tests.sh [build_dir] [--big] [--seq-only]
 # Kiểm: round-trip SHA-256 (seq và par; 1,2,4,8 thread; nhiều chunk size), trường hợp biên, seq = par (file nén giống nhau),
 #       file nén hỏng (Q13), cây lệch kiểu Fibonacci (Q17), thread > số chunk (Q18), file lớn (Q16, chỉ khi --big).
 # Thoát mã 0 nếu mọi test PASS, 1 nếu có FAIL.
 set -u
 
-BUILD="build"; BIG=0
+BUILD="build"; BIG=0; SEQONLY=0
 for a in "$@"; do
   case "$a" in
     --big) BIG=1 ;;
+    --seq-only) SEQONLY=1 ;;   # chỉ kiểm bản tuần tự (dùng cho tag v0.1, khi bản song song chưa có)
     *) BUILD="$a" ;;
   esac
 done
@@ -72,10 +73,12 @@ for f in "$TMP"/Q*.bin; do
   name="$(basename "$f" .bin)"
   for chunk in 1024 65536 1048576; do
     roundtrip "$f" "$name round-trip" --mode seq --chunk "$chunk"
+    [ "$SEQONLY" = 1 ] && continue
     for th in 1 2 4 8; do
       roundtrip "$f" "$name round-trip" --mode par --threads "$th" --chunk "$chunk"
     done
   done
+  [ "$SEQONLY" = 1 ] && continue
   for sch in static dynamic; do
     roundtrip "$f" "$name schedule" --mode par --threads 4 --chunk 4096 --schedule "$sch"
   done
@@ -83,6 +86,7 @@ done
 
 # ---------- Q07/Q10: file nén của seq và par phải giống nhau (cùng định dạng, cùng quy tắc phá hòa) ----------
 for f in "$TMP"/Q06_text.bin "$TMP"/Q06_not_multiple.bin "$TMP"/Q17_fibonacci.bin; do
+  [ "$SEQONLY" = 1 ] && break
   name="$(basename "$f" .bin)"
   "$BIN" compress --in "$f" --out "$TMP/s.huf" --mode seq --chunk 65536 >>"$LOG" 2>&1
   for th in 1 2 4 8; do
@@ -94,10 +98,11 @@ done
 
 # ---------- Q10: tất định — chạy lặp nhiều lần (cùng cấu hình) cho cùng file nén ----------
 f="$TMP/Q06_text.bin"
-"$BIN" compress --in "$f" --out "$TMP/d0.huf" --mode par --threads 4 --chunk 65536 >>"$LOG" 2>&1
+if [ "$SEQONLY" = 1 ]; then M10="--mode seq"; else M10="--mode par --threads 4"; fi
+"$BIN" compress --in "$f" --out "$TMP/d0.huf" $M10 --chunk 65536 >>"$LOG" 2>&1
 same=1
 for i in 1 2 3 4 5; do
-  "$BIN" compress --in "$f" --out "$TMP/d$i.huf" --mode par --threads 4 --chunk 65536 >>"$LOG" 2>&1
+  "$BIN" compress --in "$f" --out "$TMP/d$i.huf" $M10 --chunk 65536 >>"$LOG" 2>&1
   cmp -s "$TMP/d0.huf" "$TMP/d$i.huf" || same=0
 done
 if [ "$same" = 1 ]; then ok "Q10 chạy lặp 5 lần cho cùng file nén"; else bad "Q10 file nén thay đổi giữa các lần chạy"; fi
@@ -137,7 +142,7 @@ if [ "$BIG" = 1 ]; then
   # dữ liệu ngẫu nhiên nén gần như không giảm => tổng bit nén ≈ 600MB*8 ≈ 4.8e9 > 2^32
   python3 "$ROOT/scripts/gen_data.py" --type random --size 600MB --out "$TMP/big.bin" >>"$LOG" 2>&1
   roundtrip "$TMP/big.bin" "Q16 file 600MB" --mode seq
-  roundtrip "$TMP/big.bin" "Q16 file 600MB" --mode par --threads 4
+  [ "$SEQONLY" = 1 ] || roundtrip "$TMP/big.bin" "Q16 file 600MB" --mode par --threads 4
   rm -f "$TMP/big.bin"
 else
   say "-- Bỏ qua Q16 (dùng --big để chạy)"
