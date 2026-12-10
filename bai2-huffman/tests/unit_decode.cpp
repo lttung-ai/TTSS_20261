@@ -75,6 +75,9 @@ int main() {
         huf::CanonicalCode one;
         one.len[0] = 1;
         const auto single = huf::build_decode_table(one);
+        huf::Header invalid_empty;
+        invalid_empty.code_len = one.len;
+        check_invalid({}, invalid_empty, single, "accepted a code for an empty file");
         const auto one_header = make_header(1, 1, 1, false, {0}, one, single);
         check({0}, one_header, single, {0});
         check_invalid({0x80}, one_header, single, "accepted an unassigned Huffman prefix");
@@ -92,6 +95,7 @@ int main() {
         const auto pack = make_header(5, 2, 7, true, {0, 3, 6}, codes, table);
         check(padded, pad, table, expected);
         check({0x8C}, pack, table, expected);
+        check_invalid({0x8C, 0}, pack, table, "accepted a trailing byte after the packed payload");
         roundtrip_pad(expected, 2, codes);
         Bytes mixed(4099);
         for (std::size_t i = 0; i < mixed.size(); ++i) mixed[i] = 'A' + (i / 7 + i) % 3;
