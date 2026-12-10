@@ -2,6 +2,7 @@
 // Định dạng file nén — xem docs/02_format_spec.md (nguồn chân lý).
 #include <array>
 #include <cstdint>
+#include <cstddef>
 #include <iosfwd>
 #include <vector>
 
@@ -23,8 +24,14 @@ struct Header {
     std::vector<uint64_t> chunk_bit_offset;   // kích thước = num_chunks
 };
 
-// TODO(TV1, T1-04/T1-06): ghi/đọc header theo spec (little-endian, CRC-32).
-// read_header phải ném std::runtime_error với thông điệp rõ ràng khi file hỏng (Q13).
+// Header theo docs/02_format_spec.md (little-endian, có CRC-32). parse_header ném std::runtime_error
+// với thông điệp rõ ràng khi file hỏng (Q13).
+// CRC-32 (đa thức IEEE 0xEDB88320). Kiểm: crc32("123456789") = 0xCBF43926.
+uint32_t crc32(const uint8_t* data, size_t n);
+
+// Số byte cố định đứng trước mảng offset (magic ... code_len[256]).
+constexpr size_t kHeaderFixedBytes = 293;
+
 std::vector<uint8_t> serialize_header(const Header& h);
 // Đọc header từ buf[0..n); trả về số byte header đã dùng. Ném std::runtime_error nếu không hợp lệ.
 size_t parse_header(const uint8_t* buf, size_t n, Header& out);

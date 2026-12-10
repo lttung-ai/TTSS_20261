@@ -24,6 +24,18 @@ mục có ⚠ **chưa** được script bao phủ — nhóm phải tự bổ sun
 | Q17 | Giới hạn độ dài mã (cây Fibonacci) | TV3 | `run_tests.sh` (round-trip `Q17_fibonacci.bin` + kiểm header: độ dài mã ≤ 15) |
 | Q18 | Nhiều chunk size; thread > số chunk | TV3 | `run_tests.sh` (`Q18_few_chunks.bin`, chunk 1024, 8 thread; nhiều chunk size) |
 
+## Test riêng cho header và CRC (T1-04, T1-06)
+`tests/test_format.cpp` kiểm CRC32 (vector chuẩn `123456789` cho 0xCBF43926), vị trí các trường header (max_code_len ở byte 36, độ dài mã từ byte 37), đọc lại đúng các trường, và việc từ chối file hỏng (sai magic, sai version, sửa 1 byte header, sửa CRC, header bị cắt, file rỗng, `num_chunks` quá lớn).
+```bash
+g++ -std=c++17 -O2 -Wall -Wextra -Isrc tests/test_format.cpp src/common/format.cpp -o /tmp/tf && /tmp/tf
+```
+
+## Test riêng cho T1-05 (dựng mã canonical)
+`tests/test_canonical.cpp` kiểm `build_code_lengths` và `assign_canonical`: rỗng, 1–2 ký hiệu, 256 ký hiệu đều, tần suất Fibonacci (cây sâu hơn 15), 50 phân phối ngẫu nhiên (Kraft bằng 1, không mã nào là tiền tố của mã khác, tất định), ví dụ canonical biết trước.
+```bash
+g++ -std=c++17 -O2 -Isrc tests/test_canonical.cpp src/common/canonical.cpp -o /tmp/tc && /tmp/tc
+```
+
 ## Ghi minh chứng
 - Log của mỗi lần chạy: `tests/logs/tests_<thời gian>.log` (thư mục này không commit). Khi chốt kết quả, chép log cần thiết vào
   `results/` (ví dụ `results/tests_v1.0.log`, `results/tsan_v1.0.log`) và ghi đường dẫn vào cột "Minh chứng" của bảng kế hoạch.
