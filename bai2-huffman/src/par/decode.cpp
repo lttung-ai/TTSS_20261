@@ -1,4 +1,5 @@
 #include "par/decode.hpp"
+#include "par/schedule.hpp"
 
 #include <algorithm>
 #include <limits>
@@ -49,6 +50,7 @@ uint64_t decode_chunk(const uint8_t* payload, uint64_t begin, uint64_t end, bool
 
 void decode_chunks(const uint8_t* payload, uint64_t payload_size, const Header& h, const DecodeTable& tab,
                    const Options& opt, std::vector<uint8_t>& out) {
+    ScopedChunkSchedule chunk_schedule(opt.schedule);
     if (h.version != kVersion || h.flags > 1) {
         throw std::runtime_error("decode_chunks: phiên bản hoặc cờ định dạng không hợp lệ");
     }
@@ -100,7 +102,7 @@ void decode_chunks(const uint8_t* payload, uint64_t payload_size, const Header& 
     uint64_t useful_bits = 0;
     bool valid = true;
     const int threads = opt.threads > 0 ? opt.threads : omp_get_max_threads();
-    #pragma omp parallel for if(num_chunks > 1) num_threads(threads) schedule(static) reduction(+:useful_bits) reduction(&&:valid)
+    #pragma omp parallel for if(num_chunks > 1) num_threads(threads) schedule(runtime) reduction(+:useful_bits) reduction(&&:valid)
     for (uint64_t i = 0; i < num_chunks; ++i) {
         const uint64_t start = i * chunk_size;
         const uint64_t count = std::min(chunk_size, h.original_size - start);
