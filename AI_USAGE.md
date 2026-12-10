@@ -123,6 +123,15 @@
 - Kiểm chứng: Đối chiếu SHA-256 của gói mã, mã thoát của từng bộ kiểm thử và log thô. Mỗi bản đạt 4/4 bài CTest và 201/201 ca CLI với cả hai lịch OpenMP, không có chẩn đoán sanitizer. Lệnh tái lập và minh chứng nằm trong [tài liệu kiểm thử](bai2-huffman/tests/README.md#t2-08--tái-lập-kiểm-thử-với-sanitizer).
 - Issue liên quan: #38.
 
+### T2-09
+
+- Thời gian: 11/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-09 (TV2)
+- Phần đã sử dụng: Đối chiếu Q01–Q12, xác minh kết quả trên commit sẽ gắn tag `v0.2` và soạn [bàn giao H05](bai2-huffman/docs/05_handoff_h05.md).
+- Kiểm chứng: Chạy lại 4 bài CTest và 201 ca CLI trên bản clone sạch. Xác minh offset và thêm 40 lượt nén lặp theo số luồng và lịch OpenMP. Đối chiếu SHA trong log TSan/ASan và chạy thử kiểm tra tag của script benchmark.
+- Issue liên quan: #39.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
