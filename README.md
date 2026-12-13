@@ -15,8 +15,8 @@ kết quả, tài liệu, báo cáo, slide) và có `README.md` riêng:
 | Vai trò | Thành viên | MSSV | Phụ trách chính |
 |---|---|---|---|
 | TV1 (trưởng nhóm) | Lê Thanh Tùng | 20227162 | Lõi thuật toán, bản tuần tự, kho Git, báo cáo |
-| TV2 | [điền] | [điền] | Song song hóa OpenMP |
-| TV3 | [điền] | [điền] | Kiểm thử, benchmark, biểu đồ, README, AI_USAGE |
+| TV2 | Dương Thế Tùng | 20227034 | Song song hóa OpenMP |
+| TV3 | Trần Thanh Tùng | 20227165 | Kiểm thử, benchmark, biểu đồ, README, AI_USAGE |
 
 Chi tiết: [CONTRIBUTIONS.md](CONTRIBUTIONS.md) · Khai báo dùng AI: [AI_USAGE.md](AI_USAGE.md) ·
 Nguồn/giấy phép ngoài: [THIRD_PARTY.md](THIRD_PARTY.md) · Quy ước làm việc: [CONTRIBUTING.md](CONTRIBUTING.md)
