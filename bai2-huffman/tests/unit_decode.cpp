@@ -5,6 +5,7 @@
 #include <iostream>
 #include <numeric>
 #include <stdexcept>
+#include <string>
 #include <utility>
 
 namespace {
@@ -27,28 +28,37 @@ huf::Header make_header(uint64_t size, uint32_t chunk, uint64_t bits, bool packe
 }
 
 void check(const Bytes& payload, const huf::Header& h, const huf::DecodeTable& table, const Bytes& expected) {
-    for (int threads : {0, 1, 2, 4, 8}) {
-        huf::Options opt;
-        opt.threads = threads;
-        Bytes output{0xFF};
-        huf::decode_chunks(payload.data(), payload.size(), h, table, opt, output);
-        if (output != expected) throw std::runtime_error("decoded bytes differ from expected input");
+    for (const char* schedule : {"static", "dynamic"}) {
+        for (int threads : {0, 1, 2, 4, 8}) {
+            huf::Options opt;
+            opt.threads = threads;
+            opt.schedule = schedule;
+            Bytes output{0xFF};
+            huf::decode_chunks(payload.data(), payload.size(), h, table, opt, output);
+            if (output != expected) {
+                throw std::runtime_error("decoded bytes differ with schedule=" + opt.schedule +
+                                         " threads=" + std::to_string(threads));
+            }
+        }
     }
 }
 
 void check_invalid(const Bytes& payload, const huf::Header& h, const huf::DecodeTable& table,
                    const char* message) {
-    huf::Options opt;
-    opt.threads = 4;
     const Bytes before{0x5A, 0xC3};
-    Bytes output = before;
-    try {
-        huf::decode_chunks(payload.data(), payload.size(), h, table, opt, output);
-    } catch (const std::runtime_error&) {
-        if (output != before) throw std::runtime_error("invalid input changed output");
-        return;
+    for (const char* schedule : {"static", "dynamic"}) {
+        huf::Options opt;
+        opt.threads = 4;
+        opt.schedule = schedule;
+        Bytes output = before;
+        try {
+            huf::decode_chunks(payload.data(), payload.size(), h, table, opt, output);
+        } catch (const std::runtime_error&) {
+            if (output != before) throw std::runtime_error("invalid input changed output");
+            continue;
+        }
+        throw std::runtime_error(std::string(message) + " with schedule=" + opt.schedule);
     }
-    throw std::runtime_error(message);
 }
 
 void roundtrip_pad(const Bytes& input, uint32_t chunk, const huf::CanonicalCode& codes) {
@@ -109,6 +119,12 @@ int main() {
         wide.len[255] = 15;
         wide.code[255] = 0x7FFF;
         const auto wide_table = huf::build_decode_table(wide);
+        // Mã 0 dài một bit kết thúc mỗi chunk, trong khi bảng tra có độ rộng 15 bit.
+        const auto wide_pad = make_header(4, 2, 24, false, {0, 8}, wide, wide_table);
+        check({0xFC, 0xFF, 0xFE}, wide_pad, wide_table, {6, 0, 255, 0});
+        check_invalid({0xFF, 0xFF, 0xFE}, wide_pad, wide_table,
+                      "completed a padded chunk's code with bits from the next chunk");
+
         auto wide_pack = make_header(3, 1, 23, true, {0, 7, 22}, wide, wide_table);
         check({0xFD, 0xFF, 0xFC}, wide_pack, wide_table, {6, 255, 0});
         wide_pack.chunk_bit_offset[2] = 21;

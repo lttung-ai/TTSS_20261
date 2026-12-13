@@ -74,6 +74,38 @@ export LLVM_SYMBOLIZER_PATH=/usr/bin/llvm-symbolizer-16
 
 Đối chiếu kết quả CTest, mã thoát của bộ CLI và chẩn đoán sanitizer trong log thô. Bộ CLI kiểm lịch `static` và `dynamic`, so sánh file nén tuần tự với song song ở 1, 2, 4 và 8 luồng. TSan dùng Archer để ghi nhận đồng bộ OpenMP. Tùy chọn `ignore_noninstrumented_modules=1` giới hạn kiểm tra đối với truy cập từ thư viện chưa được gắn bộ đo.
 
+## T1-17 — Review tương thích PR #72
+
+Phạm vi kiểm tra là bảng tra của TV1 tại `c47392ef338ccbabd4262f730d2f368c47bc4ce0` ghép với bộ giải nén theo chunk của TV2 tại `d4815a550c66ce3115f1232dd8ad956964a8f742`. Hai phía dùng cùng cấu trúc `max_len` và `entries`. Mỗi phần tử lưu độ dài ở byte cao, ký hiệu ở byte thấp và dùng `0` cho tiền tố chưa gán mã. [PR #72](https://github.com/lttung-ai/TTSS_20261/pull/72) · [T1-17](https://github.com/lttung-ai/TTSS_20261/issues/30)
+
+- **Biên chunk.** `peek_bits()` giới hạn theo số byte của buffer được truyền vào. Bộ giải nén song song cần tính số bit còn lại theo `end` của từng chunk, bù số `0` khi tra bảng và từ chối mã có độ dài vượt phần còn lại. Ca kiểm mới dùng bảng 15 bit để kiểm cả mã một bit kết thúc đúng ở biên và mã bị cắt ở biên dù chunk kế tiếp còn dữ liệu. Hai ca đều chạy với `static` và `dynamic`. Ca hợp lệ chạy ở 1, 2, 4, 8 luồng và cấu hình mặc định. Ca lỗi chạy với 4 luồng. [Hàm `peek_bits()` trong PR](https://github.com/lttung-ai/TTSS_20261/blob/c47392ef338ccbabd4262f730d2f368c47bc4ce0/bai2-huffman/src/common/decode_table.hpp#L29) · [Test giải nén](unit_decode.cpp)
+- **Điều kiện dùng chung bảng tra.** Tại commit của PR #72, `decompress_seq()` vẫn giải mã bằng `CanonDecoder`. Trước khi xác nhận đạt yêu cầu dùng chung của T1-17, cần nối bảng tra vào đường giải nén tuần tự và kiểm lại qua CLI. Kết quả đối chiếu hiện tại xác nhận tương thích với bộ giải nén theo chunk của TV2. [Đường giải nén tuần tự tại commit của PR](https://github.com/lttung-ai/TTSS_20261/blob/c47392ef338ccbabd4262f730d2f368c47bc4ce0/bai2-huffman/src/seq/seq_codec.cpp#L110)
+
+| Kiểm tra trên Windows | Kết quả |
+|---|---|
+| Release với GCC 14.2 và `-Werror`, bảng tra hiện tại của TV2 | 4/4 bài CTest |
+| Release với GCC 14.2 và `-Werror`, ghép bảng tra của PR #72 | 4/4 bài CTest, 11/11 ca bảng tra của TV1 và 201/201 ca CLI |
+| Clang và LLVM OpenMP, bật AddressSanitizer trên test giải nén ghép PR #72 | `T2_06_decode` đạt, log không ghi lỗi truy cập bộ nhớ |
+
+Để tái lập, chạy từ thư mục gốc trên nhánh có test hồi quy. Bản sao tạm dùng đúng ba file của PR và lấy các file còn lại từ nhánh đang kiểm thử.
+
+```bash
+git fetch origin refs/pull/72/head
+review_dir=$(mktemp -d)
+git archive HEAD bai2-huffman | tar -xf - -C "$review_dir"
+git archive c47392ef338ccbabd4262f730d2f368c47bc4ce0 \
+  bai2-huffman/src/common/decode_table.cpp bai2-huffman/src/common/decode_table.hpp \
+  bai2-huffman/tests/test_decode_table.cpp | tar -xf - -C "$review_dir"
+cd "$review_dir/bai2-huffman"
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-Werror
+cmake --build build -j
+OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE ctest --test-dir build --output-on-failure
+c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -Isrc \
+  tests/test_decode_table.cpp src/common/decode_table.cpp src/common/canonical.cpp -o build/test_decode_table
+build/test_decode_table
+OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE bash scripts/run_tests.sh build
+```
+
 ## Ghi minh chứng
 - Log của mỗi lần chạy: `tests/logs/tests_<thời gian>.log` (thư mục này không commit). Khi chốt kết quả, chép log cần thiết vào
   `results/` (ví dụ `results/tests_v1.0.log`, `results/tsan_v1.0.log`) và ghi đường dẫn vào cột "Minh chứng" của bảng kế hoạch.
