@@ -141,6 +141,15 @@
 - Kiểm chứng: Đối chiếu thứ tự pha, phạm vi ghi theo chunk, phép gộp OpenMP và cách cấp bộ nhớ với mã nguồn. Kiểm các liên kết trong báo cáo và so số liệu với log Release, TSan và ASan của cùng commit. Chạy lại 4 bài CTest và xác nhận ví dụ `pad` bằng lệnh nén, giải nén trên checkout `v0.2`.
 - Issue liên quan: #41.
 
+### T2-13
+
+- Thời gian: 13/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-13 (TV2)
+- Phần đã sử dụng: Soạn [slide Huffman song song](bai2-huffman/deliverables/slides/03_parallel_T2-13.pptx) về cách triển khai OpenMP và kết quả kiểm thử `v0.2`, dựa trên báo cáo T2-11 và log bàn giao H05.
+- Kiểm chứng: Đối chiếu ví dụ `pad`, dung lượng bộ nhớ phụ và số ca đạt với mã và log. Rà bản render của từng slide, bảng có thể chỉnh sửa và nguồn trong ghi chú thuyết trình.
+- Issue liên quan: #43.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
