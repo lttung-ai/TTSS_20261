@@ -236,6 +236,16 @@
 - Kiểm chứng: Đối chiếu các mục với nhật ký trên nhánh gốc, commit và minh chứng đã ghi. Kiểm các đường dẫn Git và kiểm `git diff --check`. TV3 phụ trách review T2-14.
 - Tham chiếu: [Issue #44](https://github.com/lttung-ai/TTSS_20261/issues/44).
 
+### T2-10 — Chuẩn bị H09
+
+- Thời gian: 14/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-10 (TV2)
+- Tóm tắt yêu cầu: Kiểm trước phát hành Huffman từ mốc `v0.2` và chuẩn bị điều kiện bàn giao H09.
+- Phần đã sử dụng: Soạn [dự thảo H09](bai2-huffman/docs/06_handoff_h09.md), đối chiếu tiêu chí Q01–Q18, kế hoạch nhóm và các điều kiện TV1 duyệt, TV3 nhận bàn giao.
+- Kiểm chứng: Build sạch GCC 14.2 và OpenMP 4.5 với `-Werror` đạt 4/4 CTest và 203/203 ca CLI có file 600 MiB. Chạy thêm 15 lượt kiểm file hỏng, đọc offset thật vượt 32 bit, kiểm thử xuất CSV/JSON và xác nhận script chặn tag phát hành sai. Đối chiếu log TSan/ASan T2-08 trên cùng SHA. [Log kiểm tra](bai2-huffman/logs/t2_10_preflight.log).
+- Tham chiếu: [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Commit được kiểm tra](https://github.com/lttung-ai/TTSS_20261/commit/e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
