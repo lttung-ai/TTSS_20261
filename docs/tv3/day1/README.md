@@ -38,6 +38,6 @@ Các bước giữ khóa `build/tv3/measurement.lock` để tránh chạy trùng
 - [Kiểm chứng](evidence/verification.json): tag, SHA nguồn, mã băm binary, thư viện và đường dẫn log.
 - [Biên bản rà soát công cụ](MEASUREMENT_AUDIT.md).
 - [Bàn giao cho ngày 2](HANDOFF.md).
-- [Trạng thái push/PR và bản PR đã soạn](PUBLISH.md): còn chờ xác thực/quyền ghi GitHub.
+- [Trạng thái push/PR và bản PR đã soạn](PUBLISH.md): đã công bố thành [PR nháp #73](https://github.com/lttung-ai/TTSS_20261/pull/73), chờ review.
 
 Đây là hồ sơ kiểm chứng ban đầu. Chưa có xác nhận chọn máy chính thức, review PASS của người khác hoặc kết quả benchmark. Không dùng các log ngày 1 để đánh dấu hoàn thành cả bộ Q01–Q18.

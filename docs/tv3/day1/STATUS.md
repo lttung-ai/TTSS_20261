@@ -30,7 +30,8 @@ Thời gian trong `timing_smoke.csv` là dữ liệu kiểm bộ đo từng lệ
 ## Truy vết công việc
 
 - Tác giả commit: Trần Thanh Tùng, GitHub `TrTung208`; dùng `199340318+TrTung208@users.noreply.github.com` để giữ chế độ bảo vệ email.
-- Commit công cụ/dữ liệu: `096e6726830e` (commit cục bộ; chỉ có trên GitHub sau khi push thành công)
+- Commit công cụ/dữ liệu: [096e6726830e](https://github.com/lttung-ai/TTSS_20261/commit/096e6726830e55b6574d06cc5d70575738d6743e).
+- Đã push và tạo [PR nháp #73](https://github.com/lttung-ai/TTSS_20261/pull/73) vào `main` ngày 16/12/2026; trạng thái công bố chi tiết ở [PUBLISH.md](PUBLISH.md).
 - Nhánh: `codex/tv3-day1`; commit hồ sơ/log xem lịch sử nhánh. Review của người khác: **CHUA_REVIEW**.
 - AI_USAGE đã ghi phiên lập kế hoạch và thực hiện ngày 1; phần khai báo cũ của người khác được giữ nguyên để họ tự xác nhận.
 
