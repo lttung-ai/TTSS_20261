@@ -75,6 +75,7 @@
 - Prompt/tóm tắt: Hướng dẫn cấp quyền ghi GitHub; khắc phục lỗi cài GitHub CLI qua Homebrew; sau khi người dùng đăng nhập thành công, đẩy nhánh ngày 1 và tạo PR nháp.
 - Phần sử dụng: Kiểm tra quyền tài khoản/kết nối; tải binary GitHub CLI ARM64 chính thức, đối chiếu SHA-256; dùng đăng nhập do người dùng thực hiện; dựng lại hai commit chưa công bố với GitHub noreply để xử lý GH007 và giữ chế độ riêng tư email.
 - Kiểm chứng: Tài khoản CLI trả `TrTung208`, ID 199340318; phiên bản binary chạy được trên ARM64; tác giả commit giữ tên TV3 và email noreply gắn cùng tài khoản. Trạng thái push/PR được ghi trong `docs/tv3/day1/PUBLISH.md` sau khi xác minh.
+- Kết quả công bố: Đã push nhánh và tạo https://github.com/lttung-ai/TTSS_20261/pull/73 ; xác minh PR mở, là draft và từ `codex/tv3-day1` vào `main`, tác giả `TrTung208`.
 - Giới hạn: Chỉ công bố phần ngày 1; không thực hiện công việc ngày 2, không merge main, không thay đổi tag hoặc tắt bảo vệ email. Nhánh sao lưu lịch sử trước khi đổi email chỉ giữ cục bộ.
 
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->

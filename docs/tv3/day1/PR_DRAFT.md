@@ -9,7 +9,7 @@ Phần việc TV3 trước đây có script khung và dữ liệu mẫu bài 1, 
 
 Chỉ thực hiện ngày 1 theo yêu cầu TV3. Huffman par, Q16, sanitizer, benchmark, biểu đồ và slide để phiên sau. Không sửa thuật toán của TV1/TV2, không tạo tag phát hành, không tự đánh dấu nghiệm thu hay đóng issue.
 
-Đề nghị TV1/TV2 review [hồ sơ ngày 1](https://github.com/lttung-ai/TTSS_20261/blob/codex/tv3-day1/docs/tv3/day1/README.md), xác nhận máy chính thức và bàn giao Huffman `v1.0` cùng SHA/log cuối ngày 2. Hạn bàn giao này còn chờ nhóm xác nhận. Liên kết nhánh chỉ hoạt động sau khi push thành công.
+Đề nghị TV1/TV2 review [hồ sơ ngày 1](https://github.com/lttung-ai/TTSS_20261/blob/codex/tv3-day1/docs/tv3/day1/README.md), xác nhận máy chính thức và bàn giao Huffman `v1.0` cùng SHA/log cuối ngày 2. Hạn bàn giao này còn chờ nhóm xác nhận. Hồ sơ đã công bố tại [PR nháp #73](https://github.com/lttung-ai/TTSS_20261/pull/73).
 
 Refs #8, #47, #48, #49, #50, #51, #52, #53.
 

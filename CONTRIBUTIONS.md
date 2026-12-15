@@ -31,7 +31,7 @@
 - Bài 1 (tích vô hướng): sinh lại dữ liệu mẫu, đối chiếu `math.fsum`; build và chạy bộ test trên `bai1-v1.0` trong môi trường Docker ngày 1.
 - Vai trò: kiểm thử, benchmark, biểu đồ, README, AI_USAGE
 - Nội dung ngày 1: công cụ `scripts/tv3/`, 12 tệp Huffman lớn có seed/manifest, bốn mẫu nhỏ, dữ liệu công khai có nguồn và SHA-256; kiểm thử Huffman seq trên `v0.2`; audit công cụ đo và khai báo AI. Minh chứng: [hồ sơ ngày 1](docs/tv3/day1/README.md).
-- Truy vết: nhánh `codex/tv3-day1`; commit code và commit minh chứng được ghi trong [trạng thái ngày 1](docs/tv3/day1/STATUS.md).
+- Truy vết: nhánh `codex/tv3-day1`, [PR nháp #73](https://github.com/lttung-ai/TTSS_20261/pull/73); commit code và commit minh chứng được ghi trong [trạng thái ngày 1](docs/tv3/day1/STATUS.md).
 - Chưa thực hiện: benchmark, kiểm thử Huffman par, sanitizer, biểu đồ và phần kết quả báo cáo. Review/nhận bàn giao của thành viên khác còn chờ xác nhận.
 - Phần chịu trách nhiệm giải thích khi bảo vệ: nguồn dữ liệu/seed, SHA-256, kiểm đúng và dung sai bài 1, timer theo pha, thống kê median/IQR/độ lệch chuẩn, quy trình chọn tag và giới hạn môi trường Docker. Việc đã hiểu toàn bộ mã cần được kiểm qua hỏi đáp chéo, chưa tự xác nhận.
 
