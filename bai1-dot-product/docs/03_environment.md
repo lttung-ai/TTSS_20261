@@ -26,3 +26,13 @@
 
 ## Giới hạn đã biết
 - [điền: ví dụ laptop giảm xung khi nóng, số lõi ít, ...]
+
+## Quan sát TV3 ngày 1 — chưa phải cấu hình benchmark được nhóm chốt
+
+Build/kiểm thử tag `bai1-v1.0` trong Docker Debian 12 aarch64 trên Mac Apple M3 Pro.
+Host có RAM 18 GiB và 11 lõi/11 luồng; VM Docker được cấp khoảng 7,75 GiB RAM và 11 vCPU.
+GCC 12.2.0 + libgomp, CMake 3.25.1, Release `-O3`, không `-march=native`/`-ffast-math`.
+Các giá trị chi tiết, cache host đọc bằng sysctl, compiler thực và cờ build có ở
+[hồ sơ máy](../../docs/tv3/day1/evidence/machine.json), [host](../../docs/tv3/day1/evidence/host_machine.json)
+và [kiểm chứng](../../docs/tv3/day1/evidence/verification.json).
+Chưa đo benchmark; các ô dành cho máy chính thức phía trên chờ nhóm xác nhận.

@@ -1,0 +1,13 @@
+{"started_at": "2026-12-15T23:53:30+07:00", "cwd": "build/tv3/day1/checkouts/bai2/bai2-huffman", "argv": ["/work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/test_canonical"]}
+PASS  rong: moi do dai bang 0
+PASS  mot ky hieu: do dai 1
+PASS  hai ky hieu: moi cai 1 bit
+PASS  256 ky hieu deu: moi do dai bang 8
+PASS  fibonacci: do dai toi da <= 15
+PASS  fibonacci: ma day (Kraft = 1)
+PASS  fibonacci: khong ma nao la tien to cua ma khac
+PASS  50 phan phoi ngau nhien da kiem (Kraft, tien to, tat dinh)
+PASS  canonical: A=0 B=10 C=110 D=111
+== TAT CA PASS
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.004215

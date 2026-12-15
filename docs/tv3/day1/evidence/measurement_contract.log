@@ -1,0 +1,12 @@
+{"started_at": "2026-12-16T00:00:52+07:00", "cwd": ".", "argv": ["/usr/bin/python3", "-m", "unittest", "discover", "-s", "tests/tv3", "-v"]}
+test_dotprod_summary_against_independent_statistics (test_measurement_contract.MeasurementContract.test_dotprod_summary_against_independent_statistics) ... ok
+test_huffman_csv_columns_match_timer_header (test_measurement_contract.MeasurementContract.test_huffman_csv_columns_match_timer_header) ... ok
+test_quartiles_for_both_runners (test_measurement_contract.MeasurementContract.test_quartiles_for_both_runners) ... ok
+test_timing_validator_rejects_bad_telemetry (test_measurement_contract.MeasurementContract.test_timing_validator_rejects_bad_telemetry) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.026s
+
+OK
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.069001

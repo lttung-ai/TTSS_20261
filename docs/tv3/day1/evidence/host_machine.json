@@ -1,0 +1,15 @@
+{
+  "source_command": "/usr/sbin/sysctl hw.model hw.memsize hw.physicalcpu hw.logicalcpu machdep.cpu.brand_string hw.l1icachesize hw.l1dcachesize hw.l2cachesize hw.cachelinesize",
+  "observed_date": "2026-12-15",
+  "model": "Mac15,6",
+  "cpu": "Apple M3 Pro",
+  "physical_cpus": 11,
+  "logical_cpus": 11,
+  "ram_bytes": 19327352832,
+  "l1_instruction_cache_reported_bytes": 131072,
+  "l1_data_cache_reported_bytes": 65536,
+  "l2_cache_reported_bytes": 4194304,
+  "cacheline_bytes": 128,
+  "interpretation": "Raw sysctl values, not aggregate cache capacity across all heterogeneous CPU clusters. Test process runs inside Docker VM; see machine.json for memory and CPU exposed to that VM.",
+  "team_confirmation": "PENDING"
+}
