@@ -45,6 +45,29 @@
 - Kiểm chứng: [điền — ví dụ: tự build, chạy `scripts/run_tests.sh`, đối chiếu với mã đã có; kiểm tra các biến thể với TSan/ASan]
 - Commit/issue liên quan: [điền]
 
+### 4 — TV3: lập kế hoạch 4 ngày
+- Thời gian: 15/12/2026
+- Người sử dụng: Trần Thanh Tùng (TV3), GitHub `TrTung208`
+- Công cụ: OpenAI Codex, ứng dụng Codex desktop
+- Mục đích: Đọc kho GitHub, phân công và tài liệu bàn giao để lập kế hoạch 4 ngày cho TV3.
+- Prompt/tóm tắt: "Đọc các tài liệu trong https://github.com/lttung-ai/TTSS_20261 và tạo kế hoạch trong 4 ngày để hoàn thành nhiệm vụ của thành viên thứ 3."
+- Phần sử dụng: Lịch chuẩn bị dữ liệu, kiểm thử, benchmark, biểu đồ và hồ sơ báo cáo; phát hiện `main` chưa chứa các bản bàn giao, cần dùng tag/commit.
+- Kiểm chứng: Đối chiếu `scripts/issues.csv`, README, bảng Progress_Tracker, tag `bai1-v1.0`, `v0.2` và tài liệu H09. Kế hoạch phụ thuộc TV1/TV2 phát hành `v1.0`.
+- Chỉnh sửa của người dùng: Chỉ thực hiện ngày 1; ngày 2 làm trong phiên sau.
+- Truy vết: Nhánh công việc TV3 và hồ sơ `docs/tv3/day1/`.
+
+### 5 — TV3: thực hiện ngày 1
+- Thời gian: 15–16/12/2026 (phiên bắt đầu tối 15/12, hoàn thiện hồ sơ sau 00:00; manifest/log ghi giờ +07:00)
+- Người sử dụng: Trần Thanh Tùng (TV3), GitHub `TrTung208`
+- Công cụ: OpenAI Codex; Git, Docker, GCC/OpenMP, Python và thư viện theo `docs/tv3/day1/evidence/machine.json`.
+- Prompt/tóm tắt: "PLEASE IMPLEMENT THIS PLAN: Kế hoạch 4 ngày hoàn thành phần việc TV3"; sau đó "chỉ thực hiện công việc ngày 1 theo kế hoạch thôi nhé, ngày mai ta sẽ thực hiện ngày 2 sau". Người dùng cung cấp tài khoản GitHub và email để cấu hình tác giả commit.
+- Phần sử dụng: Dockerfile và lệnh điều phối ngày 1; kiểm tra telemetry/thống kê; sinh dữ liệu bằng script gốc của nhóm; manifest; hồ sơ môi trường, audit, trạng thái và bàn giao.
+- Chỉnh sửa/giới hạn: Chỉ chạy kiểm thử bài 1 và Huffman seq, không benchmark/par/sanitizer/Q16. Không sửa thuật toán TV1/TV2 hoặc tự phát hành `v1.0`. Khôi phục affinity tiến trình con sau khi import thư viện số.
+- Kiểm chứng tự động: Build trên các clone sạch của đúng tag; chạy bộ kiểm thử gốc; đối chiếu math.fsum, SHA-256 round-trip và telemetry; unit test thống kê. Log và mã băm thực được lưu trong `docs/tv3/day1/evidence/`.
+- Nguồn dữ liệu ngoài: Project Gutenberg eBook 11, URL/giấy phép/ngày tải/SHA-256 trong `evidence/public_source.json`. Không dùng AI tạo số liệu hoặc log.
+- Kiểm chứng bởi con người: Chưa có review PASS từ TV1/TV2; TV3 cần đọc, hiểu và giải thích được các thay đổi trước khi nghiệm thu.
+- Truy vết: Nhánh `codex/tv3-day1`; các commit liên quan xem phần TV3 trong CONTRIBUTIONS.md.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
