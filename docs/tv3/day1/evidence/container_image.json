@@ -1,0 +1,8 @@
+{
+  "observed_date": "2026-12-15",
+  "image": "ttss-tv3:debian12",
+  "image_id": "sha256:3e57fe77a2b47249260a2df746d8583c0439e11fe8c0c88852aaadd2ae294136",
+  "architecture": "arm64",
+  "base": "debian:12-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+  "provenance": "Observed with docker image inspect after building the day 1 toolchain. Installed package versions are recorded in machine.json. Rebuilding later can change apt package revisions."
+}

@@ -68,6 +68,15 @@
 - Kiểm chứng bởi con người: Chưa có review PASS từ TV1/TV2; TV3 cần đọc, hiểu và giải thích được các thay đổi trước khi nghiệm thu.
 - Truy vết: Nhánh `codex/tv3-day1`; các commit liên quan xem phần TV3 trong CONTRIBUTIONS.md.
 
+### 6 — TV3: xác thực và công bố nhánh ngày 1
+- Thời gian: 16/12/2026
+- Người sử dụng: Trần Thanh Tùng (TV3), GitHub `TrTung208`
+- Công cụ: OpenAI Codex, GitHub CLI ARM64 2.107.0 và Git.
+- Prompt/tóm tắt: Hướng dẫn cấp quyền ghi GitHub; khắc phục lỗi cài GitHub CLI qua Homebrew; sau khi người dùng đăng nhập thành công, đẩy nhánh ngày 1 và tạo PR nháp.
+- Phần sử dụng: Kiểm tra quyền tài khoản/kết nối; tải binary GitHub CLI ARM64 chính thức, đối chiếu SHA-256; dùng đăng nhập do người dùng thực hiện; dựng lại hai commit chưa công bố với GitHub noreply để xử lý GH007 và giữ chế độ riêng tư email.
+- Kiểm chứng: Tài khoản CLI trả `TrTung208`, ID 199340318; phiên bản binary chạy được trên ARM64; tác giả commit giữ tên TV3 và email noreply gắn cùng tài khoản. Trạng thái push/PR được ghi trong `docs/tv3/day1/PUBLISH.md` sau khi xác minh.
+- Giới hạn: Chỉ công bố phần ngày 1; không thực hiện công việc ngày 2, không merge main, không thay đổi tag hoặc tắt bảo vệ email. Nhánh sao lưu lịch sử trước khi đổi email chỉ giữ cục bộ.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố

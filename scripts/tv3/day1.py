@@ -318,7 +318,7 @@ def verify():
                                    "compressed_sha256": sha256(comp), "status": "PASS"})
             csvpath = logs / "timing_smoke.csv"
             with csvpath.open("w", newline="") as f:
-                writer = csv.DictWriter(f, fieldnames=list(extra[0]))
+                writer = csv.DictWriter(f, fieldnames=list(extra[0]), lineterminator="\n")
                 writer.writeheader()
                 writer.writerows(extra)
         dirty = capture(["git", "status", "--porcelain"], src)
@@ -376,12 +376,12 @@ def summary():
                          "reviewer": task["reviewer"], "review_result": "CHUA_REVIEW", "accepted": "NO"})
     dest = EVIDENCE.parent / "TASKS.csv"
     with dest.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader(); writer.writerows(rows)
     size = sum(r["size_bytes"] for r in data["files"] if not r["sample"])
     head = capture(["git", "rev-parse", "HEAD"])
     subject = capture(["git", "log", "-1", "--format=%s"])
-    impl = f"[{head[:12]}](https://github.com/lttung-ai/TTSS_20261/commit/{head})" if subject.startswith("feat(tv3)") else "Chưa ghi nhận; xem lịch sử nhánh `codex/tv3-day1`."
+    impl = f"`{head[:12]}` (commit cục bộ; chỉ có trên GitHub sau khi push thành công)" if subject.startswith("feat(tv3)") else "Xem lịch sử nhánh `codex/tv3-day1`."
     text = f"""# Trạng thái cuối ngày 1 — TV3
 
 Cập nhật: {now()}. **Kiểm chứng tự động ngày 1 đã đạt; nghiệm thu của TV1/TV2 còn chờ.** Chỉ thực hiện ngày 1 theo điều chỉnh của người dùng.

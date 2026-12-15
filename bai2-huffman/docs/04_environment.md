@@ -28,3 +28,13 @@
 
 ## Giới hạn đã biết
 - [điền: ví dụ số lõi ít, laptop giảm xung khi nóng, ...]
+
+## Quan sát TV3 ngày 1 — môi trường kiểm chứng tuần tự
+
+Đã build tag `v0.2` trong Docker Debian 12 aarch64, GCC 12.2.0/libgomp, CMake 3.25.1,
+Release `-O3`; chạy bộ test **seq-only**. Host Apple M3 Pro có 11 lõi/11 luồng, RAM 18 GiB;
+VM Docker thấy 11 vCPU và khoảng 7,75 GiB RAM. `OMP_DYNAMIC=FALSE`, `OMP_PROC_BIND=close`, `OMP_PLACES=cores`.
+Chi tiết ở [machine.json](../../docs/tv3/day1/evidence/machine.json),
+[host_machine.json](../../docs/tv3/day1/evidence/host_machine.json) và
+[verification.json](../../docs/tv3/day1/evidence/verification.json).
+Chưa benchmark, chưa xác nhận máy chính thức, chưa nhận `v1.0`. Không dùng dữ liệu thời gian kiểm telemetry ngày 1 như kết quả hiệu năng chính thức.
