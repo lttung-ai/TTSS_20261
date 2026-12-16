@@ -29,6 +29,10 @@
 ## Giới hạn đã biết
 - [điền: ví dụ số lõi ít, laptop giảm xung khi nóng, ...]
 
+## Cập nhật ngày 2 — máy cố định đã được TV3 chọn
+
+Người dùng xác nhận ngày 16/12/2026 dùng cùng Mac M3 Pro/Docker cho hai bài. Xem [ENVIRONMENT ngày 2](../../docs/tv3/day2/ENVIRONMENT.md) và [pilot results/day2](../results/day2/). Pilot dùng v0.2; chưa nhận v1.0 để ghi đây là benchmark chính thức Huffman. Các ô khung phía trên không thay thế JSON/tag/SHA của từng lần chạy thực tế.
+
 ## Quan sát TV3 ngày 1 — môi trường kiểm chứng tuần tự
 
 Đã build tag `v0.2` trong Docker Debian 12 aarch64, GCC 12.2.0/libgomp, CMake 3.25.1,

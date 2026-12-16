@@ -1,0 +1,823 @@
+{
+  "at": "2026-12-16T16:03:28+07:00",
+  "kind": "PILOT_ONLY_V0_2",
+  "runs": [
+    {
+      "schedule": "static",
+      "file": "text_10MiB.bin",
+      "input_sha256": "1d4b0c02d96142077031239feda7d0b1316a291cb36011a074adb08bdfa5a2ea",
+      "directory": "bai2-huffman/results/day2/pilot/static/text_10MiB",
+      "raw_rows": 60,
+      "summary_rows": 12,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "seq",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.04231775,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "seq",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.070496791,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.04332775,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.077461458,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "2",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.027085042,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "2",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.044810708,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "4",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.020188167,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "4",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.0278585,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "8",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.022021459,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "8",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.022238208,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "11",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.015652125,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "11",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.016825583,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics"
+    },
+    {
+      "schedule": "static",
+      "file": "random_100MiB.bin",
+      "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+      "directory": "bai2-huffman/results/day2/pilot/static/random_100MiB",
+      "raw_rows": 60,
+      "summary_rows": 12,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.31557075,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.583365167,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.253246667,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.513802042,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "2",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.160459208,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "2",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.286678501,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "4",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.127798584,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "4",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.176209916,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "8",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.114054667,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "8",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.126377709,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.10202425,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.110993416,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics"
+    },
+    {
+      "schedule": "dynamic",
+      "file": "text_10MiB.bin",
+      "input_sha256": "1d4b0c02d96142077031239feda7d0b1316a291cb36011a074adb08bdfa5a2ea",
+      "directory": "bai2-huffman/results/day2/pilot/dynamic/text_10MiB",
+      "raw_rows": 60,
+      "summary_rows": 12,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "seq",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.040556,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "seq",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.065828625,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.043693458,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.071973125,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "2",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.0254985,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "2",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.038546916,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "4",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.01811975,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "4",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.025320334,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "8",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.016038334,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "8",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.018294292,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "11",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.014114833,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "text_10MiB.bin",
+            "text",
+            "10485760",
+            "par",
+            "11",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.013763875,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics"
+    },
+    {
+      "schedule": "dynamic",
+      "file": "random_100MiB.bin",
+      "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+      "directory": "bai2-huffman/results/day2/pilot/dynamic/random_100MiB",
+      "raw_rows": 60,
+      "summary_rows": 12,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.265400208,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.569351208,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.243258542,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.518878333,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "2",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.161994583,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "2",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.299272667,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "4",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.129464667,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "4",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.173195959,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "8",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.10600025,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "8",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.11875925,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.104241917,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.101795417,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics"
+    }
+  ],
+  "status": "PASS"
+}
