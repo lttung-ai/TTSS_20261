@@ -33,6 +33,7 @@ Cần dữ liệu/mẫu đã sinh bằng `day1 prepare`, các tag nguồn không
 - [Benchmark bài 1](../../../bai1-dot-product/results/day2/): raw, summary, env từng kích thước, biểu đồ từ dữ liệu thật.
 - [Pilot Huffman](../../../bai2-huffman/results/day2/pilot/): riêng static/dynamic và từng file để tránh baseline trùng.
 - [Đối chiếu thống kê](evidence/findings.json), [ma trận bài 1 đã ghép](evidence/bai1_combined_validation.json).
+- [PR nháp và commit đã công bố](PUBLISH.md).
 - [Tiến độ nhiệm vụ và người review](TASKS.csv); chưa tự xác nhận nghiệm thu.
 - [Bản bàn giao](HANDOFF.md), trạng thái phát hành trong [huffman_release.json](evidence/huffman_release.json).
 
