@@ -28,6 +28,10 @@ Các kiểm chứng dùng đúng tag `bai1-v1.0` và `v0.2`, không dùng phần
 Phạm vi ngày 1 gồm chuẩn bị dữ liệu, kiểm thử bài 1 và Huffman **tuần tự**, rà soát bộ đo.
 Benchmark, Huffman song song, sanitizer và Q16 để lại ngày 2; Huffman chính thức chờ `v1.0`.
 
+[Hồ sơ ngày 2](docs/tv3/day2/README.md) tiếp nối kiểm thử song song/Q16/sanitizer,
+benchmark thử Huffman và benchmark bài 1 trên tag đóng băng. Chạy bằng
+`bash scripts/tv3/docker.sh day2 all`; kết quả và điều kiện nhận `v1.0` được ghi riêng theo ngày.
+
 ## Bắt đầu nhanh
 ```bash
 git clone <url> && cd <tên-kho>

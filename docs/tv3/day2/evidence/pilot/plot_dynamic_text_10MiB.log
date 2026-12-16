@@ -1,0 +1,10 @@
+{"started_at": "2026-12-16T16:15:07+07:00", "cwd": "build/tv3/day1/checkouts/bai2/bai2-huffman", "argv": ["/usr/bin/python3", "/work/bai2-huffman/scripts/plot.py", "--summary", "/work/bai2-huffman/results/day2/pilot/dynamic/text_10MiB/summary.csv", "--out", "/work/bai2-huffman/results/day2/pilot/dynamic/text_10MiB/figures"]}
+/work/bai2-huffman/results/day2/pilot/dynamic/text_10MiB/figures/speedup_text_compress.png
+/work/bai2-huffman/results/day2/pilot/dynamic/text_10MiB/figures/efficiency_text_compress.png
+/work/bai2-huffman/results/day2/pilot/dynamic/text_10MiB/figures/throughput_text_compress.png
+/work/bai2-huffman/results/day2/pilot/dynamic/text_10MiB/figures/speedup_text_decompress.png
+/work/bai2-huffman/results/day2/pilot/dynamic/text_10MiB/figures/efficiency_text_decompress.png
+/work/bai2-huffman/results/day2/pilot/dynamic/text_10MiB/figures/throughput_text_decompress.png
+/work/bai2-huffman/results/day2/pilot/dynamic/text_10MiB/figures/compression_ratio.png
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.653015

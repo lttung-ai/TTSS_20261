@@ -1,0 +1,576 @@
+{
+  "at": "2026-12-16T16:14:28+07:00",
+  "status": "PASS",
+  "kind": "FROZEN_TAG_BENCHMARK",
+  "runs": [
+    {
+      "n": 1000000,
+      "directory": "bai1-dot-product/results/day2/1000000",
+      "raw_rows": 80,
+      "summary_rows": 16,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "seq",
+            "1000000",
+            "1",
+            "0"
+          ],
+          "median": 0.001115917,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "1000000",
+            "1",
+            "0"
+          ],
+          "median": 0.001063875,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "1000000",
+            "2",
+            "0"
+          ],
+          "median": 0.000563625,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "1000000",
+            "4",
+            "0"
+          ],
+          "median": 0.000285167,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "1000000",
+            "8",
+            "0"
+          ],
+          "median": 0.000317792,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "1000000",
+            "11",
+            "0"
+          ],
+          "median": 0.000358333,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "1000000",
+            "1",
+            "0"
+          ],
+          "median": 0.000538333,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "1000000",
+            "2",
+            "0"
+          ],
+          "median": 0.000288375,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "1000000",
+            "4",
+            "0"
+          ],
+          "median": 0.000148708,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "1000000",
+            "8",
+            "0"
+          ],
+          "median": 0.000187834,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "1000000",
+            "11",
+            "0"
+          ],
+          "median": 0.00025,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "1000000",
+            "1",
+            "4096"
+          ],
+          "median": 0.000549542,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "1000000",
+            "2",
+            "4096"
+          ],
+          "median": 0.000291042,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "1000000",
+            "4",
+            "4096"
+          ],
+          "median": 0.000177167,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "1000000",
+            "8",
+            "4096"
+          ],
+          "median": 0.000179292,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "1000000",
+            "11",
+            "4096"
+          ],
+          "median": 0.000250416,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics"
+    },
+    {
+      "n": 10000000,
+      "directory": "bai1-dot-product/results/day2/10000000",
+      "raw_rows": 80,
+      "summary_rows": 16,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "seq",
+            "10000000",
+            "1",
+            "0"
+          ],
+          "median": 0.011066167,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "10000000",
+            "1",
+            "0"
+          ],
+          "median": 0.010914958,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "10000000",
+            "2",
+            "0"
+          ],
+          "median": 0.005609334,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "10000000",
+            "4",
+            "0"
+          ],
+          "median": 0.002962584,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "10000000",
+            "8",
+            "0"
+          ],
+          "median": 0.0020515,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "10000000",
+            "11",
+            "0"
+          ],
+          "median": 0.0021145,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "10000000",
+            "1",
+            "0"
+          ],
+          "median": 0.005473417,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "10000000",
+            "2",
+            "0"
+          ],
+          "median": 0.002846584,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "10000000",
+            "4",
+            "0"
+          ],
+          "median": 0.001563625,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "10000000",
+            "8",
+            "0"
+          ],
+          "median": 0.001799792,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "10000000",
+            "11",
+            "0"
+          ],
+          "median": 0.001776,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "10000000",
+            "1",
+            "4096"
+          ],
+          "median": 0.0052255,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "10000000",
+            "2",
+            "4096"
+          ],
+          "median": 0.002820417,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "10000000",
+            "4",
+            "4096"
+          ],
+          "median": 0.001910791,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "10000000",
+            "8",
+            "4096"
+          ],
+          "median": 0.001956667,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "10000000",
+            "11",
+            "4096"
+          ],
+          "median": 0.001659417,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics"
+    },
+    {
+      "n": 100000000,
+      "directory": "bai1-dot-product/results/day2/100000000",
+      "raw_rows": 80,
+      "summary_rows": 16,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "seq",
+            "100000000",
+            "1",
+            "0"
+          ],
+          "median": 0.10530225,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "100000000",
+            "1",
+            "0"
+          ],
+          "median": 0.106007583,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "100000000",
+            "2",
+            "0"
+          ],
+          "median": 0.055135709,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "100000000",
+            "4",
+            "0"
+          ],
+          "median": 0.028529708,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "100000000",
+            "8",
+            "0"
+          ],
+          "median": 0.018307042,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "omp",
+            "100000000",
+            "11",
+            "0"
+          ],
+          "median": 0.017100458,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "100000000",
+            "1",
+            "0"
+          ],
+          "median": 0.054114708,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "100000000",
+            "2",
+            "0"
+          ],
+          "median": 0.027973541,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "100000000",
+            "4",
+            "0"
+          ],
+          "median": 0.014501792,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "100000000",
+            "8",
+            "0"
+          ],
+          "median": 0.015020417,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "100000000",
+            "11",
+            "0"
+          ],
+          "median": 0.015177667,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "100000000",
+            "1",
+            "4096"
+          ],
+          "median": 0.0514995,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "100000000",
+            "2",
+            "4096"
+          ],
+          "median": 0.026746208,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "100000000",
+            "4",
+            "4096"
+          ],
+          "median": 0.013867792,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "100000000",
+            "8",
+            "4096"
+          ],
+          "median": 0.014779291,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "block_simd",
+            "100000000",
+            "11",
+            "4096"
+          ],
+          "median": 0.015694792,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics"
+    }
+  ],
+  "tag": "bai1-v1.0",
+  "source_sha": "6cf2ac06bf2a8df48480d7023b6f5d71342d6d43",
+  "threads": [
+    1,
+    2,
+    4,
+    8,
+    11
+  ],
+  "machine": "Mac M3 Pro / Docker confirmed by user; VM limitations recorded",
+  "verify": true
+}

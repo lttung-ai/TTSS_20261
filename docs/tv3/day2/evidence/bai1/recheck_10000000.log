@@ -1,0 +1,7 @@
+{"started_at": "2026-12-16T16:17:16+07:00", "cwd": "build/tv3/day1/checkouts/bai1/bai1-dot-product", "argv": ["/usr/bin/python3", "scripts/run_bench.py", "--bin", "build/dotprod", "--sizes", "10000000", "--variants", "seq,simd", "--threads", "4", "--blocks", "4096", "--reps", "15", "--inproc-reps", "1", "--warmup", "1", "--require-tag", "bai1-v1.0", "--out", "/work/build/tv3/day2/recheck/10000000/raw.csv", "--summary", "/work/build/tv3/day2/recheck/10000000/summary.csv", "--env", "/work/build/tv3/day2/recheck/10000000/env.json"]}
+Cảnh báo: đề yêu cầu >= 3 kích thước dữ liệu (đang dùng 1).
+[15/30] seq n=10000000 threads=1 block=0
+[30/30] simd n=10000000 threads=4 block=0
+Đã ghi /work/build/tv3/day2/recheck/10000000/raw.csv, /work/build/tv3/day2/recheck/10000000/summary.csv, /work/build/tv3/day2/recheck/10000000/env.json
+
+EXIT_CODE=0 ELAPSED_SECONDS=22.183363
