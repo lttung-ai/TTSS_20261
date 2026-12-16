@@ -246,6 +246,16 @@
 - Kiểm chứng: Build sạch GCC 14.2 và OpenMP 4.5 với `-Werror` đạt 4/4 CTest và 203/203 ca CLI có file 600 MiB. Chạy thêm 15 lượt kiểm file hỏng, đọc offset thật vượt 32 bit, kiểm thử xuất CSV/JSON và xác nhận script chặn tag phát hành sai. Đối chiếu log TSan/ASan T2-08 trên cùng SHA. [Log kiểm tra](bai2-huffman/logs/t2_10_preflight.log).
 - Tham chiếu: [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Commit được kiểm tra](https://github.com/lttung-ai/TTSS_20261/commit/e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad).
 
+### T2-16
+
+- Thời gian: 17/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-16 (TV2)
+- Tóm tắt yêu cầu: Tối ưu Huffman theo benchmark thử của TV3, đo lại, kiểm thử rồi push.
+- Phần đã sử dụng: Đọc CSV pilot, tối ưu `decode_chunk` bằng bộ đệm bit cục bộ và đo so với `v0.2` trên cùng tập file nén với hai lịch, nhiều mức luồng và kích thước chunk.
+- Kiểm chứng: 200/200 lượt đo khớp SHA-256. Trung vị `t_decode` nhanh hơn 1,35–1,74 lần trong 20 cấu hình. Release đạt 4/4 CTest, 203/203 ca CLI và hai lượt Q16 600 MiB. TSan + Archer và ASan + UBSan đạt 4/4 CTest và 201/201 ca CLI mỗi bản, với 0 chẩn đoán sanitizer. [Báo cáo và minh chứng T2-16](bai2-huffman/docs/07_t2_16_decode_optimization.md).
+- Tham chiếu: [Commit `fe6d808`](https://github.com/lttung-ai/TTSS_20261/commit/fe6d808e7f46e97a808bec204ee8e8a20bba3244) · [Issue #46](https://github.com/lttung-ai/TTSS_20261/issues/46) · [Pilot của TV3](https://github.com/lttung-ai/TTSS_20261/pull/74).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
