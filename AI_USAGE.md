@@ -88,7 +88,7 @@
 - Kiểm chứng: Chạy CTest/CLI và các lượt bổ sung trên v0.2; TSan+Archer/ASan+UBSan; đối chiếu source SHA/log gốc; kiểm thống kê từ các lần đo thật, đơn vị, số mẫu và SHA-256. CSV, JSON, log và ảnh trong các thư mục results/day2 và docs/tv3/day2; fixture unit test chỉ ở thư mục tạm, không đưa vào results.
 - Giới hạn: Số liệu trên Mac/Docker và lõi hỗn hợp; speedup Huffman seq/par có khác biệt decoder. Bản chính thức Huffman vẫn phải nhận từ TV1/TV2, không dùng v0.2 để gắn nhãn số liệu v1.0. Phần đọc hiểu và nghiệm thu của TV3/TV1/TV2 còn cần review thật.
 - Kiểm độ ổn định: Giữ nguyên 240 mẫu bài 1; sau khi thấy IQR/median cao ở hai cỡ nhỏ, đo thêm riêng seq và cấu hình nhanh nhất bằng 15 tiến trình/cấu hình (60 mẫu). Ghi rõ đây là chẩn đoán sau đo; không thay mẫu ban đầu.
-- Truy vết: Nhánh `codex/tv3-day2`, tiếp nối PR #73 của ngày 1; link PR ngày 2 được ghi khi công bố.
+- Truy vết: Nhánh `codex/tv3-day2`, tiếp nối PR #73 của ngày 1; đã công bố [PR nháp #74](https://github.com/lttung-ai/TTSS_20261/pull/74) với base `codex/tv3-day1`; không merge hoặc gửi tin nhắn cho thành viên khác.
 
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
