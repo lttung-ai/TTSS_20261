@@ -45,6 +45,15 @@
 - Kiểm chứng: [điền — ví dụ: tự build, chạy `scripts/run_tests.sh`, đối chiếu với mã đã có; kiểm tra các biến thể với TSan/ASan]
 - Commit/issue liên quan: [điền]
 
+### T2-10 — Tích hợp ứng viên v1.0
+
+- Thời gian: 17/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ và tóm tắt yêu cầu: T2-10 (TV2). Tích hợp bản Huffman song song và T2-16 trên `main`, kiểm đúng SHA ứng viên và soạn H09 để TV1 review.
+- Phần đã sử dụng: Tích hợp mã OpenMP từ `v0.2` và bộ đệm giải mã T2-16, nối bảng tra từ PR #72, thêm các test hiện có của TV1 vào CTest và kiểm Q13 ở cả ba chế độ. Nhật ký trước đây của TV2 nằm trong [nhánh T2-16](https://github.com/lttung-ai/TTSS_20261/blob/beada83c5afb68f4bce0fc3b71b5f68dc3fab63c/AI_USAGE.md).
+- Kiểm chứng: Checkout sạch của commit `5ffc4fc` đạt 7/7 CTest, 213/213 ca CLI Release có Q16 và 37/37 ca tuần tự. TSan + Archer và ASan + UBSan đều đạt 7/7 CTest, 211/211 ca CLI và 0 chẩn đoán runtime. Đối chiếu SHA-256 file nén 600 MiB với minh chứng Q16 của TV3 trên `v0.2`. Chạy thử kiểm thống kê, `env.json` và điều kiện tag của benchmark. [H09](bai2-huffman/docs/06_handoff_h09.md).
+- Tham chiếu: [Commit ứng viên](https://github.com/lttung-ai/TTSS_20261/commit/5ffc4fcadfbae572726493fce01d1e84f964bffe) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
