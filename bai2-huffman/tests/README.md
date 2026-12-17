@@ -16,7 +16,7 @@ Bộ CLI nằm ở `scripts/run_tests.sh`. Sau khi build với `BUILD_TESTING=ON
 | Q10 | Tất định | TV3 | `run_tests.sh` (chạy lặp 5 lần + so seq/par); bổ sung chạy lặp nhiều số thread |
 | Q11 | ThreadSanitizer sạch | TV2 | Build `-DSANITIZE=thread` rồi `scripts/run_tests.sh build-tsan`; lưu log làm minh chứng |
 | Q12 | AddressSanitizer/Valgrind sạch | TV2 | Build `-DSANITIZE=address` rồi `scripts/run_tests.sh build-asan`; có thể thêm `valgrind` |
-| Q13 | File nén hỏng báo lỗi, không crash | TV1 | `run_tests.sh` kiểm magic sai, CRC sai, header/payload bị cắt và file rỗng ở `seq`, `par static`, `par dynamic`. |
+| Q13 | File nén hỏng báo lỗi, không crash | TV1 | `run_tests.sh` kiểm magic sai, CRC sai, header/payload bị cắt, đầu vào 0 byte, bit đệm cuối khác 0 và payload thừa với dữ liệu gốc rỗng ở `seq`, `par static`, `par dynamic`. |
 | Q14 | Benchmark ≥3 kích thước, ≥5 lần, median + min–max/IQR/độ lệch chuẩn | TV3 | `run_bench.py` → `results/bench_summary.csv` (kiểm số dòng `n` ≥ 5 và ≥ 3 kích thước) |
 | Q15 | Môi trường ghi đủ | TV3 | `results/env.json` (tự sinh) + `docs/04_environment.md` (điền tay, đối chiếu) |
 | Q16 | File lớn ≥ 600 MB (offset 64-bit) | TV3 | `run_tests.sh build --big` |
@@ -34,6 +34,17 @@ g++ -std=c++17 -O2 -Wall -Wextra -Isrc tests/test_format.cpp src/common/format.c
 ```bash
 g++ -std=c++17 -O2 -Isrc tests/test_canonical.cpp src/common/canonical.cpp -o /tmp/tc && /tmp/tc
 ```
+
+## Hồi quy Q13 cho T2-10
+
+Chạy `bash scripts/run_tests.sh build` từ `bai2-huffman/` sau khi build. Hai ca dưới đây dùng chung phép kiểm mã thoát `1` và giữ nguyên tệp đầu ra đã có. Runner kiểm cả `seq`, `par static` và `par dynamic`. Dùng `--seq-only` để kiểm riêng đường tuần tự.
+
+| Tên trong log | Dữ liệu thử |
+|---|---|
+| `nonzero_tail_padding` | Nén `BAACA` với chunk 2 byte. Đổi bit đệm thấp nhất của byte cuối từ 0 thành 1. |
+| `empty_with_payload` | Nén đầu vào rỗng. Nối một byte `00` sau header dù kích thước gốc và số chunk đều bằng 0. |
+
+Trên ứng viên `fee1c9e` của PR #75, Q13 đạt 19/21 lượt. Cả hai ca mới đạt ở cả hai lịch `par`. Với `seq`, cả hai trả mã `0` và thay đổi tệp đầu ra. Các mẫu nén hợp lệ trước khi sửa byte đều giải nén đúng ở cả ba chế độ. [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75) · [Đặc tả HUFP](../docs/02_format_spec.md#5-payload-và-byte-biên-giữa-hai-chunk) · [T2-10](https://github.com/lttung-ai/TTSS_20261/issues/40)
 
 ## Ghi minh chứng
 - Log của mỗi lần chạy: `tests/logs/tests_<thời gian>.log` (thư mục này không commit). Khi chốt kết quả, chép log cần thiết vào
