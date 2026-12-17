@@ -90,6 +90,17 @@
 - Kiểm độ ổn định: Giữ nguyên 240 mẫu bài 1; sau khi thấy IQR/median cao ở hai cỡ nhỏ, đo thêm riêng seq và cấu hình nhanh nhất bằng 15 tiến trình/cấu hình (60 mẫu). Ghi rõ đây là chẩn đoán sau đo; không thay mẫu ban đầu.
 - Truy vết: Nhánh `codex/tv3-day2`, tiếp nối PR #73 của ngày 1; đã công bố [PR nháp #74](https://github.com/lttung-ai/TTSS_20261/pull/74) với base `codex/tv3-day1`; không merge hoặc gửi tin nhắn cho thành viên khác.
 
+### 8 — TV3: công việc ngày 3 theo tiến độ GitHub mới
+- Thời gian: 17/12/2026; log ghi +07:00.
+- Người sử dụng: Trần Thanh Tùng (TV3), GitHub TrTung208.
+- Công cụ: OpenAI Codex, Git/GitHub API/CLI, Docker Debian12 aarch64/GCC12/OpenMP, Python/Matplotlib theo hồ sơ máy.
+- Prompt/tóm tắt: "tiếp tục thực hiện các công việc ngày thứ 3 theo kế hoạch (công việc phải cập nhật tiến độ mới nhất dựa vào link github mà tôi đã cung cấp)".
+- Phần sử dụng: Đối chiếu tag/PR/review/H09 mới; kiểm ứng viên PR75; pipeline lưu checkpoint, kiểm nguồn/SHA và gate chính thức; pilot ứng viên, chạy thử khảo sát v0.2; biểu đồ từ CSV thật, thống kê độc lập và bản thảo thực nghiệm hai bài.
+- Chỉnh sửa/giới hạn: Không tự tạo v1.0, merge PR hoặc xác nhận review. Không dùng 60 mẫu pilot ứng viên/320 mẫu khảo sát thử thay số liệu chính thức; giữ 240+60 mẫu bài 1 ngày 2. Không sửa thuật toán hoặc thêm cấu hình CLI chưa hỗ trợ. Không nhận log TV2 là log tự chạy của TV3.
+- Kiểm chứng: CTest7/7 và CLI211/211 trên head ứng viên; so code/tests/scripts/CMake với SHA TV2 đã kiểm; lưu log upstream nguyên byte; SHA từng lần giải nén, CSV/env/ma trận/thống kê/checksum; unit test các điều kiện từ chối release sai/thiếu bằng chứng. Không chạy lại sanitizer/Q16 ngày 3.
+- Đọc hiểu/review con người: TV3 cần tự đọc và giải thích mã; TV1/TV2 review thật còn chờ. T3-10/T3-11/T3-13 chưa hoàn tất vì thiếu v1.0/hồ sơ cuối.
+- Truy vết: nhánh codex/tv3-day3, hồ sơ docs/tv3/day3 và bản thảo deliverables/report/04_results.md của hai bài; link PR ghi sau khi công bố.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
