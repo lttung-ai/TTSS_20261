@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-17T14:08:38+07:00",
+  "identity": {
+    "kind": "REHEARSAL_V0_2_NOT_OFFICIAL",
+    "source_sha": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+    "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+    "threads": [
+      11
+    ],
+    "chunk": 4194304,
+    "schedule": "dynamic",
+    "reps": 5,
+    "required_tag": "v0.2"
+  },
+  "raw_rows": 20,
+  "summary_rows": 4,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "seq",
+        "1",
+        "4194304",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.45802875,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "seq",
+        "1",
+        "4194304",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.882601333,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "par",
+        "11",
+        "4194304",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.108953708,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "par",
+        "11",
+        "4194304",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.148712417,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "e403bdb9d2bb85768cb27454dd1095fe4caf396d640d034d6f162b81f02735e0",
+    "summary.csv": "cf90a81b68159b5e8634d3f8bffbd26b01debe285cd48cb9e80a6634f6fc64cf",
+    "env.json": "aded599a9d82d1b2447b8e555a49a8fe69ff84232b698f014986abaa3feae292"
+  }
+}

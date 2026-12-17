@@ -1,0 +1,14 @@
+{"started_at": "2026-12-17T14:06:24+07:00", "cwd": "build/tv3/day3/checkouts/candidate/bai2-huffman", "argv": ["cmake", "-S", ".", "-B", "build", "-DCMAKE_BUILD_TYPE=Release"]}
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5")  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/tv3/day3/checkouts/candidate/bai2-huffman/build
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.638231

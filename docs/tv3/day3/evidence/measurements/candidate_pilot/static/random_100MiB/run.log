@@ -1,0 +1,10 @@
+{"started_at": "2026-12-17T14:06:31+07:00", "cwd": "build/tv3/day3/checkouts/candidate/bai2-huffman", "argv": ["/usr/bin/python3", "scripts/run_bench.py", "--bin", "build/huffman", "--files", "/work/build/tv3/day1/data/random_100MiB.bin", "--threads", "1,11", "--chunks", "1048576", "--schedules", "static", "--boundaries", "pad", "--reps", "5", "--out", "/work/build/tv3/day3/measurements/candidate_pilot/static/random_100MiB/raw.csv", "--summary", "/work/build/tv3/day3/measurements/candidate_pilot/static/random_100MiB/summary.csv", "--env", "/work/build/tv3/day3/measurements/candidate_pilot/static/random_100MiB/env.json"]}
+[5/30] random_100MiB.bin seq th=1 chunk=1048576 static/pad compress
+[10/30] random_100MiB.bin seq th=1 chunk=1048576 static/pad decompress
+[15/30] random_100MiB.bin par th=1 chunk=1048576 static/pad compress
+[20/30] random_100MiB.bin par th=1 chunk=1048576 static/pad decompress
+[25/30] random_100MiB.bin par th=11 chunk=1048576 static/pad compress
+[30/30] random_100MiB.bin par th=11 chunk=1048576 static/pad decompress
+Đã ghi /work/build/tv3/day3/measurements/candidate_pilot/static/random_100MiB/raw.csv, /work/build/tv3/day3/measurements/candidate_pilot/static/random_100MiB/summary.csv, /work/build/tv3/day3/measurements/candidate_pilot/static/random_100MiB/env.json
+
+EXIT_CODE=0 ELAPSED_SECONDS=9.539887

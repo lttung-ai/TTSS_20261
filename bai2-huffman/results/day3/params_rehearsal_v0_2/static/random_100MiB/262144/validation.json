@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-17T14:06:53+07:00",
+  "identity": {
+    "kind": "REHEARSAL_V0_2_NOT_OFFICIAL",
+    "source_sha": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+    "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+    "threads": [
+      11
+    ],
+    "chunk": 262144,
+    "schedule": "static",
+    "reps": 5,
+    "required_tag": "v0.2"
+  },
+  "raw_rows": 20,
+  "summary_rows": 4,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "seq",
+        "1",
+        "262144",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 0.256828625,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "seq",
+        "1",
+        "262144",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.576080167,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "par",
+        "11",
+        "262144",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 0.101013666,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "par",
+        "11",
+        "262144",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.114486541,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "7c038449003b700cc0a8a8cc3fd9d3631f5f52929713e9fd7fffa62422304497",
+    "summary.csv": "c652a2776f2ab68f9e9dad59ffd456491c643a82c09bc6b659f83e65029a7009",
+    "env.json": "08dcaf4b5a52b0f62991292ac897b639c07452446f87c9519d233d90ff054581"
+  }
+}

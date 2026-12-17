@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-17T14:08:20+07:00",
+  "identity": {
+    "kind": "REHEARSAL_V0_2_NOT_OFFICIAL",
+    "source_sha": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+    "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+    "threads": [
+      11
+    ],
+    "chunk": 262144,
+    "schedule": "dynamic",
+    "reps": 5,
+    "required_tag": "v0.2"
+  },
+  "raw_rows": 20,
+  "summary_rows": 4,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "seq",
+        "1",
+        "262144",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.451587792,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "seq",
+        "1",
+        "262144",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.908869251,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "par",
+        "11",
+        "262144",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.102696125,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "par",
+        "11",
+        "262144",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.137702167,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "0b52e0f82b2c5bcbaaf16f3cfffb44f3ee80a1c36ac21cf46a95704a5ede598a",
+    "summary.csv": "dcb5693899c623e3ea34ab08ffb3ab0ed2557f76eef8e67fec728c13e2d4ceb0",
+    "env.json": "0f603ad908a6601b0044e54c390ec9b92438c622a416e06a0effab63c4189508"
+  }
+}

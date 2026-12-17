@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-17T14:07:10+07:00",
+  "identity": {
+    "kind": "REHEARSAL_V0_2_NOT_OFFICIAL",
+    "source_sha": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+    "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+    "threads": [
+      11
+    ],
+    "chunk": 65536,
+    "schedule": "dynamic",
+    "reps": 5,
+    "required_tag": "v0.2"
+  },
+  "raw_rows": 20,
+  "summary_rows": 4,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "seq",
+        "1",
+        "65536",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.261016708,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "seq",
+        "1",
+        "65536",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.564881958,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "par",
+        "11",
+        "65536",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.093626917,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "par",
+        "11",
+        "65536",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.101332792,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "42bbe560e50500c521a1ca2e8c2ae88410d1bdc9e4c0f4a8766f6ebdfc7fc837",
+    "summary.csv": "e08b77a467e83f12a246d716a96e523e593d6d7990af7ce269dd162e7aa183a2",
+    "env.json": "c13b9268a0e385a599442bd6a9293827a93b56a72ded5bb84825cf1360c313fd"
+  }
+}
