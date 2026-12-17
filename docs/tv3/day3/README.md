@@ -1,6 +1,6 @@
 # TV3 — công việc ngày 3
 
-Tiếp nối [ngày 2](../day2/README.md) trên máy Mac M3 Pro/Docker đã chốt. Xem [trạng thái hiện tại](STATUS.md), [bàn giao](HANDOFF.md), [tiến độ nhiệm vụ](TASKS.csv) và [snapshot GitHub](evidence/github_snapshot.json).
+Tiếp nối [ngày 2](../day2/README.md) trên máy Mac M3 Pro/Docker đã chốt. Xem [PR/commit đã công bố](PUBLISH.md), [đối chiếu kế hoạch](AUDIT.md), [trạng thái hiện tại](STATUS.md), [bàn giao](HANDOFF.md), [tiến độ nhiệm vụ](TASKS.csv) và [snapshot GitHub](evidence/github_snapshot.json).
 
 Ngày 17/12/2026 có ứng viên Huffman mới ở [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75). Khi kiểm, PR vẫn draft, chưa có review, remote chưa có tag v1.0. Không hoàn thành T3-10/T3-11/T3-13 bằng số đo thử.
 

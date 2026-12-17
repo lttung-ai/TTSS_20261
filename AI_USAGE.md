@@ -99,7 +99,7 @@
 - Chỉnh sửa/giới hạn: Không tự tạo v1.0, merge PR hoặc xác nhận review. Không dùng 60 mẫu pilot ứng viên/320 mẫu khảo sát thử thay số liệu chính thức; giữ 240+60 mẫu bài 1 ngày 2. Không sửa thuật toán hoặc thêm cấu hình CLI chưa hỗ trợ. Không nhận log TV2 là log tự chạy của TV3.
 - Kiểm chứng: CTest7/7 và CLI211/211 trên head ứng viên; so code/tests/scripts/CMake với SHA TV2 đã kiểm; lưu log upstream nguyên byte; SHA từng lần giải nén, CSV/env/ma trận/thống kê/checksum; unit test các điều kiện từ chối release sai/thiếu bằng chứng. Không chạy lại sanitizer/Q16 ngày 3.
 - Đọc hiểu/review con người: TV3 cần tự đọc và giải thích mã; TV1/TV2 review thật còn chờ. T3-10/T3-11/T3-13 chưa hoàn tất vì thiếu v1.0/hồ sơ cuối.
-- Truy vết: nhánh codex/tv3-day3, hồ sơ docs/tv3/day3 và bản thảo deliverables/report/04_results.md của hai bài; link PR ghi sau khi công bố.
+- Truy vết: nhánh codex/tv3-day3, hồ sơ docs/tv3/day3 và bản thảo deliverables/report/04_results.md của hai bài; đã công bố [PR nháp #76](https://github.com/lttung-ai/TTSS_20261/pull/76) với base codex/tv3-day2, chưa merge.
 
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
