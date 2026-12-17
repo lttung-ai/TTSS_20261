@@ -45,6 +45,15 @@
 - Kiểm chứng: [điền — ví dụ: tự build, chạy `scripts/run_tests.sh`, đối chiếu với mã đã có; kiểm tra các biến thể với TSan/ASan]
 - Commit/issue liên quan: [điền]
 
+### T2-12 — Phân tích hiệu năng Huffman
+
+- Thời gian: 18/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ và tóm tắt yêu cầu: Viết phần phân tích tăng tốc, hiệu suất, thời gian I/O, dựng mã và giới hạn Amdahl của TV2. Rà soát trước khi đưa lên GitHub.
+- Phần đã sử dụng: Tổng hợp cách đọc kết quả và tính lại các bảng từ dữ liệu pilot do TV3 đo. [Phân tích T2-12](bai2-huffman/deliverables/report/04a_t2_12_speedup.md).
+- Kiểm chứng: Đối chiếu SHA-256 của hai CSV với hồ sơ TV3, tính lại thống kê từ 60 lượt chạy, kiểm tra các vùng đo trong mã nguồn đúng SHA và ghi rõ phần chờ benchmark v1.0.
+- Tham chiếu: [Issue #42](https://github.com/lttung-ai/TTSS_20261/issues/42) · [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
