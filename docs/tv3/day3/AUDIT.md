@@ -1,5 +1,7 @@
 # Đối chiếu điều kiện hoàn thành ngày 3
 
+**Bổ sung 18/12:** đã tái hiện hai lỗi seq Q13 trong bộ test mở rộng; ngoài điều kiện tag/review, cần sửa lỗi và kiểm lại SHA cuối. Đã đối chiếu52 ô số trong phân tích TV2 và bổ sung bản thảo. [Hồ sơ mới](updates/2026-12-18/README.md).
+
 Ngày 17/12/2026. Phạm vi giữ nguyên kế hoạch ngày 3; các số đo thử không thay các mục chính thức. **Chưa hoàn thành toàn bộ ngày 3.**
 
 | Yêu cầu trong kế hoạch | Bằng chứng hiện tại | Đánh giá |

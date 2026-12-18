@@ -101,6 +101,16 @@
 - Đọc hiểu/review con người: TV3 cần tự đọc và giải thích mã; TV1/TV2 review thật còn chờ. T3-10/T3-11/T3-13 chưa hoàn tất vì thiếu v1.0/hồ sơ cuối.
 - Truy vết: nhánh codex/tv3-day3, hồ sơ docs/tv3/day3 và bản thảo deliverables/report/04_results.md của hai bài; đã công bố [PR nháp #76](https://github.com/lttung-ai/TTSS_20261/pull/76) với base codex/tv3-day2, chưa merge.
 
+### 9 — TV3: tiếp tục ngày3 theo cập nhật GitHub 18/12
+- Thời gian: 18/12/2026; log ghi +07:00.
+- Người sử dụng: Trần Thanh Tùng (TV3), GitHub TrTung208.
+- Công cụ: OpenAI Codex, Git/GitHub API/CLI, Docker GCC12/OpenMP và Python theo máy Mac/Docker đã chọn.
+- Prompt/tóm tắt: Người dùng kích hoạt lại mục tiêu ngày3; yêu cầu tiếp tục theo tiến độ GitHub mới nhất.
+- Phần sử dụng: Tải nhánh hồi quy Q13 và phân tích T2-12 mới của TV2, tái hiện file hỏng độc lập trên checkout sạch, đối chiếu52 ô số với CSV pilot, bổ sung cổng kiểm đúng trước benchmark và cập nhật bản thảo/tiến độ.
+- Kiểm chứng: CTest7/7 PASS nhưng bộ CLI mở rộng215PASS/2FAIL (seq chấp nhận hai file hỏng). Sáu control hợp lệ đạt; bốn ca hỏng par đạt, hai ca hỏng seq không đạt. LogFAIL/exit1 được giữ đúng. Code production giống head ứng viên fee1c9e. Gate mới đã chặn ứng viên với BLOCKED_Q13_CORRECTNESS. Không chạy benchmark mới, không tự sửa thuật toán TV1/TV2 hoặc phát hành tag.
+- Phạm vi số liệu: 52 ô số của T2-12 khớp trong độ làm tròn; dữ liệu vẫn thuộc pilot ứng viên, mô hình Amdahl chỉ minh họa. Hồ sơ ngày17 được giữ riêng, thông báo kết quả cũ211/211 chưa bao phủ lỗi mới.
+- Truy vết: nhánh codex/tv3-day3, PRnháp76; docs/tv3/day3/updates/2026-12-18 và mã q13_contract.py/day3_followup.py. Review con người còn chờ; T3-10/T3-11/T3-13 chưa hoàn tất.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố

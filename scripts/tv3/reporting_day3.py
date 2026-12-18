@@ -11,6 +11,38 @@ def read(path):
     with path.open() as f:return list(csv.DictReader(f))
 
 
+def followup_notice(root,prefix):
+    path=root/"docs/tv3/day3/updates/2026-12-18/evidence/regression.json"
+    if not path.exists():return ""
+    finding=json.loads(path.read_text())
+    if finding["status"]!="CONFIRMED_CORRECTNESS_FAILURE":return ""
+    return f"""> **Cập nhật 18/12/2026 — lỗi đúng/sai Q13 đã tái hiện.** Bộ CLI mới trên nhánh hồi quy TV2 đạt {finding['cli']['pass']} PASS, {finding['cli']['fail']} FAIL. Hai ca seq chấp nhận bit đệm cuối khác 0 hoặc payload thừa cho dữ liệu rỗng và ghi đè đầu ra cũ; par static/dynamic từ chối đúng. Kết quả 211/211 bên dưới thuộc bộ test cũ ngày 17/12, không chứng minh hai ca mới đã đạt. Chưa đủ điều kiện đóng băng hoặc đo chính thức. [Hồ sơ cập nhật]({prefix}updates/2026-12-18/README.md), [log/ca tái hiện]({prefix}updates/2026-12-18/evidence/regression.json).
+
+"""
+
+
+def audited_phase_analysis(root):
+    folder=root/"docs/tv3/day3/updates/2026-12-18/evidence"
+    if not (folder/"analysis_audit.json").exists():return ""
+    audit=json.loads((folder/"analysis_audit.json").read_text())
+    if audit["status"]!="PASS":return ""
+    data=read(folder/"pilot_scaling_audit.csv")
+    lines="\n".join(f"| {r['file']} | {r['op']} | {float(r['S11']):.3f} | {float(r['E11']):.1%} | {float(r['G11']):.3f} | {float(r['io_fraction_par11']):.1%} | {float(r['amdahl11_model']):.3f} |" for r in data)
+    return """## Đối chiếu phân tích TV2, cập nhật 18/12
+
+TV3 đã tính lại 52 ô số trong báo cáo T2-12 từ CSV pilot gốc; tất cả khớp ở độ làm tròn công bố. Bảng bổ sung giữ nguyên pilot ứng viên, không phải số liệu chính thức. G(11)=T_par1/T_par11 giúp xem scaling trên cùng đường par, còn S(11)=T_seq/T_par11 gồm cả khác biệt decoder.
+
+| File | Thao tác | S(11) | E(11) | G(11) | I/O ở par11 | A(11) minh họa |
+|---|---|---|---|---|---|---|
+"""+lines+"""
+
+I/O là median của (t_io_read+t_io_write)/t_total tính từng lượt, không phải tỷ số hai median. Mô hình Amdahl dùng f=median((t_io_read+t_tree+t_io_write)/t_total) ở par1 và A(p)=1/(f+(1−f)/p). Đây là mô hình minh họa khi giả định phần còn lại chia đều, không phải phép đo giới hạn phần cứng. Đường seq đo khởi tạo CanonDecoder trong t_decode, còn par đo dựng bảng ở t_tree; không so t_tree=0 của seq như chi phí dựng bảng bằng 0.
+
+Ở par11, I/O chiếm khoảng 39,6–56,1% tổng thời gian, còn t_tree chỉ khoảng 0,006–0,051%; tối ưu dựng mã riêng có ít dư địa trong pilot này. G(11) giải nén khoảng 3,8–3,9 lần, thấp hơn S(11) vì par1 đã nhanh hơn seq. Chỉ có par1 và par11 nên chưa xác định điểm bão hòa hoặc phân định chi phí OpenMP/bộ nhớ/lõi hỗn hợp. [Đối chiếu số liệu](../../../docs/tv3/day3/updates/2026-12-18/evidence/analysis_audit.json), [CSV dẫn xuất](../../../docs/tv3/day3/updates/2026-12-18/evidence/pilot_scaling_audit.csv), [báo cáo TV2](https://github.com/lttung-ai/TTSS_20261/blob/58fb2369b9d2c043dd6e4ddc670e0f4098179f30/bai2-huffman/deliverables/report/04a_t2_12_speedup.md).
+
+"""
+
+
 def collect(root, evidence, name, required_shards):
     manifest=json.loads((evidence/f"{name}.json").read_text())
     if manifest["status"]!="PASS" or len(manifest["runs"])!=required_shards:
@@ -198,6 +230,7 @@ def report(root,evidence,results):
     release=json.loads((evidence/"release.json").read_text())
     text=f"""# Huffman — thực nghiệm (bản thảo ngày 3)
 
+{followup_notice(root,'../../../docs/tv3/day3/')}
 ## Phiên bản và trạng thái hiện tại
 
 Kiểm GitHub lúc {snapshot['checked_at']}: [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75) là ứng viên mới, head `{CANDIDATE}`, chưa phải tag đóng băng. Trạng thái chính thức **{release['status']}**; chưa có bộ số liệu chính thức v1.0, chưa hoàn tất T3-10/T3-11/T3-13. [Snapshot](../../../docs/tv3/day3/evidence/github_snapshot.json), [tag remote](../../../docs/tv3/day3/evidence/release.json), [H09 ứng viên](../../../docs/tv3/day3/evidence/upstream/H09_candidate.md).
@@ -216,7 +249,7 @@ Runner với `--require-tag v1.0` đã từ chối ứng viên trước khi ghi 
 
 [CSV/env/biểu đồ ứng viên](../../results/day3/candidate_pilot/). Thay đổi T2-16 nằm ở bộ đệm bit của đường giải mã par; baseline seq vẫn dùng CanonDecoder. Số đo này khác ngày 2 về phiên bản và thời điểm; không suy ra mức cải thiện nhân quả bằng cách chia hai đợt đo. TV2 có [phép đo cặp trước/sau trên Windows](https://github.com/lttung-ai/TTSS_20261/blob/feature/tv2-t2-16/bai2-huffman/docs/07_t2_16_decode_optimization.md); không trộn số liệu đó với máy Mac.
 
-## Chạy thử khảo sát tham số, v0.2
+{audited_phase_analysis(root)}## Chạy thử khảo sát tham số, v0.2
 
 Vì chưa có v1.0, ma trận khảo sát được chạy để kiểm quy trình trên v0.2: random/skewed100MiB × chunk64/256/1024/4096KiB × static/dynamic × seq/par11 × compress/decompress ×5 = {len(raw)} lượt/{len(params)} nhóm. Đây là **REHEARSAL_V0_2_NOT_OFFICIAL**, phải đo lại trên bản đóng băng sau T3-10. Không thay kết quả khảo sát v1.0 bằng bảng dưới.
 
@@ -248,6 +281,7 @@ Histogram production dùng local+reduction, có hàm atomic trong mã và unit t
         "official_huffman":"NOT_MEASURED","candidate_raw_rows":len(pilot_raw),"rehearsal_raw_rows":len(raw)})
     (evidence.parent/"STATUS.md").write_text(f"""# TV3 — tiến độ ngày 3
 
+{followup_notice(root,'')}
 Cập nhật {c.now()}, nguồn GitHub kiểm lúc {snapshot['checked_at']}. Người dùng đã chốt Mac/Docker cho cả hai bài.
 
 | Sản phẩm | Trạng thái | Minh chứng |

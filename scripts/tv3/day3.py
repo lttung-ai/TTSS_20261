@@ -242,6 +242,13 @@ def accepted_source():
 
 def official():
     src=accepted_source()
+    # Independently test newly discovered malformed-input cases even if an older
+    # upstream CLI suite or historical sanitizer log did not contain them.
+    from q13_contract import enforce
+    checks=E/"official_checks"/c.now().replace(":","-")
+    enforce(src/"build/huffman",src,WORK/"official_q13",checks/"q13.json")
+    c.run(["ctest","--test-dir","build","--output-on-failure"],checks/"ctest.log",src)
+    c.run(["bash","scripts/run_tests.sh","build"],checks/"cli.log",src)
     records=[]
     for name,data in sorted(inputs().items()):
         if data.suffix!=".bin":continue

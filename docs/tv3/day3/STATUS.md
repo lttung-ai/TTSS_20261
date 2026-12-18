@@ -1,5 +1,7 @@
 # TV3 — tiến độ ngày 3
 
+> **Cập nhật 18/12/2026 — lỗi đúng/sai Q13 đã tái hiện.** Bộ CLI mới trên nhánh hồi quy TV2 đạt 215 PASS, 2 FAIL. Hai ca seq chấp nhận bit đệm cuối khác 0 hoặc payload thừa cho dữ liệu rỗng và ghi đè đầu ra cũ; par static/dynamic từ chối đúng. Kết quả 211/211 bên dưới thuộc bộ test cũ ngày 17/12, không chứng minh hai ca mới đã đạt. Chưa đủ điều kiện đóng băng hoặc đo chính thức. [Hồ sơ cập nhật](updates/2026-12-18/README.md), [log/ca tái hiện](updates/2026-12-18/evidence/regression.json).
+
 Cập nhật 2026-12-17T14:15:55+07:00, nguồn GitHub kiểm lúc 2026-12-17T14:14:22+07:00. Người dùng đã chốt Mac/Docker cho cả hai bài.
 
 | Sản phẩm | Trạng thái | Minh chứng |
