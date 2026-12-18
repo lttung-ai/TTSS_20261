@@ -4,6 +4,8 @@
 Mọi lệnh dưới đây chạy **trong thư mục `bai2-huffman/`**: `cd bai2-huffman`. Bài chung (tích vô hướng) ở `../bai1-dot-product/`.
 Cài đặt C++17 gồm bản **tuần tự** và bản **song song OpenMP**, kèm bộ kiểm thử, script benchmark và script vẽ biểu đồ.
 
+[Hướng dẫn TV3](../docs/tv3/day4/README.md) có lệnh tái lập trên `v0.2` và quy trình đo chính thức sau bàn giao `v1.0`.
+
 > Trạng thái: **khung ban đầu** — các hàm lõi còn là `TODO`. Kết quả benchmark, biểu đồ, môi trường thực nghiệm
 > chỉ được điền sau khi nhóm **tự chạy thật**. Không có số liệu nào trong kho này được tạo hộ.
 
