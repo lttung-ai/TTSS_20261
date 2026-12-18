@@ -1,0 +1,10 @@
+{"started_at": "2026-12-18T10:55:54+07:00", "cwd": "build/tv3/day4-smoke-8c6cblwq/bai2/source/bai2-huffman", "argv": ["/usr/bin/python3", "scripts/run_bench.py", "--files", "/work/build/tv3/day4-smoke-8c6cblwq/bai2/random_256KiB.bin", "--chunks", "65536", "--schedules", "static", "--boundaries", "pad", "--threads", "1,2", "--reps", "5", "--require-tag", "v0.2", "--out", "/work/build/tv3/day4-smoke-8c6cblwq/bai2/raw.csv", "--summary", "/work/build/tv3/day4-smoke-8c6cblwq/bai2/summary.csv", "--env", "/work/build/tv3/day4-smoke-8c6cblwq/bai2/env.json"]}
+[5/30] random_256KiB.bin seq th=1 chunk=65536 static/pad compress
+[10/30] random_256KiB.bin seq th=1 chunk=65536 static/pad decompress
+[15/30] random_256KiB.bin par th=1 chunk=65536 static/pad compress
+[20/30] random_256KiB.bin par th=1 chunk=65536 static/pad decompress
+[25/30] random_256KiB.bin par th=2 chunk=65536 static/pad compress
+[30/30] random_256KiB.bin par th=2 chunk=65536 static/pad decompress
+Đã ghi /work/build/tv3/day4-smoke-8c6cblwq/bai2/raw.csv, /work/build/tv3/day4-smoke-8c6cblwq/bai2/summary.csv, /work/build/tv3/day4-smoke-8c6cblwq/bai2/env.json
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.126796

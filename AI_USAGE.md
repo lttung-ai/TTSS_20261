@@ -117,6 +117,12 @@
 - Kiểm chứng trong Docker bằng dữ liệu tổng hợp đặt trong thư mục tạm. Lệnh từ chối khi thiếu tag, thiếu đợt đo hoặc có sai lệch mã băm. Trường hợp kiểm thử đủ 720 + 320 dòng cho 35 hình và kiểm mã băm thành công. 23 unit test hiện có đạt. Số liệu thực trên `v1.0` còn chờ bàn giao.
 - Truy vết trong [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) và [hướng dẫn ngày 3](docs/tv3/day3/README.md).
 
+### 11 — TV3 chuẩn bị trước các phần ngày 4
+- Ngày 18/12/2026. Trần Thanh Tùng dùng OpenAI Codex để chuẩn bị tài liệu bàn giao trong lúc nhóm chờ Huffman `v1.0`.
+- Codex hỗ trợ viết README, bổ sung lệnh tái lập, làm bản thảo 6 slide bằng Artifact Tool và chuẩn bị nội dung hỏi đáp. Slide dùng CSV và log đã lưu. Phần kết quả Huffman ghi phiên bản của từng phép thử.
+- Kiểm từ một clone mới của commit `9daf44b` trong Docker. Build, kiểm thử, benchmark nhỏ và sinh hình đạt với `bai1-v1.0` và Huffman `v0.2`. Phần rà soát theo tuần và xác nhận của TV1/TV2 còn chờ từng thành viên.
+- Nguồn và truy vết trong [hồ sơ chuẩn bị ngày 4](docs/tv3/day4/README.md).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố

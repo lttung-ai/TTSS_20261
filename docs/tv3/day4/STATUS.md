@@ -5,9 +5,9 @@ Ngày 18/12/2026, phần Huffman chính thức còn chờ `v1.0`. PR ứng viên
 | Việc | Minh chứng | Trạng thái |
 |---|---|---|
 | T3-14: README tái lập | [Lệnh từ checkout sạch](README.md) | Chuẩn bị để TV2 review |
-| T3-14: slide thực nghiệm | Bản thảo 6 slide, phần Huffman dùng số liệu thử | Chờ TV2 review và cập nhật kết quả `v1.0` |
+| T3-14: slide thực nghiệm | [PowerPoint 6 slide và ghi chú trình bày](../../../bai2-huffman/deliverables/slides/04_experiments_TV3_draft.pptx) | Chờ TV2 review và cập nhật kết quả `v1.0` |
 | T3-15: đóng góp và AI_USAGE | [Bản đối chiếu](REVIEW.md) | Phần TV3 đã tổng hợp. TV1/TV2 còn xác nhận phần mình |
-| T3-16: tái lập | Chuỗi build, test, benchmark nhỏ và vẽ hình | Kiểm trên `bai1-v1.0` và `v0.2`. Cần kiểm lại phần chính thức khi có `v1.0` |
+| T3-16: tái lập | [Manifest chạy từ clone sạch](evidence/manifest.json), [log Bài 1](evidence/bai1/test.log), [log Huffman](evidence/bai2/test.log) | `bai1-v1.0` và `v0.2` đạt. Cần kiểm lại trên `v1.0` |
 | Tổng duyệt | [Kịch bản hai lượt](REHEARSAL.md) | Chờ nhóm trình bày và hỏi đáp chéo |
 | Kết quả Huffman ngày 3 | [Danh sách điều kiện và sản phẩm còn chờ](../day3/AUDIT.md) | Chờ bản phát hành, log đúng SHA và review |
 

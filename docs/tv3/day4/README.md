@@ -23,6 +23,8 @@ Sau khi nhánh này được tích hợp, có thể clone nhánh chứa các com
 
 Lệnh in đường dẫn `build/tv3/day4-smoke-*/manifest.json` của lần chạy. Các thư mục `bai1/` và `bai2/` kèm log, CSV thô, CSV tổng hợp, env và PNG. Benchmark nhỏ kiểm khả năng tái lập quy trình. Đối chiếu số cấu hình, phiên bản, SHA đầu vào và kết quả kiểm đúng. Thời gian có thể thay đổi theo máy. Mỗi lần chạy dùng checkout và thư mục đầu ra mới.
 
+Lượt kiểm ngày 18/12 dùng một clone mới của commit `9daf44b`, build bằng Dockerfile của kho. Bài 1 có 35 lượt đo qua 7 cấu hình, xuất 10 hình. Huffman có 30 lượt đo qua 6 cấu hình, 15 lượt giải nén khớp SHA-256, xuất 7 hình. [Manifest](evidence/manifest.json) · [Log và CSV kiểm thử](evidence/)
+
 ## Ma trận đầy đủ
 
 Máy đo của nhóm hiện là Mac M3 Pro với Docker Debian 12 aarch64, 11 vCPU. Xem cờ biên dịch, cấu hình OpenMP và giới hạn máy ảo trong [hồ sơ môi trường](../day2/ENVIRONMENT.md). Các lệnh dưới đây dùng thêm dung lượng đĩa cho bộ dữ liệu và các tệp tạm. Bước `prepare` cần tối thiểu 10 GiB đĩa trống và truy cập nguồn dữ liệu công khai nếu chưa có bản cục bộ.
@@ -48,5 +50,6 @@ bash scripts/tv3/docker.sh day3 official_report
 
 - [Bài 1: bản thảo và hình chính thức](../../../bai1-dot-product/deliverables/report/04_results.md).
 - [Huffman: bản thảo và giới hạn của số liệu thử](../../../bai2-huffman/deliverables/report/04_results.md).
+- [Bản thảo PowerPoint 6 slide](../../../bai2-huffman/deliverables/slides/04_experiments_TV3_draft.pptx). Slide 3, 5 và 6 có ghi chú cập nhật khi nhận `v1.0`.
 - [Kịch bản trình bày và hỏi đáp](REHEARSAL.md).
 - [Đối chiếu đóng góp và nhật ký AI](REVIEW.md).
