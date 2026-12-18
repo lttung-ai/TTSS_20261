@@ -273,7 +273,7 @@ def params():
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("stage",choices=("refresh","inventory","candidate","candidate_pilot","rehearsal","official","params","report"))
+    ap.add_argument("stage",choices=("refresh","inventory","candidate","candidate_pilot","rehearsal","official","params","report","official_report"))
     args=ap.parse_args();WORK.mkdir(parents=True,exist_ok=True);E.mkdir(parents=True,exist_ok=True)
     with (WORK.parent/"measurement.lock").open("w") as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -281,6 +281,9 @@ def main():
         if args.stage=="report":
             from reporting_day3 import report
             report(ROOT,E,RESULTS)
+        elif args.stage=="official_report":
+            from official_report_day3 import generate
+            generate(ROOT,E,RESULTS)
         else:globals()[args.stage]()
 
 

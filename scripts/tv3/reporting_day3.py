@@ -72,7 +72,7 @@ def write_csv(path,rows):
         w=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator="\n");w.writeheader();w.writerows(rows)
 
 
-def param_plots(table,out):
+def param_plots(table,out,title="THỬ NGHIỆM v0.2"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -110,7 +110,7 @@ def param_plots(table,out):
                                "efficiency":"Speedup / số thread","throughput":"Throughput (MB/s, thập phân)",
                                "ratio":"Kích thước nén / gốc"}[metric])
                 ax.set_title(op);ax.grid(alpha=.3);ax.legend()
-            fig.suptitle(f"THỬ NGHIỆM v0.2 — {filename}, par 11 thread, pad")
+            fig.suptitle(f"{title} — {filename}, par 11 thread, pad")
             if metric!="ratio":fig.text(.5,.01,"Thanh sai số: min–max thời gian par quy đổi; baseline seq cố định tại median, không phải CI",ha="center",fontsize=8)
             fig.tight_layout(rect=[0,.04,1,1]);fig.savefig(out/f"{Path(filename).stem}_{metric}.png",dpi=150);plt.close(fig)
 

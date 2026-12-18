@@ -111,6 +111,12 @@
 - Phạm vi số liệu: 52 ô số của T2-12 khớp trong độ làm tròn; dữ liệu vẫn thuộc pilot ứng viên, mô hình Amdahl chỉ minh họa. Hồ sơ ngày17 được giữ riêng, thông báo kết quả cũ211/211 chưa bao phủ lỗi mới.
 - Truy vết: nhánh codex/tv3-day3, PRnháp76; docs/tv3/day3/updates/2026-12-18 và mã q13_contract.py/day3_followup.py. Review con người còn chờ; T3-10/T3-11/T3-13 chưa hoàn tất.
 
+### 10 — TV3 bổ sung bước xuất kết quả Huffman chính thức
+- Ngày 18/12/2026. Trần Thanh Tùng dùng OpenAI Codex để tiếp tục nhiệm vụ ngày 3 theo trạng thái GitHub.
+- Codex bổ sung `official_report` để kiểm đủ ma trận, nguồn, mã băm và các lượt giải nén trước khi xuất bảng, CSV và hình.
+- Kiểm chứng trong Docker bằng dữ liệu tổng hợp đặt trong thư mục tạm. Lệnh từ chối khi thiếu tag, thiếu đợt đo hoặc có sai lệch mã băm. Trường hợp kiểm thử đủ 720 + 320 dòng cho 35 hình và kiểm mã băm thành công. 23 unit test hiện có đạt. Số liệu thực trên `v1.0` còn chờ bàn giao.
+- Truy vết trong [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) và [hướng dẫn ngày 3](docs/tv3/day3/README.md).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
