@@ -42,8 +42,9 @@ git fetch origin --tags
 bash scripts/tv3/docker.sh day3 refresh
 bash scripts/tv3/docker.sh day3 official
 bash scripts/tv3/docker.sh day3 params
+bash scripts/tv3/docker.sh day3 official_report
 ```
 
-`official` đối chiếu tag remote/local, review TV1 đang tồn tại trên GitHub, code diff với SHA được review và log Release/ASan/TSan đúng SHA phát hành, sau đó dùng runner gốc `--require-tag v1.0`. `params` chỉ chạy sau khi official PASS. Cần hoàn thiện hình/bảng/phân tích chính thức từ các CSV mới; chúng hiện chưa có. Dựng lại bản thảo thử nghiệm không thay bước này.
+`official` đối chiếu tag remote/local, review TV1 trên GitHub, code diff với SHA được review và log Release/ASan/TSan đúng SHA phát hành. Lệnh chạy bộ kiểm đúng rồi đo bằng runner gốc với `--require-tag v1.0`. `params` chạy sau khi `official` đạt. `official_report` đọc lại đủ 12 đợt benchmark và 16 đợt khảo sát, kiểm SHA nguồn, SHA đầu vào, số lượt, thống kê và cờ xác minh giải nén. Lệnh xuất bảng, CSV và biểu đồ vào `bai2-huffman/results/day3/official_report/`. Dùng bảng này và CSV theo pha để chốt nhận xét về độ phân tán, bão hòa và I/O trong bản thảo sau khi có dữ liệu thật.
 
 Không sửa CLI/thuật toán TV1/TV2; CLI hiện dùng histogram local và chỉ pad. Chưa có CSV đo riêng atomic/local của TV2 để đối chiếu; không phát minh cấu hình histogram hoặc pack trong runner. Review bởi thành viên khác còn chờ.

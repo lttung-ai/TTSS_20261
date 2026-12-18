@@ -2,6 +2,8 @@
 
 **Bổ sung 18/12:** đã tái hiện hai lỗi seq Q13 trong bộ test mở rộng; ngoài điều kiện tag/review, cần sửa lỗi và kiểm lại SHA cuối. Đã đối chiếu52 ô số trong phân tích TV2 và bổ sung bản thảo. [Hồ sơ mới](updates/2026-12-18/README.md).
 
+Bước `official_report` đã chạy trong Docker với bộ dữ liệu kiểm thử tạm đúng kích thước ma trận. Kiểm được trường hợp thiếu tag, thiếu đợt đo, sai mã băm môi trường và trường hợp xuất đủ 720 + 320 dòng cùng 35 hình. Mục hình và phân tích chính thức vẫn chờ số liệu thực trên `v1.0`. [Cách chạy](README.md)
+
 Ngày 17/12/2026. Phạm vi giữ nguyên kế hoạch ngày 3; các số đo thử không thay các mục chính thức. **Chưa hoàn thành toàn bộ ngày 3.**
 
 | Yêu cầu trong kế hoạch | Bằng chứng hiện tại | Đánh giá |
