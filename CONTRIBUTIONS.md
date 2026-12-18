@@ -36,6 +36,7 @@
 - Tiếp nối ngày 2 ([PR nháp #74](https://github.com/lttung-ai/TTSS_20261/pull/74)): kiểm thử Huffman par/Q16/sanitizer, benchmark thử và benchmark bài 1 trên tag đóng băng; số liệu, kiểm thống kê và minh chứng ở [hồ sơ ngày 2](docs/tv3/day2/README.md). Dòng "chưa thực hiện" phía trên mô tả thời điểm chốt ngày 1; trạng thái mới đọc trong hồ sơ ngày 2. Phần benchmark chính thức Huffman và báo cáo cuối còn phụ thuộc bàn giao/ngày 3–4.
 - Ngày 3 ([PR nháp #76](https://github.com/lttung-ai/TTSS_20261/pull/76)): cập nhật theo PR75/H09 mới, kiểm ứng viên và chạy thử khảo sát v0.2, chuẩn bị pipeline đo chính thức và bản thảo thực nghiệm hai bài. [Hồ sơ ngày 3](docs/tv3/day3/README.md) ghi rõ số liệu nào chính thức/thử nghiệm và các mục còn bị chặn; chưa tự nghiệm thu.
 - Tiếp tục ngày3 (18/12): tái hiện hai lỗi seq Q13 mới của TV2, giữ log215PASS/2FAIL, bổ sung kiểm đúng trước đo, đối chiếu52 ô số T2-12 và cập nhật bản thảo. [Hồ sơ cập nhật](docs/tv3/day3/updates/2026-12-18/README.md). Chưa có v1.0 hoặc số liệu chính thức Huffman.
+- Chuẩn bị ngày 4: bản thảo 6 slide, hướng dẫn tái lập từ checkout sạch, minh chứng benchmark nhỏ hai bài và kịch bản hỏi đáp. TV1/TV2 còn xác nhận phần khai báo và đóng góp của mình. [Hồ sơ ngày 4](docs/tv3/day4/README.md)
 - Phần chịu trách nhiệm giải thích khi bảo vệ: nguồn dữ liệu/seed, SHA-256, kiểm đúng và dung sai bài 1, timer theo pha, thống kê median/IQR/độ lệch chuẩn, quy trình chọn tag và giới hạn môi trường Docker. Việc đã hiểu toàn bộ mã cần được kiểm qua hỏi đáp chéo, chưa tự xác nhận.
 
 ## Phần làm chung
