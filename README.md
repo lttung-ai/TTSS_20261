@@ -36,6 +36,8 @@ benchmark thử Huffman và benchmark bài 1 trên tag đóng băng. Chạy bằ
 kiểm thử và chạy thử khảo sát tham số; kèm bản thảo thực nghiệm hai bài.
 Benchmark chính thức Huffman và hình cuối còn chờ tag/review/bàn giao `v1.0`.
 
+[Hồ sơ chuẩn bị ngày 4](docs/tv3/day4/README.md) có lệnh tái lập cả hai bài từ checkout sạch, bản thảo slide và tài liệu tổng duyệt.
+
 ## Bắt đầu nhanh
 ```bash
 git clone <url> && cd <tên-kho>
