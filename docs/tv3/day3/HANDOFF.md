@@ -1,5 +1,9 @@
 # Bàn giao và phần còn chờ — ngày 3
 
+## Bổ sung 18/12: cần sửa lỗi trước khi phát hành
+
+TV3 đã tái hiện hai FAIL seq trong bộ Q13 mở rộng của TV2: nonzero_tail_padding và empty_with_payload. Par từ chối đúng, seq trả0 và ghi đè đầu ra. [Log/tái hiện và phân tích T2-12 đã đối chiếu](updates/2026-12-18/README.md). Cần sửa và kiểm lại trên SHA cuối; chỉ tạo tag không gỡ được điều kiện kiểm đúng.
+
 ## Cập nhật so với ngày 2
 
 [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75) là ứng viên mới, head `fee1c9efc78d61fcb93ee93c0076a427df9af509`, tested SHA TV2 `5ffc4fcadfbae572726493fce01d1e84f964bffe`. Phần src/CMake/tests/scripts giống nhau giữa hai SHA, head bổ sung hồ sơ. PR vẫn draft, chưa có review; v1.0 chưa được phát hành khi kiểm. [Snapshot](evidence/github_snapshot.json), [H09](evidence/upstream/H09_candidate.md).

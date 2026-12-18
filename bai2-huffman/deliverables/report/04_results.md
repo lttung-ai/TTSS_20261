@@ -1,5 +1,7 @@
 # Huffman — thực nghiệm (bản thảo ngày 3)
 
+> **Cập nhật 18/12/2026 — lỗi đúng/sai Q13 đã tái hiện.** Bộ CLI mới trên nhánh hồi quy TV2 đạt 215 PASS, 2 FAIL. Hai ca seq chấp nhận bit đệm cuối khác 0 hoặc payload thừa cho dữ liệu rỗng và ghi đè đầu ra cũ; par static/dynamic từ chối đúng. Kết quả 211/211 bên dưới thuộc bộ test cũ ngày 17/12, không chứng minh hai ca mới đã đạt. Chưa đủ điều kiện đóng băng hoặc đo chính thức. [Hồ sơ cập nhật](../../../docs/tv3/day3/updates/2026-12-18/README.md), [log/ca tái hiện](../../../docs/tv3/day3/updates/2026-12-18/evidence/regression.json).
+
 ## Phiên bản và trạng thái hiện tại
 
 Kiểm GitHub lúc 2026-12-17T14:14:22+07:00: [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75) là ứng viên mới, head `fee1c9efc78d61fcb93ee93c0076a427df9af509`, chưa phải tag đóng băng. Trạng thái chính thức **BLOCKED_NO_V1_0**; chưa có bộ số liệu chính thức v1.0, chưa hoàn tất T3-10/T3-11/T3-13. [Snapshot](../../../docs/tv3/day3/evidence/github_snapshot.json), [tag remote](../../../docs/tv3/day3/evidence/release.json), [H09 ứng viên](../../../docs/tv3/day3/evidence/upstream/H09_candidate.md).
@@ -24,6 +26,21 @@ Runner với `--require-tag v1.0` đã từ chối ứng viên trước khi ghi 
 | text_10MiB.bin | decompress | 11 | 0.068779 | 0.012966 | 5.305 |
 
 [CSV/env/biểu đồ ứng viên](../../results/day3/candidate_pilot/). Thay đổi T2-16 nằm ở bộ đệm bit của đường giải mã par; baseline seq vẫn dùng CanonDecoder. Số đo này khác ngày 2 về phiên bản và thời điểm; không suy ra mức cải thiện nhân quả bằng cách chia hai đợt đo. TV2 có [phép đo cặp trước/sau trên Windows](https://github.com/lttung-ai/TTSS_20261/blob/feature/tv2-t2-16/bai2-huffman/docs/07_t2_16_decode_optimization.md); không trộn số liệu đó với máy Mac.
+
+## Đối chiếu phân tích TV2, cập nhật 18/12
+
+TV3 đã tính lại 52 ô số trong báo cáo T2-12 từ CSV pilot gốc; tất cả khớp ở độ làm tròn công bố. Bảng bổ sung giữ nguyên pilot ứng viên, không phải số liệu chính thức. G(11)=T_par1/T_par11 giúp xem scaling trên cùng đường par, còn S(11)=T_seq/T_par11 gồm cả khác biệt decoder.
+
+| File | Thao tác | S(11) | E(11) | G(11) | I/O ở par11 | A(11) minh họa |
+|---|---|---|---|---|---|---|
+| text_10MiB.bin | compress | 2.877 | 26.2% | 2.890 | 39.6% | 4.484 |
+| text_10MiB.bin | decompress | 5.305 | 48.2% | 3.924 | 42.9% | 6.387 |
+| random_100MiB.bin | compress | 2.651 | 24.1% | 2.245 | 56.1% | 3.286 |
+| random_100MiB.bin | decompress | 5.485 | 49.9% | 3.808 | 45.7% | 5.238 |
+
+I/O là median của (t_io_read+t_io_write)/t_total tính từng lượt, không phải tỷ số hai median. Mô hình Amdahl dùng f=median((t_io_read+t_tree+t_io_write)/t_total) ở par1 và A(p)=1/(f+(1−f)/p). Đây là mô hình minh họa khi giả định phần còn lại chia đều, không phải phép đo giới hạn phần cứng. Đường seq đo khởi tạo CanonDecoder trong t_decode, còn par đo dựng bảng ở t_tree; không so t_tree=0 của seq như chi phí dựng bảng bằng 0.
+
+Ở par11, I/O chiếm khoảng 39,6–56,1% tổng thời gian, còn t_tree chỉ khoảng 0,006–0,051%; tối ưu dựng mã riêng có ít dư địa trong pilot này. G(11) giải nén khoảng 3,8–3,9 lần, thấp hơn S(11) vì par1 đã nhanh hơn seq. Chỉ có par1 và par11 nên chưa xác định điểm bão hòa hoặc phân định chi phí OpenMP/bộ nhớ/lõi hỗn hợp. [Đối chiếu số liệu](../../../docs/tv3/day3/updates/2026-12-18/evidence/analysis_audit.json), [CSV dẫn xuất](../../../docs/tv3/day3/updates/2026-12-18/evidence/pilot_scaling_audit.csv), [báo cáo TV2](https://github.com/lttung-ai/TTSS_20261/blob/58fb2369b9d2c043dd6e4ddc670e0f4098179f30/bai2-huffman/deliverables/report/04a_t2_12_speedup.md).
 
 ## Chạy thử khảo sát tham số, v0.2
 

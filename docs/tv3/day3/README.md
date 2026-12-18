@@ -4,6 +4,8 @@ Tiếp nối [ngày 2](../day2/README.md) trên máy Mac M3 Pro/Docker đã ch�
 
 Ngày 17/12/2026 có ứng viên Huffman mới ở [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75). Khi kiểm, PR vẫn draft, chưa có review, remote chưa có tag v1.0. Không hoàn thành T3-10/T3-11/T3-13 bằng số đo thử.
 
+[Cập nhật 18/12: hai lỗi Q13 đã tái hiện và đối chiếu T2-12](updates/2026-12-18/README.md). Kết quả PASS của bộ test cũ chưa bao phủ hai lỗi mới.
+
 ## Chạy lại phần độc lập
 
 Chuẩn bị image và dữ liệu theo README ngày 1, từ gốc kho chạy lần lượt:

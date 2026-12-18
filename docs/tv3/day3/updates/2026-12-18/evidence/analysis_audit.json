@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-18T10:35:13+07:00",
+  "status": "PASS",
+  "source_analysis_commit": "58fb2369b9d2c043dd6e4ddc670e0f4098179f30",
+  "source_pilot_commit": "19ec2617b05b0087d142b9f2f507e0ce7a51cb6e",
+  "numeric_cells_checked": 52,
+  "rounding_rule": "Half a last displayed decimal unit, percentages scaled by 100",
+  "scope": "Pilot candidate only; Amdahl is an illustrative model, not measured hardware capacity",
+  "files": {
+    "bai2-huffman/results/day3/candidate_pilot/static/random_100MiB/raw.csv": "6f790dae4074fa90ecafc1fd4c2eea22bf7fec77c1e5183e42a067c6a1fdd1f3",
+    "bai2-huffman/results/day3/candidate_pilot/static/text_10MiB/raw.csv": "79adf3609edca1b5eac9deb8b02fe18e4d9cc7ab06934c53b7fd17b0ad7acb0b"
+  }
+}
