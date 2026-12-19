@@ -61,7 +61,9 @@ T2-06 dùng bảng tra tiền tố dựng một lần từ mã chuẩn tắc. CL
 
 ## 5. Lịch chia việc
 
-Dùng `static` làm mặc định cho vòng lặp theo chunk. Khi các chunk có khối lượng gần nhau, cách này giảm chi phí phân việc. Thử `dynamic` khi số bit cần xử lý giữa các chunk chênh lệch rõ. Nếu chỉ có chunk cuối ngắn thì giữ `static` trong lần đo đầu. Đối chiếu thời gian nén và giải nén theo pha ở T3-11.
+Dùng `--schedule static` mặc định cho các vòng lặp tính kích thước bit, mã hóa và giải mã theo chunk. `--schedule dynamic` phân mỗi lượt một chunk. Bộ đếm histogram theo byte dùng `static`. Sau mỗi pha theo chunk, chương trình khôi phục thiết lập lịch OpenMP của luồng gọi. So sánh thời gian của hai lịch theo từng pha ở T3-11.
+
+T2-07 nối các bước nén song song thành một lệnh CLI. Chế độ `pad` dùng chung định dạng với bản tuần tự. Header lưu tổng bit hữu ích và offset đã tính cả phần đệm ở từng chunk. Khi giải nén, kích thước chunk được lấy từ header.
 
 ## 6. Nguồn tham khảo
 
