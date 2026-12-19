@@ -2,6 +2,8 @@
 
 Cập nhật 2026-12-16T16:21:25+07:00. Máy Mac M3 Pro/Docker của ngày 1 được người dùng chọn làm máy cố định cho cả hai bài. Kết quả kỹ thuật đã chạy; review của TV1/TV2 chưa được tự xác nhận.
 
+**Kiểm lại theo review 19/12:** ASan/UBSan và TSan/Archer đạt trên `v0.2`. Runner lưu log thô CLI và kiểm cả chẩn đoán có thể ẩn sau PASS của Q13. CTest xác nhận Archer đã nạp. [Minh chứng](evidence/sanitizer_rechecks/2026-12-19T19-59-23+07-00/sanitizers.json)
+
 ## Kiểm thử trên Huffman v0.2
 
 SHA nguồn `e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad`; clone sạch, Release GCC 12.2.0. [Manifest kiểm chứng](evidence/verification.json).
