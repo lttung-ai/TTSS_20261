@@ -1,5 +1,4 @@
 #include "par/offsets.hpp"
-#include "par/schedule.hpp"
 
 #include <algorithm>
 #include <cstddef>
@@ -10,8 +9,7 @@
 namespace huf {
 
 std::vector<uint64_t> chunk_bit_sizes(const uint8_t* data, uint64_t n, uint32_t chunk,
-                                     const CodeLens& len, int threads, std::string_view schedule) {
-    ScopedChunkSchedule chunk_schedule(schedule);
+                                     const CodeLens& len, int threads) {
     if (n == 0) return {};
     if (chunk == 0 || data == nullptr) {
         throw std::invalid_argument("chunk_bit_sizes: dữ liệu hoặc kích thước chunk không hợp lệ");
@@ -23,7 +21,7 @@ std::vector<uint64_t> chunk_bit_sizes(const uint8_t* data, uint64_t n, uint32_t 
     const uint64_t num_chunks = n / chunk + (n % chunk != 0);
     std::vector<uint64_t> sizes(static_cast<std::size_t>(num_chunks));
     const int thread_count = threads > 0 ? threads : omp_get_max_threads();
-    #pragma omp parallel for if(num_chunks > 1) num_threads(thread_count) schedule(runtime)
+    #pragma omp parallel for if(num_chunks > 1) num_threads(thread_count) schedule(static)
     for (uint64_t i = 0; i < num_chunks; ++i) {
         const uint64_t start = i * chunk;
         const uint64_t end = start + std::min<uint64_t>(chunk, n - start);
