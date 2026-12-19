@@ -11,6 +11,7 @@ import fcntl
 import json
 import os
 import platform
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -127,13 +128,21 @@ def expected_groups(data, threads, chunk, schedule):
             for mode,t in [("seq",1)]+[("par",t) for t in threads] for op in ("compress","decompress")}
 
 
+def measurement_runtime(src):
+    return {"platform": platform.platform(), "cpu_affinity": c.START_AFFINITY,
+            "openmp_env": {name: value for name, value in sorted(os.environ.items())
+                           if name.startswith(("OMP_", "GOMP_", "KMP_", "LIBOMP_"))},
+            "binary_sha256": c.sha256(src / "build/huffman")}
+
+
 def measure(src, data, dest, threads, chunk, schedule, kind, tag=None):
     """One file/chunk/schedule checkpoint. Never silently overwrite successful evidence."""
     sha=c.capture(["git","rev-parse","HEAD"],src)
     if c.capture(["git","status","--porcelain"],src): raise RuntimeError("Dirty measurement source")
     wanted=expected_groups(data,threads,chunk,schedule)
     identity={"kind":kind,"source_sha":sha,"input_sha256":c.sha256(data),"threads":threads,
-              "chunk":chunk,"schedule":schedule,"reps":5,"required_tag":tag}
+              "chunk":chunk,"schedule":schedule,"reps":5,"required_tag":tag,
+              "runtime":measurement_runtime(src)}
     manifest=json.loads((c.EVIDENCE/"data_manifest.json").read_text())
     original=next(r for r in manifest["files"] if ROOT/r["path"]==data)
     if original["sha256"]!=identity["input_sha256"]:
@@ -162,6 +171,10 @@ def measure(src, data, dest, threads, chunk, schedule, kind, tag=None):
     env=json.loads((scratch/"env.json").read_text())
     if env["git_commit"]!=sha or env["git_dirty"] or (tag and env["git_tag_exact"]!=tag):
         raise RuntimeError("Measured source/tag provenance mismatch")
+    if measurement_runtime(src) != identity["runtime"]:
+        raise RuntimeError("Measurement environment or binary changed during this run")
+    env["tv3_measurement_runtime"] = identity["runtime"]
+    c.save(scratch / "env.json", env)
     dest.mkdir(parents=True,exist_ok=True)
     for name in ("raw.csv","summary.csv","env.json"):shutil.copyfile(scratch/name,dest/name)
     checked={"at":c.now(),"identity":identity,**checked,
@@ -202,6 +215,21 @@ def rehearsal():
     c.save(E/"rehearsal.json",{"at":c.now(),"status":"PASS","runs":records})
 
 
+def verify_release_log(path, kind, sha):
+    from sanitizer_logs import verify_output
+
+    text = path.read_text(encoding="utf-8")
+    verify_output(text, require_archer=kind == "tsan")
+    identities = re.findall(r"(?im)^\s*(?:[A-Z0-9]+_)?(?:TESTED_COMMIT|SOURCE_SHA|GIT_COMMIT|COMMIT)\s*[:=]\s*([a-f0-9]{40})\b", text)
+    cli = re.findall(r"(?m)^== KẾT QUẢ: PASS=(\d+) FAIL=(\d+)\b", text)
+    explicit_failure = re.search(r"(?im)^\s*(?:FAIL\b|(?:[A-Z0-9]+_)?RESULT\s*[:=]\s*FAIL\b)|\bFAIL=[1-9]\d*\b", text)
+    exits = re.findall(r"(?m)^\s*(?:[A-Z0-9]+_)?(?:CTEST_EXIT|CLI_EXIT|EXIT_CODE)=(\d+)\b", text)
+    if set(identities) != {sha} or not cli or int(cli[-1][0]) == 0 or any(fail != "0" for _, fail in cli):
+        raise RuntimeError(f"Log content does not prove the tested SHA and passing CLI suite: {kind}")
+    if explicit_failure or any(status != "0" for status in exits):
+        raise RuntimeError(f"Log records a test failure: {kind}")
+
+
 def check_acceptance(tags, acceptance, root=ROOT):
     """Validate actual external handoff evidence, not a user-supplied yes/no switch."""
     if "refs/tags/v1.0" not in tags:raise RuntimeError("BLOCKED_NO_V1_0")
@@ -215,9 +243,11 @@ def check_acceptance(tags, acceptance, root=ROOT):
         raise RuntimeError("Missing H09 or reviewed-code comparison")
     logs=acceptance.get("logs",{})
     if set(logs)!={"release","asan","tsan"}:raise RuntimeError("Need final Release/ASan/TSan handoff")
-    for log in logs.values():
-        if log.get("tested_sha")!=sha or log.get("status")!="PASS" or c.sha256(root/log["path"])!=log.get("sha256"):
+    for kind, log in logs.items():
+        path = root / log["path"]
+        if log.get("tested_sha")!=sha or log.get("status")!="PASS" or c.sha256(path)!=log.get("sha256"):
             raise RuntimeError("Final log is not verified on the exact release SHA")
+        verify_release_log(path, kind, sha)
     return sha
 
 
@@ -279,8 +309,11 @@ def official():
 
 def params():
     src=accepted_source()
-    official_run=json.loads((E/"official.json").read_text())
-    if official_run["status"]!="PASS":raise RuntimeError("Complete T3-10 before T3-11")
+    from official_report_day3 import experiment_specs, verified_matrix
+
+    official_specs, _ = experiment_specs(ROOT)
+    sha = c.capture(["git", "rev-parse", "HEAD"], src)
+    verified_matrix(ROOT, E, RESULTS, "official", official_specs, sha, runtime=measurement_runtime(src))
     records=[]
     for name in ("random_100MiB.bin","skewed_100MiB.bin"):
         for schedule in ("static","dynamic"):

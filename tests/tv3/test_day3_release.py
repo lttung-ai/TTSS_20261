@@ -22,7 +22,11 @@ class ReleaseGate(unittest.TestCase):
             "h09_url":"https://github.com/example/handoff","logs":{}}
         # Synthetic fixtures, never experiment output or committed results.
         for name in ("release","asan","tsan"):
-            p=self.root/(name+".log");p.write_text("unit-test fixture\n")
+            p=self.root/(name+".log")
+            content = f"T208_TESTED_COMMIT={self.sha}\n== KẾT QUẢ: PASS=217 FAIL=0\nT208_CLI_EXIT=0\n"
+            if name == "tsan":
+                content += "Archer detected OpenMP application with TSan\n"
+            p.write_text(content)
             self.evidence["logs"][name]={"path":p.name,"status":"PASS","tested_sha":self.sha,
                 "sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
 
@@ -77,6 +81,49 @@ class ReleaseGate(unittest.TestCase):
     def test_modified_log_rejected(self):
         (self.root/"asan.log").write_text("different fixture\n")
         with self.assertRaisesRegex(RuntimeError,"exact release SHA"):d.check_acceptance(self.tags,self.evidence,self.root)
+
+    def test_valid_digest_does_not_hide_wrong_sha_or_failure(self):
+        path = self.root / "release.log"
+        for sha, fail in (("c" * 40, 0), (self.sha, 1)):
+            with self.subTest(sha=sha, fail=fail):
+                path.write_text(f"TESTED_COMMIT={sha}\n== KẾT QUẢ: PASS=217 FAIL={fail}\n")
+                self.evidence["logs"]["release"]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+                with self.assertRaisesRegex(RuntimeError, "Log content"):
+                    d.check_acceptance(self.tags, self.evidence, self.root)
+
+    def test_params_stops_on_empty_official_matrix(self):
+        import official_report_day3 as report
+
+        d.c.save(self.root / "official.json", {"status": "PASS", "runs": []})
+        with patch.object(d, "accepted_source", return_value=self.root), patch.object(d, "E", self.root), \
+                patch.object(d.c, "capture", return_value=self.sha), \
+                patch.object(d, "measurement_runtime", return_value={}), \
+                patch.object(d, "measure") as measure:
+            self.assertEqual(len(report.experiment_specs(d.ROOT)[0]), 12)
+            with self.assertRaisesRegex(RuntimeError, "thiếu hoặc trùng"):
+                d.params()
+            measure.assert_not_called()
+
+    def test_checkpoint_refuses_openmp_change(self):
+        data = self.root / "random.bin"
+        data.write_bytes(b"sample")
+        digest = d.c.sha256(data)
+        dest = self.root / "checkpoint"
+        with patch.object(d, "ROOT", self.root), patch.object(d.c, "EVIDENCE", self.root), \
+                patch.object(d.c, "capture", side_effect=[self.sha, ""]), \
+                patch.object(d.c, "START_AFFINITY", [0, 1]):
+            d.c.save(self.root / "data_manifest.json", {"files": [{"path": "random.bin", "sha256": digest}]})
+            (self.root / "build").mkdir()
+            (self.root / "build/huffman").write_bytes(b"fixture binary")
+            with patch.dict(d.os.environ, {"OMP_PROC_BIND": "close"}):
+                runtime = d.measurement_runtime(self.root)
+            d.c.save(dest / "validation.json", {"identity": {"kind": "OFFICIAL_V1_0", "source_sha": self.sha,
+                     "input_sha256": digest, "threads": [1, 2], "chunk": 65536, "schedule": "static",
+                     "reps": 5, "required_tag": "v1.0", "runtime": runtime}})
+            with patch.dict(d.os.environ, {"OMP_PROC_BIND": "spread"}), patch.object(d.c, "run") as run:
+                with self.assertRaisesRegex(RuntimeError, "experiment identity"):
+                    d.measure(self.root, data, dest, [1, 2], 65536, "static", "OFFICIAL_V1_0", "v1.0")
+                run.assert_not_called()
 
     def test_official_input_matrix_excludes_small_samples(self):
         data=d.inputs()
