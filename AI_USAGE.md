@@ -268,6 +268,11 @@
 - Kiểm chứng: Build Release bằng GCC 14.2 và OpenMP với `-Werror`. Bốn bài CTest đạt qua năm lượt lặp và một lượt với `OMP_THREAD_LIMIT=3`. `scripts/run_tests.sh build/t207-review --big` đạt 203/203, gồm 24 lượt so từng byte của file nén tuần tự và song song, cùng lượt nén và giải nén file 600 MiB ở cả hai chế độ. Kiểm thêm offset, bảng thời gian CLI, kích thước chunk từ header khi giải nén và 9 bộ tham số sai.
 - Issue liên quan: #37.
 
+### 13 — TV3 xử lý review và hoàn tất kiểm tái lập
+- Ngày 19/12/2026. Trần Thanh Tùng dùng OpenAI Codex để xử lý review của TV2, đồng bộ chuỗi PR với `main` và chạy kiểm tái lập từ clone sạch trên hai tag phát hành.
+- Đã chạy lại ASan/UBSan và TSan/Archer trên `v0.2` với log thô. Bổ sung kiểm thử log bàn giao sai nội dung, checkpoint khác môi trường và ma trận thiếu. Kiểm tái lập `v1.0` đạt 217/217 CLI và 15/15 lượt giải nén mẫu khớp SHA-256. Slide kiểm thử dùng log đúng tag.
+- [Minh chứng ngày 4](docs/tv3/day4/README.md) · [Yêu cầu review của TV1](https://github.com/lttung-ai/TTSS_20261/pull/77#issuecomment-7866147842).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ### P1-01
