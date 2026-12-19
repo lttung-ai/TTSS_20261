@@ -117,6 +117,11 @@
 - Kiểm chứng trong Docker bằng dữ liệu tổng hợp đặt trong thư mục tạm. Lệnh từ chối khi thiếu tag, thiếu đợt đo hoặc có sai lệch mã băm. Trường hợp kiểm thử đủ 720 + 320 dòng cho 35 hình và kiểm mã băm thành công. 23 unit test hiện có đạt. Số liệu thực trên `v1.0` còn chờ bàn giao.
 - Truy vết trong [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) và [hướng dẫn ngày 3](docs/tv3/day3/README.md).
 
+### 12 — TV3 kiểm tag Huffman v1.0 đã phát hành
+- Ngày 19/12/2026. Trần Thanh Tùng dùng OpenAI Codex để đối chiếu tag và H09 trên GitHub rồi kiểm trước phép đo trên máy Mac/Docker của nhóm.
+- Codex điều phối build Release, ASan/UBSan, TSan/Archer và kiểm SHA đầu vào. Release đạt 219/219 CLI gồm Q16, mỗi build sanitizer đạt 217/217 CLI. Hai ca Q13 và đối chứng đều đạt trong phép kiểm riêng. Cả 12 tệp dữ liệu đúng SHA-256.
+- Bổ sung cách xác minh review của TV1 qua PR H09 đã merge vào tag. Bước benchmark chính thức vẫn chờ log bàn giao TV2. [Log và kết quả](docs/tv3/day3/updates/2026-12-19/README.md).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố

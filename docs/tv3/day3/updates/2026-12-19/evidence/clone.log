@@ -1,0 +1,4 @@
+{"started_at": "2026-12-19T19:43:31+07:00", "cwd": ".", "argv": ["git", "clone", "--no-local", "/work", "/work/build/tv3/day3/release-preflight/checkout"]}
+Cloning into '/work/build/tv3/day3/release-preflight/checkout'...
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.456329
