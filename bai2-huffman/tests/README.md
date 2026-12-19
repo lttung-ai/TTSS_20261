@@ -36,6 +36,44 @@ g++ -std=c++17 -O2 -Wall -Wextra -Isrc tests/test_format.cpp src/common/format.c
 g++ -std=c++17 -O2 -Isrc tests/test_canonical.cpp src/common/canonical.cpp -o /tmp/tc && /tmp/tc
 ```
 
+## T2-08 — Tái lập kiểm thử với sanitizer
+
+Commit được kiểm là `e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad` (T2-07). Gói mã được tạo bằng `git archive` và xác nhận SHA-256 trước khi build trên máy ảo Debian 12 x86-64 với Clang 16.0.6 và LLVM OpenMP.
+
+| Bản build | CTest | Bộ CLI | Chẩn đoán sanitizer |
+|---|---:|---:|---:|
+| TSan + Archer | 4/4 | 201/201 | 0 |
+| ASan + UBSan, bật kiểm tra rò rỉ | 4/4 | 201/201 | 0 |
+
+Bộ CLI dùng cấu hình mặc định của script. Ca Q16 với file 600 MiB đã được kiểm bằng bản Release ở T2-07. [Log TSan](../logs/tsan.log) · [Log ASan](../logs/asan.log)
+
+Chạy từ `bai2-huffman/` với Clang 16, CMake, Ninja, Python 3 và các gói Debian `libomp-16-dev`, `libclang-rt-16-dev`. Tạo thư mục build riêng cho từng sanitizer.
+
+```bash
+cmake -S . -B build-tsan -G Ninja -DCMAKE_CXX_COMPILER=clang++-16 \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS=-Werror -DSANITIZE=thread
+cmake --build build-tsan
+
+cmake -S . -B build-asan -G Ninja -DCMAKE_CXX_COMPILER=clang++-16 \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS=-Werror -DSANITIZE=address
+cmake --build build-asan
+
+export OMP_DYNAMIC=FALSE OMP_NUM_THREADS=8 OMP_THREAD_LIMIT=16 OMP_WAIT_POLICY=PASSIVE
+export LLVM_SYMBOLIZER_PATH=/usr/bin/llvm-symbolizer-16
+(
+  export OMP_TOOL=enabled OMP_TOOL_LIBRARIES=/usr/lib/llvm-16/lib/libarcher.so ARCHER_OPTIONS=verbose=1
+  export TSAN_OPTIONS=ignore_noninstrumented_modules=1:halt_on_error=1:exitcode=66
+  ctest --test-dir build-tsan --verbose --output-on-failure && bash scripts/run_tests.sh build-tsan
+)
+(
+  export ASAN_OPTIONS=halt_on_error=1:detect_leaks=1
+  export UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+  ctest --test-dir build-asan --verbose --output-on-failure && bash scripts/run_tests.sh build-asan
+)
+```
+
+Đối chiếu kết quả CTest, mã thoát của bộ CLI và chẩn đoán sanitizer trong log thô. Bộ CLI kiểm lịch `static` và `dynamic`, so sánh file nén tuần tự với song song ở 1, 2, 4 và 8 luồng. TSan dùng Archer để ghi nhận đồng bộ OpenMP. Tùy chọn `ignore_noninstrumented_modules=1` giới hạn kiểm tra đối với truy cập từ thư viện chưa được gắn bộ đo.
+
 ## Ghi minh chứng
 - Log của mỗi lần chạy: `tests/logs/tests_<thời gian>.log` (thư mục này không commit). Khi chốt kết quả, chép log cần thiết vào
   `results/` (ví dụ `results/tests_v1.0.log`, `results/tsan_v1.0.log`) và ghi đường dẫn vào cột "Minh chứng" của bảng kế hoạch.
