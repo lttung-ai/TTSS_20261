@@ -1,45 +1,42 @@
-# H09 — Chuẩn bị bàn giao Huffman v1.0
+# H09 — Ứng viên Huffman v1.0
 
-**Trạng thái ngày 14/12/2026:** TV2 đã kiểm tra trước phát hành trên tag `v0.2`, commit `e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad`. H09 đang chờ TV1 review và xác nhận commit phát hành. Chưa có tag `v1.0` hoặc xác nhận bàn giao cho TV3. [T2-10](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Bản đã kiểm tra](https://github.com/lttung-ai/TTSS_20261/tree/v0.2/bai2-huffman) · [Dòng H09 trong bảng theo dõi](../../Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx)
+Ngày 17/12/2026, TV2 chuẩn bị ứng viên `5ffc4fcadfbae572726493fce01d1e84f964bffe` để TV1 review. H09 đang chờ xác nhận SHA phát hành. Tag `v1.0` và xác nhận nhận bàn giao của TV3 được ghi sau khi chốt phiên bản. [T2-10](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Review T1-10](https://github.com/lttung-ai/TTSS_20261/issues/23) · [Dòng H09 trong bảng theo dõi](../../Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx)
 
-## Kết quả kiểm tra trước phát hành
+## Thành phần của ứng viên
 
-Build Release từ checkout sạch của `v0.2` trên Windows với MinGW GCC 14.2, OpenMP 4.5 và `-Werror`. CTest đạt **4/4**, `scripts/run_tests.sh --big` đạt **203/203**. Các lượt dưới đây kiểm tra theo [ánh xạ Q01–Q18](../tests/README.md). [Trích kết quả chạy T2-10](../logs/t2_10_preflight.log)
+- Nền tích hợp là `main` tại `6b4ea4d4c372ab184b36609ff0ac225c238e629b`, đã chứa bảng tra canonical của TV1. Đường giải nén song song dựng bảng tra từ mã chuẩn tắc và giữ giới hạn bit riêng của mỗi chunk. Đường giải nén tuần tự của `main` dùng `CanonDecoder`. TV1 cần xác nhận hai đường giải mã dùng cho bản phát hành, để TV3 diễn giải speedup theo đúng cấu hình baseline. [PR #72](https://github.com/lttung-ai/TTSS_20261/pull/72) · [Bộ điều phối song song](../src/par/par_codec.cpp) · [Mã tuần tự](../src/seq/seq_codec.cpp)
+- Phần song song tích hợp từ `v0.2` và tối ưu bộ đệm bit của T2-16 tại `fe6d808e7f46e97a808bec204ee8e8a20bba3244`. [Bản v0.2](https://github.com/lttung-ai/TTSS_20261/tree/v0.2/bai2-huffman) · [Báo cáo T2-16](https://github.com/lttung-ai/TTSS_20261/blob/beada83c5afb68f4bce0fc3b71b5f68dc3fab63c/bai2-huffman/docs/07_t2_16_decode_optimization.md)
+- CTest chạy cả bài kiểm format, mã chuẩn tắc và bảng tra của TV1, cùng bốn bài kiểm song song. Q13 kiểm năm kiểu file hỏng ở ba chế độ `seq`, `par static` và `par dynamic`. Mỗi lượt phải trả mã lỗi CLI `1` và giữ nguyên tệp đầu ra đã có. [Ánh xạ Q01–Q18](../tests/README.md)
 
-| Mục | Kết quả trên `v0.2` |
+## Kiểm tra trên SHA ứng viên
+
+| Phạm vi | Kết quả |
 |---|---|
-| Q01–Q06 | SHA-256 sau giải nén khớp dữ liệu gốc ở các ca file rỗng, một byte, một ký hiệu, file nhỏ hơn chunk, chunk cuối ngắn và đủ 256 giá trị byte. |
-| Q07, Q10 | 24 lượt so file nén tuần tự và song song khớp từng byte với 1, 2, 4, 8 luồng ở hai lịch. Ca nén lặp năm lần cho cùng file. |
-| Q08, Q09 | CTest histogram và offset đều đạt. Q09 kiểm offset vượt 32 bit và phát hiện tràn 64 bit. Hai bài kiểm mã hóa và giải mã theo chunk cũng đạt. |
-| Q11, Q12 | Đối chiếu log T2-08 trên cùng SHA. TSan + Archer và ASan + UBSan bật kiểm rò rỉ đều đạt 4/4 CTest và 201/201 lượt CLI, không có tệp chẩn đoán sanitizer. Đây là log đã có của `v0.2`. [TSan](../logs/tsan.log) · [ASan](../logs/asan.log) |
-| Q13 | Bộ CLI đạt cả năm ca file hỏng ở chế độ tuần tự. Lượt bổ sung dùng năm dạng lỗi gồm sai magic, sai CRC header, cắt header, cắt payload và file rỗng. Cả 15 lượt ở `seq`, `par static` và `par dynamic` đều trả mã 1 và giữ nguyên file đầu ra đặt sẵn. |
-| Q14 | Chạy thử script với 64 KiB, 256 KiB và 1 MiB, mỗi cấu hình 5 lượt. Có 90 dòng thô, 18 dòng tổng hợp và 45/45 lượt giải nén khớp SHA-256. Tính lại trung vị, min, max, IQR và độ lệch chuẩn từ CSV thô đều khớp. Benchmark chính thức thuộc T3-10. |
-| Q15 | Kiểm `env.json` ghi đúng SHA, tag `v0.2`, cây Git sạch, hệ điều hành, compiler, CMake và biến OpenMP. Script trên Windows thiếu hai trường tự động `cpu_model` và `mem_total_kb`. TV3 ghi thông tin thực tế của máy đo chính thức trong [môi trường thực nghiệm](04_environment.md). |
-| Q16 | File 600 MiB giải nén khớp cả `seq` và `par`. Lượt bổ sung ở `par dynamic`, 4 luồng, chunk 1 MiB có 600 chunk. Header ghi 5.033.164.800 bit hữu ích, offset cuối 5.024.776.192 bit, đều vượt `2^32`. SHA-256 của dữ liệu giải nén khớp file gốc. |
-| Q17 | Dữ liệu Fibonacci giải nén đúng và header giữ mã dài tối đa 15 bit. |
-| Q18 | Đạt với các mức chunk 1 KiB, 64 KiB và 1 MiB. File 5.000 byte với chunk 1 KiB có 5 chunk và vẫn giải nén đúng khi yêu cầu 8 luồng. |
+| Release trên Windows, MinGW GCC 14.2, OpenMP 4.5, `-Werror` | 7/7 CTest. Bộ CLI với `--big` đạt 213/213 và lượt `--seq-only` đạt 37/37. Q13 đạt 15/15 lượt, kiểm cả mã thoát lẫn nội dung đầu ra. |
+| TSan + Archer và ASan + UBSan trên Debian 12, Clang 16, LLVM OpenMP | Mỗi bản đạt 7/7 CTest và 211/211 ca CLI, gồm 15/15 lượt Q13. Đã xác nhận Archer được nạp và ASan bật phát hiện rò rỉ. Cả hai lượt có 0 chẩn đoán runtime. [Log TSan](../logs/t2_10_candidate_tsan.log) · [Log ASan](../logs/t2_10_candidate_asan.log) |
+| Q16, 600 MiB | Round-trip đạt ở `seq` và `par`. Lượt đối chiếu `par dynamic`, 8 luồng, chunk 1 MiB có 600 chunk và offset cuối 5.024.776.192 bit, vượt `2^32`. SHA-256 file gốc, file nén và file giải nén khớp minh chứng `v0.2` của TV3. [Minh chứng của TV3](https://github.com/lttung-ai/TTSS_20261/blob/4d8f68fbc1e9f4b5b6a81a5e31c1d3f009d53cfb/docs/tv3/day2/evidence/verification.json) |
+| Q14–Q15, chạy thử công cụ | Ba kích thước, năm lần mỗi cấu hình, 90 dòng thô và 18 nhóm thống kê đối chiếu được. Cả 45 lượt giải nén khớp SHA-256. `env.json` ghi đúng SHA ứng viên và checkout sạch. `--require-tag v1.0` từ chối ứng viên trước khi ghi CSV/JSON. |
 
-Script benchmark với `--require-tag v1.0` từ chối `v0.2` trước khi ghi CSV hoặc JSON. Lượt Q14–Q15 dùng `--require-tag v0.2` để kiểm quy trình. [Script benchmark](../scripts/run_bench.py) · [T3-10](https://github.com/lttung-ai/TTSS_20261/issues/56)
+[Log Release, Q16 và kiểm đường chạy benchmark](../logs/t2_10_candidate_release.log) · [Kiểm tra trước đây trên v0.2](https://github.com/lttung-ai/TTSS_20261/blob/9f2cfc50c947f05cdad22a3c5c102c8d3f438d64/bai2-huffman/docs/06_handoff_h09.md)
 
-## Chốt phiên bản và bàn giao
+## Chốt SHA và bàn giao
 
-1. **TV1 review** bản song song theo T1-10 và xác nhận SHA phát hành. PR bảng tra T1-17 đang mở. Kết quả review đã xác nhận khả năng ghép bộ giải nén theo chunk của TV2, còn đường tuần tự của PR vẫn dùng `CanonDecoder`. TV1 cần chốt nội dung đưa vào commit phát hành để TV2 kiểm lại đúng mã sẽ bàn giao. [T1-10](https://github.com/lttung-ai/TTSS_20261/issues/23) · [PR #72](https://github.com/lttung-ai/TTSS_20261/pull/72) · [Kiểm tra tương thích của TV2](../tests/README.md#t1-17--review-tương-thích-pr-72)
-2. **TV2 kiểm lại trên đúng SHA phát hành.** Build Release, chạy CTest và CLI có `--big` từ checkout sạch. Chạy TSan + Archer và ASan + UBSan theo hướng dẫn, lưu log cuối với SHA. H09 yêu cầu Q01–Q13 và Q16–Q18 đạt trên mã đóng băng. Kiểm Q14–Q15 về đầu ra và môi trường đo cùng TV3. [Tái lập sanitizer](../tests/README.md#t2-08--tái-lập-kiểm-thử-với-sanitizer)
-3. **TV2 gắn tag `v1.0` sau khi TV1 duyệt và các kiểm tra đạt.** Xác minh tag giải tham chiếu tới SHA đã kiểm, chạy lại bộ kiểm tra từ checkout sạch của tag và ghi cả SHA, tag cùng đường dẫn tới log TSan/ASan cuối vào H09. Với bản sửa đúng/sai về sau, dùng tag `v1.0.x` và báo TV3 các cấu hình cần chạy lại. [Quy ước phát hành](../../CONTRIBUTING.md#3-tag-và-đóng-băng-mã)
-4. **TV3 xác nhận H09 trong 24 giờ sau khi nhận.** Ghi SHA của `v1.0` vào `docs/04_environment.md`, đối chiếu `git_commit` và `git_tag_exact` trong `results/env.json`, rồi chạy benchmark chính thức với `--require-tag v1.0`. [T3-10](https://github.com/lttung-ai/TTSS_20261/issues/56)
+1. TV1 review bản song song theo T1-10 và xác nhận lựa chọn bảng tra, baseline tuần tự và commit phát hành.
+2. TV2 kiểm lại Q01–Q13 và Q16–Q18, gồm Release, TSan + Archer và ASan + UBSan trên đúng SHA phát hành. Dùng checkout sạch để xác minh tag `v1.0` và ghi SHA cùng log cuối vào H09. Với bản sửa đúng/sai sau đóng băng, tăng tag `v1.0.x` và báo TV3 các cấu hình cần chạy lại. [Quy ước tag](../../CONTRIBUTING.md#3-tag-và-đóng-băng-mã)
+3. TV3 xác nhận H09 trong 24 giờ sau khi nhận, ghi SHA vào [môi trường thực nghiệm](04_environment.md) và đối chiếu trường `git_commit`, `git_tag_exact` trong `env.json` trước khi đo với `--require-tag v1.0`. Q14–Q15 của kết quả chính thức thuộc lượt đo trên máy đã thống nhất. [T3-10](https://github.com/lttung-ai/TTSS_20261/issues/56)
 
-## Chạy lại Release và CLI
+## Chạy lại kiểm thử
 
-Từ thư mục `bai2-huffman` trong checkout sạch của SHA cần kiểm, dùng Bash, CMake, C++17/OpenMP và các phụ thuộc Python của kho. `--big` tạo dữ liệu ngẫu nhiên 600 MiB. Chọn ổ có dung lượng trống để giữ đồng thời file gốc, file nén và file giải nén.
+Từ thư mục `bai2-huffman` của checkout sạch tại SHA cần kiểm, build Release và chạy cả CTest lẫn CLI. `--big` sinh file ngẫu nhiên 600 MiB và cần chỗ trống cho dữ liệu gốc, file nén, file giải nén.
 
 ```bash
 git rev-parse HEAD
 git status --porcelain
-export OMP_DYNAMIC=FALSE OMP_THREAD_LIMIT=16
-cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-Werror
-cmake --build build/release --parallel 4
-ctest --test-dir build/release --output-on-failure
-bash scripts/run_tests.sh build/release --big
+export OMP_DYNAMIC=FALSE OMP_THREAD_LIMIT=16 OPENBLAS_NUM_THREADS=1
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-Werror
+cmake --build build --parallel 4
+ctest --test-dir build --output-on-failure
+bash scripts/run_tests.sh build --big
 ```
 
-Để kiểm thêm offset thật của Q16, nén file sinh bằng `gen_data.py --type random --size 600MB` với `--mode par --threads 4 --schedule dynamic --chunk 1048576`. Đọc `payload_bits` tại byte 28 và offset cuối tại `293 + 8 × (num_chunks - 1)` dưới dạng `uint64` little-endian. Kiểm cả hai vượt `2^32`, rồi so SHA-256 sau giải nén. [Bố cục HUFP](02_format_spec.md)
+Với sanitizer, dùng các build riêng `-DSANITIZE=thread` và `-DSANITIZE=address` cùng Clang/LLVM OpenMP. Lưu đầu ra CTest, log CLI thô và kiểm tra tệp chẩn đoán runtime. TSan xác nhận Archer đã nạp. Lượt CLI sanitizer chạy ma trận thường, còn Q16 chạy trong Release. [Cấu hình CMake](../CMakeLists.txt) · [Cách chạy cũ tại T2-08](https://github.com/lttung-ai/TTSS_20261/blob/9d9f8ae170eabe9710d7310065d1b74bfa168d6b/bai2-huffman/tests/README.md)

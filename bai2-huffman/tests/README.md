@@ -1,7 +1,6 @@
 # Ánh xạ Q01–Q18 (bảng kế hoạch, sheet `Kiem_thu`)
 
-Bộ test tự động nằm ở `scripts/run_tests.sh` (chạy được sau khi có CLI). Cột "Cách kiểm" cho biết test được chạy ở đâu;
-mục có ⚠ **chưa** được script bao phủ — nhóm phải tự bổ sung (đừng đánh dấu PASS khi chưa kiểm).
+Bộ CLI nằm ở `scripts/run_tests.sh`. Sau khi build với `BUILD_TESTING=ON` (mặc định), chạy `ctest --test-dir build --output-on-failure` để kiểm header, mã chuẩn tắc, bảng tra, histogram, offset, mã hóa và giải mã theo chunk.
 
 | Q | Nội dung | Phụ trách | Cách kiểm |
 |---|---|---|---|
@@ -17,7 +16,7 @@ mục có ⚠ **chưa** được script bao phủ — nhóm phải tự bổ sun
 | Q10 | Tất định | TV3 | `run_tests.sh` (chạy lặp 5 lần + so seq/par); bổ sung chạy lặp nhiều số thread |
 | Q11 | ThreadSanitizer sạch | TV2 | Build `-DSANITIZE=thread` rồi `scripts/run_tests.sh build-tsan`; lưu log làm minh chứng |
 | Q12 | AddressSanitizer/Valgrind sạch | TV2 | Build `-DSANITIZE=address` rồi `scripts/run_tests.sh build-asan`; có thể thêm `valgrind` |
-| Q13 | File nén hỏng báo lỗi, không crash | TV1 | `run_tests.sh` (magic sai, sửa byte header, cắt header, cắt payload, file rỗng) |
+| Q13 | File nén hỏng báo lỗi, không crash | TV1 | `run_tests.sh` kiểm magic sai, CRC sai, header/payload bị cắt, đầu vào 0 byte, bit đệm cuối khác 0 và payload thừa với dữ liệu gốc rỗng ở `seq`, `par static`, `par dynamic`. |
 | Q14 | Benchmark ≥3 kích thước, ≥5 lần, median + min–max/IQR/độ lệch chuẩn | TV3 | `run_bench.py` → `results/bench_summary.csv` (kiểm số dòng `n` ≥ 5 và ≥ 3 kích thước) |
 | Q15 | Môi trường ghi đủ | TV3 | `results/env.json` (tự sinh) + `docs/04_environment.md` (điền tay, đối chiếu) |
 | Q16 | File lớn ≥ 600 MB (offset 64-bit) | TV3 | `run_tests.sh build --big` |
@@ -113,4 +112,4 @@ OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE bash scripts/run_tests.sh build
 
 ## Lưu ý
 - `run_tests.sh` kiểm Q17 bằng cách đọc header theo `docs/02_format_spec.md`; nếu nhóm đổi bố cục header thì sửa phần đó.
-- Q13 coi "báo lỗi" là mã thoát 1..127; mã ≥ 128 nghĩa là chương trình bị tín hiệu (crash) → FAIL.
+- Q13 yêu cầu mã thoát `1` của CLI và đầu ra có sẵn giữ nguyên nội dung. Lượt sanitizer cần kiểm thêm chẩn đoán trong log thô và tệp do runtime sinh ra.

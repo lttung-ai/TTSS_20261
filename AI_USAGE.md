@@ -98,6 +98,17 @@
 - Công cụ/mô hình: OpenAI Codex
 - Nhiệm vụ và tóm tắt yêu cầu: T2-10 (TV2). Tích hợp bản Huffman song song và T2-16 trên `main`, kiểm đúng SHA ứng viên và soạn H09 để TV1 review.
 - Phần đã sử dụng: Tích hợp mã OpenMP từ `v0.2` và bộ đệm giải mã T2-16, nối bảng tra từ PR #72, thêm các test hiện có của TV1 vào CTest và kiểm Q13 ở cả ba chế độ. Nhật ký trước đây của TV2 nằm trong [nhánh T2-16](https://github.com/lttung-ai/TTSS_20261/blob/beada83c5afb68f4bce0fc3b71b5f68dc3fab63c/AI_USAGE.md).
+- Kiểm chứng: Checkout sạch của commit `5ffc4fc` đạt 7/7 CTest, 213/213 ca CLI Release có Q16 và 37/37 ca tuần tự. TSan + Archer và ASan + UBSan đều đạt 7/7 CTest, 211/211 ca CLI và 0 chẩn đoán runtime. Đối chiếu SHA-256 file nén 600 MiB với minh chứng Q16 của TV3 trên `v0.2`. Chạy thử kiểm thống kê, `env.json` và điều kiện tag của benchmark. [H09](bai2-huffman/docs/06_handoff_h09.md).
+- Tham chiếu: [Commit ứng viên](https://github.com/lttung-ai/TTSS_20261/commit/5ffc4fcadfbae572726493fce01d1e84f964bffe) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40).
+
+### T2-10 — Hồi quy Q13
+
+- Thời gian: 18/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ: Bổ sung hai ca kiểm thử hồi quy để TV1 chốt cách xử lý đầu vào sai định dạng của ứng viên Huffman.
+- Phần đã sử dụng: Sinh hai mẫu từ file nén hợp lệ và dùng lại phép kiểm mã thoát cùng nội dung đầu ra của Q13 trong [runner CLI](bai2-huffman/scripts/run_tests.sh).
+- Kiểm chứng: Bộ cũ đạt 211/211 ca CLI trên bản dựng Release của ứng viên `fee1c9e`. Bộ mới đạt 215 ca và báo đúng hai lỗi ở `seq`; `--seq-only` cũng báo đúng hai lỗi tương ứng. Kiểm đối chứng sáu lượt giải nén mẫu hợp lệ và xác nhận hai thay đổi byte không làm đổi header.
+- Tham chiếu: [Ánh xạ Q13](bai2-huffman/tests/README.md#hồi-quy-q13-cho-t2-10) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40).
 - Kiểm chứng: Checkout sạch của commit `5ffc4fc` đạt 7/7 CTest, 213/213 ca CLI Release có Q16 và 37/37 ca tuần tự. TSan + Archer và ASan + UBSan đều đạt 7/7 CTest, 211/211 ca CLI và 0 chẩn đoán runtime. Đối chiếu SHA-256 file nén 600 MiB với minh chứng Q16 của TV3 trên `v0.2`. Chạy thử kiểm thống kê, `env.json` và điều kiện tag của benchmark. [H09](https://github.com/lttung-ai/TTSS_20261/blob/fee1c9efc78d61fcb93ee93c0076a427df9af509/bai2-huffman/docs/06_handoff_h09.md).
 - Tham chiếu: [Commit ứng viên](https://github.com/lttung-ai/TTSS_20261/commit/5ffc4fcadfbae572726493fce01d1e84f964bffe) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Nhật ký gốc và commit fee1c9e](https://github.com/lttung-ai/TTSS_20261/commit/fee1c9efc78d61fcb93ee93c0076a427df9af509).
 
