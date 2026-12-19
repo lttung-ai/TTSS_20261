@@ -1,5 +1,7 @@
 # Huffman — thực nghiệm (bản thảo ngày 3)
 
+**Cập nhật 19/12/2026.** Tag `v1.0` trỏ tới `9c67da4`. Trên đúng tag, TV3 đã kiểm lại hai ca Q13, round-trip 600 MiB, ASan/UBSan và TSan/Archer. Phần số liệu hiệu năng chính thức còn chờ TV2 xác nhận H09. [Hồ sơ kiểm tra](../../../docs/tv3/day3/updates/2026-12-19/README.md)
+
 > **Cập nhật 18/12/2026 — lỗi đúng/sai Q13 đã tái hiện.** Bộ CLI mới trên nhánh hồi quy TV2 đạt 215 PASS, 2 FAIL. Hai ca seq chấp nhận bit đệm cuối khác 0 hoặc payload thừa cho dữ liệu rỗng và ghi đè đầu ra cũ; par static/dynamic từ chối đúng. Kết quả 211/211 bên dưới thuộc bộ test cũ ngày 17/12, không chứng minh hai ca mới đã đạt. Chưa đủ điều kiện đóng băng hoặc đo chính thức. [Hồ sơ cập nhật](../../../docs/tv3/day3/updates/2026-12-18/README.md), [log/ca tái hiện](../../../docs/tv3/day3/updates/2026-12-18/evidence/regression.json).
 
 ## Phiên bản và trạng thái hiện tại

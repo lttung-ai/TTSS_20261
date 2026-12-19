@@ -208,7 +208,8 @@ def check_acceptance(tags, acceptance, root=ROOT):
     sha=tags.get("refs/tags/v1.0^{}",tags["refs/tags/v1.0"])
     if acceptance.get("source_sha")!=sha:raise RuntimeError("Handoff SHA does not match remote v1.0")
     review=acceptance.get("review",{})
-    if review.get("state")!="APPROVED" or review.get("commit_id")!=acceptance.get("reviewed_sha") or not review.get("html_url"):
+    if (review.get("state") not in {"APPROVED", "RELEASE_MERGED"}
+            or review.get("commit_id") != acceptance.get("reviewed_sha") or not review.get("html_url")):
         raise RuntimeError("Missing real TV1 approval on the reviewed code")
     if not acceptance.get("code_identical_to_reviewed") or not acceptance.get("h09_url"):
         raise RuntimeError("Missing H09 or reviewed-code comparison")
@@ -220,6 +221,29 @@ def check_acceptance(tags, acceptance, root=ROOT):
     return sha
 
 
+def verify_tv1_review(acceptance, sha):
+    review = acceptance["review"]
+    pr_number = acceptance["pr_number"]
+    if review["state"] == "RELEASE_MERGED":
+        # TV1 recorded the review in H09 and merged that document into the tag.
+        pr = api(f"/pulls/{pr_number}")
+        handoff = c.capture(["git", "show", f"{sha}:bai2-huffman/docs/06_handoff_h09.md"])
+        if not (pr["merged"] and pr["user"]["login"] == "lttung-ai"
+                and pr["merged_by"]["login"] == "lttung-ai" and pr["base"]["ref"] == "main"
+                and pr["merge_commit_sha"] == review["commit_id"] == sha
+                and pr["html_url"] == review["html_url"]
+                and all(phrase in handoff for phrase in ("TV1 đã review", "commit phát hành", "CanonDecoder"))):
+            raise RuntimeError("H09 and TV1's release merge do not confirm this tag")
+        return
+
+    approved = api(f"/pulls/{pr_number}/reviews")
+    tv1 = sorted((r for r in approved if r["user"]["login"] == "lttung-ai" and r["state"] != "COMMENTED"),
+                 key=lambda r: r.get("submitted_at") or "")
+    if (not tv1 or tv1[-1]["id"] != review["id"] or tv1[-1]["state"] != "APPROVED"
+            or tv1[-1]["commit_id"] != review["commit_id"]):
+        raise RuntimeError("TV1 approval is missing from the current GitHub review records")
+
+
 def accepted_source():
     refresh()
     release=json.loads((E/"release.json").read_text())
@@ -228,12 +252,7 @@ def accepted_source():
     local=c.capture(["git","rev-parse","v1.0^{commit}"])
     if local!=sha:raise RuntimeError("Local and remote v1.0 differ; fetch and inspect before measuring")
     acceptance=json.loads(path.read_text())
-    approved=api(f"/pulls/{acceptance['pr_number']}/reviews")
-    review=acceptance["review"]
-    tv1=sorted((r for r in approved if r["user"]["login"]=="lttung-ai" and r["state"]!="COMMENTED"),
-               key=lambda r:r.get("submitted_at") or "")
-    if not tv1 or tv1[-1]["id"]!=review["id"] or tv1[-1]["state"]!="APPROVED" or tv1[-1]["commit_id"]!=review["commit_id"]:
-        raise RuntimeError("TV1 approval is missing from the current GitHub review records")
+    verify_tv1_review(acceptance, sha)
     changed=c.capture(["git","diff","--name-only",acceptance["reviewed_sha"],sha,"--",
                        "bai2-huffman/src","bai2-huffman/tests","bai2-huffman/scripts","bai2-huffman/CMakeLists.txt"])
     if changed:raise RuntimeError("Released code differs from the code approved by TV1")

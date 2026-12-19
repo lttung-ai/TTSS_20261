@@ -1,0 +1,47 @@
+{"started_at": "2026-12-19T19:43:34+07:00", "cwd": "build/tv3/day3/release-preflight/checkout/bai2-huffman", "argv": ["ctest", "--test-dir", "build/release", "-V", "--output-on-failure"]}
+Internal ctest changing into directory: /work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release
+UpdateCTestConfiguration  from :/work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release/DartConfiguration.tcl
+Parse Config file:/work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release/DartConfiguration.tcl
+Parse Config file:/work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release/DartConfiguration.tcl
+Test project /work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: Q08_histogram
+
+1: Test command: /work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release/test_histogram
+1: Working Directory: /work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release
+1: Test timeout computed to be: 1500
+1/4 Test #1: Q08_histogram ....................   Passed    0.02 sec
+test 2
+    Start 2: Q09_offsets
+
+2: Test command: /work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release/test_offsets
+2: Working Directory: /work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release
+2: Test timeout computed to be: 1500
+2/4 Test #2: Q09_offsets ......................   Passed    0.00 sec
+test 3
+    Start 3: T2_05_encode
+
+3: Test command: /work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release/test_encode
+3: Working Directory: /work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release
+3: Test timeout computed to be: 1500
+3/4 Test #3: T2_05_encode .....................   Passed    0.01 sec
+test 4
+    Start 4: T2_06_decode
+
+4: Test command: /work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release/test_decode
+4: Working Directory: /work/build/tv3/day3/release-preflight/checkout/bai2-huffman/build/release
+4: Test timeout computed to be: 1500
+4/4 Test #4: T2_06_decode .....................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.04 sec
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.045715

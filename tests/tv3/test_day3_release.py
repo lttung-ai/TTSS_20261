@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"scripts/tv3"))
 import day3 as d
@@ -54,6 +55,20 @@ class ReleaseGate(unittest.TestCase):
     def test_missing_final_sanitizer_rejected(self):
         del self.evidence["logs"]["tsan"]
         with self.assertRaisesRegex(RuntimeError,"Release/ASan/TSan"):d.check_acceptance(self.tags,self.evidence,self.root)
+
+    def test_h09_release_merge_requires_maintainer_and_exact_tag(self):
+        url = "https://github.com/example/pull/104"
+        self.evidence.update(pr_number=104, review={"state": "RELEASE_MERGED", "commit_id": self.sha, "html_url": url})
+        pr = {"merged": True, "user": {"login": "lttung-ai"}, "merged_by": {"login": "lttung-ai"},
+              "base": {"ref": "main"}, "merge_commit_sha": self.sha, "html_url": url}
+        handoff = "TV1 đã review và chốt commit phát hành với CanonDecoder"
+        self.assertEqual(d.check_acceptance(self.tags, self.evidence, self.root), self.sha)
+        with patch.object(d, "api", return_value=pr), patch.object(d.c, "capture", return_value=handoff):
+            d.verify_tv1_review(self.evidence, self.sha)
+            for key, invalid in (("merged_by", {"login": "someone-else"}), ("merge_commit_sha", "c" * 40)):
+                with self.subTest(key=key), patch.dict(pr, {key: invalid}):
+                    with self.assertRaisesRegex(RuntimeError, "release merge"):
+                        d.verify_tv1_review(self.evidence, self.sha)
 
     def test_previous_commit_logs_rejected(self):
         self.evidence["logs"]["tsan"]["tested_sha"]="c"*40

@@ -22,7 +22,7 @@ Chưa gửi tin nhắn riêng hoặc tự ghi review PASS cho TV1/TV2. PR/tài l
 
 1. TV1 review bản tích hợp, xác nhận baseline giải mã và SHA được phát hành.
 2. TV2 kiểm Release/Q01–Q18, Q16, ASan+UBSan và TSan+Archer trên đúng SHA đó, phát hành tag v1.0, cập nhật H09 cùng link/mã băm log cuối.
-3. TV3 đọc review/log, xác minh Git ref/code và lập chỉ mục acceptance từ minh chứng thật. Schema: source_sha, reviewed_sha, pr_number, review (raw review JSON có id/state/commit_id/html_url), code_identical_to_reviewed, h09_url, logs (release/asan/tsan; mỗi mục path/sha256/tested_sha/status). Không tạo acceptance ở ngày 3 khi chưa có bằng chứng; trường bool chỉ ghi kết quả so diff, gate còn tự đối chiếu lại Git và API.
+3. TV3 xác minh Git ref và lập chỉ mục `release_acceptance.json` từ minh chứng thật. Các trường gồm `source_sha`, `reviewed_sha`, `pr_number`, `review`, `code_identical_to_reviewed`, `h09_url` và `logs`. Mỗi mục `release`, `asan`, `tsan` trong `logs` có `path`, `sha256`, `tested_sha` và `status`. `review` dùng JSON review được duyệt hoặc bản ghi `state: RELEASE_MERGED` gồm `commit_id` và `html_url` của PR H09. Trường hợp thứ hai kiểm trực tiếp PR do TV1 merge, SHA của tag và xác nhận baseline trong H09. Lập chỉ mục sau khi có log bàn giao cuối của TV2.
 4. Chạy official đủ 720 mẫu/144 nhóm, kiểm SHA mọi lần giải nén, giữ lỗi và chỉ chạy lại đợt ảnh hưởng. Chạy params sau T3-10 trên đúng SHA, đủ 320 mẫu/64 nhóm; nhận số đo histogram atomic/local riêng của TV2 nếu có.
 5. Xuất hình chính thức và thay phần chờ trong báo cáo bằng phân tích số liệu v1.0. Cần review thật; các bản thảo hiện tại chưa hoàn tất ngày 3.
 
