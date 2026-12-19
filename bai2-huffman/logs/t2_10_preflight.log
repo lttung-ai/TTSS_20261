@@ -1,0 +1,51 @@
+T2-10 preflight | v0.2 | e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad
+Date: 2026-12-14T00:44:34+0700
+Platform: Windows-11-10.0.26300-SP0
+Compiler: c++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 14.2.0
+OpenMP: GCC -fopenmp (4.5)
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_FLAGS:STRING=-Werror
+Checkout status: clean
+
+=== CTest Release (selected output) ===
+1/4 Test #1: Q08_histogram ....................   Passed    0.06 sec
+2/4 Test #2: Q09_offsets ......................   Passed    0.04 sec
+3/4 Test #3: T2_05_encode .....................   Passed    0.04 sec
+4/4 Test #4: T2_06_decode .....................   Passed    0.04 sec
+100% tests passed, 0 tests failed out of 4
+Total Test time (real) =   0.20 sec
+
+=== bash scripts/run_tests.sh build/t210-baseline --big (counts and selected output) ===
+== 2026-12-14T00:42:40+07:00  bin=build/t210-baseline/huffman  commit=e4bd8d3
+Q01_empty: 17 PASS
+Q02_one_byte: 17 PASS
+Q03_single_symbol: 17 PASS
+Q04_tiny: 17 PASS
+Q05_lt_chunk: 17 PASS
+Q06_all256: 17 PASS
+Q06_not_multiple: 25 PASS
+Q06_text: 25 PASS
+Q17_fibonacci: 25 PASS
+Q18_few_chunks: 17 PASS
+Byte-identical seq/par comparisons: 24 PASS
+PASS  Q10 chạy lặp 5 lần cho cùng file nén
+PASS  Q17 độ dài mã tối đa <= 15 với phân bố Fibonacci
+PASS  Q13 bad_magic: báo lỗi (mã thoát 1)
+PASS  Q13 bad_header_byte: báo lỗi (mã thoát 1)
+PASS  Q13 trunc_header: báo lỗi (mã thoát 1)
+PASS  Q13 trunc_payload: báo lỗi (mã thoát 1)
+PASS  Q13 empty: báo lỗi (mã thoát 1)
+PASS  Q16 file 600MB (--mode seq)
+PASS  Q16 file 600MB (--mode par --threads 4)
+== KẾT QUẢ: PASS=203 FAIL=0
+
+=== Supplemental checks on the same binary ===
+PASS Q13: 15/15 error exits (1), existing output file preserved, seq/par static/par dynamic
+PASS Q16: 629145600 input bytes, 600 chunks, useful_bits=5033164800, last_offset=5024776192, SHA256=468de9acbe6dd2d92b0d8d5d555811be52fc7f202ad1aae1a69f8ae0b67fc1ba
+PASS release guard: --require-tag v1.0 rejected v0.2 before writing any output
+PASS Q14 smoke: 3 sizes, 5 repetitions/group, 90 raw rows, 18 summaries checked, 45/45 SHA-256 round-trips
+Q15 smoke: commit, exact tag, clean tree, platform, compiler, CMake flags and OpenMP metadata confirmed; missing automatic keys: cpu_model, mem_total_kb
+
+=== Historical T2-08 sanitizer logs cross-checked against this SHA ===
+tsan.log: CTest 4/4, CLI 201/201, runtime diagnostics=0
+asan.log: CTest 4/4, CLI 201/201, runtime diagnostics=0
