@@ -1,5 +1,6 @@
 """Reproduce both short measurement pipelines in fresh, tagged checkouts."""
 
+import argparse
 import csv
 import fcntl
 import json
@@ -11,14 +12,17 @@ import day1 as c
 from validation import validate_pair
 
 
+HUFFMAN_RELEASE = ("bai2-huffman", "v1.0", "9c67da455f6444b19fccb49beb664cb3b803e25d")
+
+
 def verify_environment(output, tag, sha):
     env = json.loads((output / "env.json").read_text())
     if env["git_commit"] != sha or env["git_tag_exact"] != tag or env["git_dirty"]:
         raise RuntimeError(f"Benchmark environment does not match {tag} at {sha}")
 
 
-def checkout(output, part):
-    name, tag, sha = c.PARTS[part]
+def checkout(output, source):
+    name, tag, sha = source
     tree = output / "source"
     c.run(["git", "clone", "--no-local", c.ROOT, tree], output / "clone.log")
     c.run(["git", "switch", "--detach", tag], output / "checkout.log", tree)
@@ -27,8 +31,8 @@ def checkout(output, part):
     return tree / name, tag, sha
 
 
-def measure(output, part):
-    src, tag, sha = checkout(output, part)
+def measure(output, part, source):
+    src, tag, sha = checkout(output, source)
     def run(label, *args):
         return c.run(args, output / f"{label}.log", src)
 
@@ -77,6 +81,9 @@ def measure(output, part):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--huffman-tag", choices=("v1.0", "v0.2"), default="v1.0")
+    args = parser.parse_args()
     if c.capture(["git", "status", "--porcelain"]):
         raise SystemExit("Chạy bước kiểm tái lập từ checkout sạch.")
     workspace = c.ROOT / "build/tv3"
@@ -85,7 +92,9 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         attempt = Path(mkdtemp(prefix="day4-smoke-", dir=workspace))
         print(f"Hồ sơ tái lập: {c.relative(attempt)}", flush=True)
-        results = {part: measure(attempt / part, part) for part in ("bai1", "bai2")}
+        huffman = HUFFMAN_RELEASE if args.huffman_tag == "v1.0" else c.PARTS["bai2"]
+        results = {part: measure(attempt / part, part, source)
+                   for part, source in (("bai1", c.PARTS["bai1"]), ("bai2", huffman))}
         c.save(attempt / "manifest.json", {"at": c.now(), "kind": "REPRODUCTION_SMOKE",
                "source_sha": c.capture(["git", "rev-parse", "HEAD"]), "results": results})
         print(f"PASS: {c.relative(attempt / 'manifest.json')}")

@@ -1,6 +1,6 @@
 # Tái lập và bàn giao thực nghiệm
 
-Phần chuẩn bị ngày 4 dùng kết quả đã xác minh của Bài 1 và số liệu thử Huffman. Bản phát hành Huffman `v1.0` còn chờ bàn giao. [Tiến độ](STATUS.md) · [Hồ sơ ngày 3](../day3/STATUS.md)
+Huffman `v1.0` đã được gắn tag tại `9c67da4`. Phần đo chính thức còn chờ TV2 bàn giao H09. Tài liệu ngày 4 dùng kết quả Bài 1, benchmark thử Huffman và kiểm đúng trên tag phát hành. [Tiến độ](STATUS.md) · [Hồ sơ kiểm v1.0](../day3/updates/2026-12-19/README.md)
 
 ## Chạy nhanh từ checkout sạch
 
@@ -19,11 +19,11 @@ Sau khi nhánh này được tích hợp, có thể clone nhánh chứa các com
 | Phần | Phiên bản mã | Kiểm đúng và trích mẫu |
 |---|---|---|
 | Bài 1 | `bai1-v1.0` (`6cf2ac0`) | Build Release, bộ unit/CLI gốc, vector `n=10⁶`, seed 1, 4 biến thể, luồng 1 và 2, block 4096, 5 lần mỗi cấu hình |
-| Huffman | `v0.2` (`e4bd8d3`) | Build Release, CTest và CLI, sinh mẫu random 256 KiB seed 1, kiểm SHA-256, seq/par1/par2, chunk 64 KiB, static, pad, 5 lần mỗi cấu hình |
+| Huffman | `v1.0` (`9c67da4`) | Build Release, CTest và CLI, sinh mẫu random 256 KiB seed 1, kiểm SHA-256, seq/par1/par2, chunk 64 KiB, static, pad, 5 lần mỗi cấu hình |
 
 Lệnh in đường dẫn `build/tv3/day4-smoke-*/manifest.json` của lần chạy. Các thư mục `bai1/` và `bai2/` kèm log, CSV thô, CSV tổng hợp, env và PNG. Benchmark nhỏ kiểm khả năng tái lập quy trình. Đối chiếu số cấu hình, phiên bản, SHA đầu vào và kết quả kiểm đúng. Thời gian có thể thay đổi theo máy. Mỗi lần chạy dùng checkout và thư mục đầu ra mới.
 
-Lượt kiểm ngày 18/12 dùng một clone mới của commit `9daf44b`, build bằng Dockerfile của kho. Bài 1 có 35 lượt đo qua 7 cấu hình, xuất 10 hình. Huffman có 30 lượt đo qua 6 cấu hình, 15 lượt giải nén khớp SHA-256, xuất 7 hình. [Manifest](evidence/manifest.json) · [Log và CSV kiểm thử](evidence/)
+Để tái lập lượt kiểm ngày 18/12 trên Huffman `v0.2`, chạy `bash scripts/tv3/docker.sh day4 --huffman-tag v0.2`. [Log và CSV ngày 18/12](evidence/)
 
 ## Ma trận đầy đủ
 
