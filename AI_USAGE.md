@@ -165,6 +165,15 @@
 - Kiểm chứng: 200/200 lượt đo khớp SHA-256. Trung vị `t_decode` nhanh hơn 1,35–1,74 lần trong 20 cấu hình. Release đạt 4/4 CTest, 203/203 ca CLI và hai lượt Q16 600 MiB. TSan + Archer và ASan + UBSan đạt 4/4 CTest và 201/201 ca CLI mỗi bản, với 0 chẩn đoán sanitizer. [Báo cáo và minh chứng T2-16](bai2-huffman/docs/07_t2_16_decode_optimization.md).
 - Tham chiếu: [Commit `fe6d808`](https://github.com/lttung-ai/TTSS_20261/commit/fe6d808e7f46e97a808bec204ee8e8a20bba3244) · [Issue #46](https://github.com/lttung-ai/TTSS_20261/issues/46) · [Pilot của TV3](https://github.com/lttung-ai/TTSS_20261/pull/74).
 
+### T2-07
+
+- Thời gian: 10/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-07 (TV2)
+- Phần đã sử dụng: Nối các bước nén song song theo định dạng `pad`, kiểm tra tham số CLI và áp dụng lịch `static` hoặc `dynamic` cho các vòng lặp theo chunk.
+- Kiểm chứng: Build Release bằng GCC 14.2 và OpenMP với `-Werror`. Bốn bài CTest đạt qua năm lượt lặp và một lượt với `OMP_THREAD_LIMIT=3`. `scripts/run_tests.sh build/t207-review --big` đạt 203/203, gồm 24 lượt so từng byte của file nén tuần tự và song song, cùng lượt nén và giải nén file 600 MiB ở cả hai chế độ. Kiểm thêm offset, bảng thời gian CLI, kích thước chunk từ header khi giải nén và 9 bộ tham số sai.
+- Issue liên quan: #37.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
