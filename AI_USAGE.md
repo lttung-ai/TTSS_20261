@@ -146,6 +146,15 @@
 - Kiểm chứng: So các mục với nhật ký nhánh gốc và review trên GitHub, kiểm đường dẫn theo SHA và rà trùng tiêu đề. Phần rà soát của TV3 chờ xác nhận ở issue T2-14.
 - Tham chiếu: [Bản rà soát ngày 13/12](https://github.com/lttung-ai/TTSS_20261/commit/2639252f6478f7b9becab972ff87712abf076f43) · [Báo cáo T2-11 cập nhật](https://github.com/lttung-ai/TTSS_20261/commit/d18eaf30a896ba3acfee9c0204fcf0d09a73ecf8) · [Issue #44](https://github.com/lttung-ai/TTSS_20261/issues/44).
 
+### T2-15 — Rà soát trên ứng viên Huffman
+
+- Thời gian: 18/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: Cập nhật câu hỏi tổng duyệt T2-15 của TV2 và đánh giá lại các ví dụ trên bản dựng Release mới.
+- Phần đã sử dụng: Cập nhật câu hỏi về bộ đệm bit, cách giải thích speedup và hai ca kiểm đầu vào sai định dạng. [Tài liệu T2-15](bai2-huffman/deliverables/T2-15_tong_duyet.md).
+- Kiểm chứng: Dựng lại `bai1-v1.0` và ứng viên Huffman `fee1c9e`. Bài 1 đạt 1.241 kiểm thử đơn vị và 64/64 ca CLI. Bài 2 đạt 7/7 CTest, 56/56 ca đối chiếu nén–giải nén và 15/15 lượt theo năm dạng Q13. Tái lập hai ca bổ sung mà `seq` chấp nhận còn `par` từ chối.
+- Tham chiếu: [Issue #45](https://github.com/lttung-ai/TTSS_20261/issues/45) · [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
