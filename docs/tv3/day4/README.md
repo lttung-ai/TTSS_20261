@@ -25,6 +25,8 @@ Lệnh in đường dẫn `build/tv3/day4-smoke-*/manifest.json` của lần ch�
 
 Để tái lập lượt kiểm ngày 18/12 trên Huffman `v0.2`, chạy `bash scripts/tv3/docker.sh day4 --huffman-tag v0.2`. [Log và CSV ngày 18/12](evidence/)
 
+Lượt kiểm ngày 19/12 dùng clone mới của `9014bf8`. Bài 1 đạt 35 lượt đo và xuất 10 hình. Huffman `v1.0` đạt 4 CTest và 217 ca CLI, đo 30 lượt, xác minh SHA-256 cả 15 lượt giải nén và xuất 7 hình. Đây là phép kiểm quy trình tái lập trên dữ liệu nhỏ. [Manifest và log ngày 19/12](evidence/v1.0/)
+
 ## Ma trận đầy đủ
 
 Máy đo của nhóm hiện là Mac M3 Pro với Docker Debian 12 aarch64, 11 vCPU. Xem cờ biên dịch, cấu hình OpenMP và giới hạn máy ảo trong [hồ sơ môi trường](../day2/ENVIRONMENT.md). Các lệnh dưới đây dùng thêm dung lượng đĩa cho bộ dữ liệu và các tệp tạm. Bước `prepare` cần tối thiểu 10 GiB đĩa trống và truy cập nguồn dữ liệu công khai nếu chưa có bản cục bộ.
@@ -50,6 +52,6 @@ bash scripts/tv3/docker.sh day3 official_report
 
 - [Bài 1: bản thảo và hình chính thức](../../../bai1-dot-product/deliverables/report/04_results.md).
 - [Huffman: bản thảo và giới hạn của số liệu thử](../../../bai2-huffman/deliverables/report/04_results.md).
-- [Bản thảo PowerPoint 6 slide](../../../bai2-huffman/deliverables/slides/04_experiments_TV3_draft.pptx). Slide 3, 5 và 6 có ghi chú cập nhật khi nhận `v1.0`.
+- [Bản thảo PowerPoint 6 slide](../../../bai2-huffman/deliverables/slides/04_experiments_TV3_draft.pptx). Slide 3 dùng kết quả kiểm đúng `v1.0`. Slide 5 và 6 chờ số liệu hiệu năng chính thức.
 - [Kịch bản trình bày và hỏi đáp](REHEARSAL.md).
 - [Đối chiếu đóng góp và nhật ký AI](REVIEW.md).
