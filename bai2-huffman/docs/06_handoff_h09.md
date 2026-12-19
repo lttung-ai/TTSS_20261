@@ -1,6 +1,6 @@
 # H09 — Ứng viên Huffman v1.0
 
-Ngày 17/12/2026, TV2 chuẩn bị ứng viên `5ffc4fcadfbae572726493fce01d1e84f964bffe` để TV1 review. H09 đang chờ xác nhận SHA phát hành. Tag `v1.0` và xác nhận nhận bàn giao của TV3 được ghi sau khi chốt phiên bản. [T2-10](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Review T1-10](https://github.com/lttung-ai/TTSS_20261/issues/23) · [Dòng H09 trong bảng theo dõi](../../Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx)
+Ngày 17/12/2026, TV2 chuẩn bị ứng viên `5ffc4fcadfbae572726493fce01d1e84f964bffe` để TV1 review. Ngày 19/12/2026, TV1 đã đưa toàn bộ chuỗi PR của TV2 vào `main` và kiểm lại; mã nguồn phát hành là `main` tại `143513f` kèm bản sửa #103 (xem mục "Kiểm tra của TV1 trên main"). TV2 vẫn cần chạy TSan + Archer trên đúng SHA phát hành, và TV3 xác nhận nhận bàn giao sau khi chốt phiên bản. [T2-10](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Review T1-10](https://github.com/lttung-ai/TTSS_20261/issues/23) · [Dòng H09 trong bảng theo dõi](../../Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx)
 
 ## Thành phần của ứng viên
 
@@ -19,9 +19,23 @@ Ngày 17/12/2026, TV2 chuẩn bị ứng viên `5ffc4fcadfbae572726493fce01d1e84
 
 [Log Release, Q16 và kiểm đường chạy benchmark](../logs/t2_10_candidate_release.log) · [Kiểm tra trước đây trên v0.2](https://github.com/lttung-ai/TTSS_20261/blob/9f2cfc50c947f05cdad22a3c5c102c8d3f438d64/bai2-huffman/docs/06_handoff_h09.md)
 
+## Kiểm tra của TV1 trên main (19/12/2026)
+
+Các PR #83–#99 và #75, #81, #102, #103 đã vào `main`. Trong lúc đó, một lần revert T2-07 (#100) làm `main` mất mã `compress_par`; #102 revert lại và khôi phục mã. Sau đó `scripts/run_tests.sh` phát hiện hai ca Q13 mà bộ giải nén tuần tự chấp nhận sai (bit đệm cuối chunk khác 0, file rỗng còn payload); #103 đã sửa.
+
+| Phạm vi | Kết quả |
+|---|---|
+| Release, Linux, GCC 13.3, OpenMP, 2 core, `main` tại `143513f` | 4/4 CTest (Q08, Q09, T2_05, T2_06); `run_tests.sh --big` đạt 219/219, gồm Q01–Q18, 15/15 lượt Q13 và Q16 (600 MiB, `seq` và `par`). |
+| ASan + UBSan (GCC), cùng SHA | 4/4 CTest; `run_tests.sh` 217/217; 0 lỗi bộ nhớ. |
+| Fuzz file nén hỏng (2.700 lượt: lật bit, cắt cụt, nối đuôi, chunk 64/1000/4096), ASan + UBSan | Không có lỗi bộ nhớ hay lỗi runtime. Một số lật bit trong payload vẫn giải ra dữ liệu khác vì định dạng chỉ có CRC cho header, không có CRC cho payload. |
+| Bài 1, cùng `main` | `run_tests.sh` 1241/1241; 64/64 ca mẫu so với `math.fsum`. |
+| TSan + Archer | **Chưa chạy trên SHA này.** GCC/libgomp báo race giả vì không theo dõi barrier của vùng song song, nên bước này cần Clang + libomp như log của TV2. |
+
+Mã nguồn `src/` của `main` giống nhánh T2-16 của TV2, ngoại trừ bảng tra của TV1 (T1-17) và bản sửa #103. Các giá trị trong bảng "Kiểm tra trên SHA ứng viên" bên trên là của SHA `5ffc4fc`, không phải SHA phát hành.
+
 ## Chốt SHA và bàn giao
 
-1. TV1 review bản song song theo T1-10 và xác nhận lựa chọn bảng tra, baseline tuần tự và commit phát hành.
+1. TV1 đã review T2-05, T2-06, T2-16 (đọc mã, chạy test, fuzz) và xác nhận: bảng tra là `DecodeTable` của T1-17, baseline tuần tự là `CanonDecoder` (đã sửa ở #103), commit phát hành là `main` sau khi gộp mục này.
 2. TV2 kiểm lại Q01–Q13 và Q16–Q18, gồm Release, TSan + Archer và ASan + UBSan trên đúng SHA phát hành. Dùng checkout sạch để xác minh tag `v1.0` và ghi SHA cùng log cuối vào H09. Với bản sửa đúng/sai sau đóng băng, tăng tag `v1.0.x` và báo TV3 các cấu hình cần chạy lại. [Quy ước tag](../../CONTRIBUTING.md#3-tag-và-đóng-băng-mã)
 3. TV3 xác nhận H09 trong 24 giờ sau khi nhận, ghi SHA vào [môi trường thực nghiệm](04_environment.md) và đối chiếu trường `git_commit`, `git_tag_exact` trong `env.json` trước khi đo với `--require-tag v1.0`. Q14–Q15 của kết quả chính thức thuộc lượt đo trên máy đã thống nhất. [T3-10](https://github.com/lttung-ai/TTSS_20261/issues/56)
 
