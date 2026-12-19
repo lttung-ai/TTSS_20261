@@ -155,6 +155,16 @@
 - Kiểm chứng: Dựng lại `bai1-v1.0` và ứng viên Huffman `fee1c9e`. Bài 1 đạt 1.241 kiểm thử đơn vị và 64/64 ca CLI. Bài 2 đạt 7/7 CTest, 56/56 ca đối chiếu nén–giải nén và 15/15 lượt theo năm dạng Q13. Tái lập hai ca bổ sung mà `seq` chấp nhận còn `par` từ chối.
 - Tham chiếu: [Issue #45](https://github.com/lttung-ai/TTSS_20261/issues/45) · [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75).
 
+### T2-16
+
+- Thời gian: 17/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-16 (TV2)
+- Tóm tắt yêu cầu: Tối ưu Huffman theo benchmark thử của TV3, đo lại, kiểm thử rồi push.
+- Phần đã sử dụng: Đọc CSV pilot, tối ưu `decode_chunk` bằng bộ đệm bit cục bộ và đo so với `v0.2` trên cùng tập file nén với hai lịch, nhiều mức luồng và kích thước chunk.
+- Kiểm chứng: 200/200 lượt đo khớp SHA-256. Trung vị `t_decode` nhanh hơn 1,35–1,74 lần trong 20 cấu hình. Release đạt 4/4 CTest, 203/203 ca CLI và hai lượt Q16 600 MiB. TSan + Archer và ASan + UBSan đạt 4/4 CTest và 201/201 ca CLI mỗi bản, với 0 chẩn đoán sanitizer. [Báo cáo và minh chứng T2-16](bai2-huffman/docs/07_t2_16_decode_optimization.md).
+- Tham chiếu: [Commit `fe6d808`](https://github.com/lttung-ai/TTSS_20261/commit/fe6d808e7f46e97a808bec204ee8e8a20bba3244) · [Issue #46](https://github.com/lttung-ai/TTSS_20261/issues/46) · [Pilot của TV3](https://github.com/lttung-ai/TTSS_20261/pull/74).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố

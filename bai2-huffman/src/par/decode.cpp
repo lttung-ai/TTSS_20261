@@ -8,34 +8,41 @@
 namespace huf {
 namespace {
 
-uint32_t prefix_index(const uint8_t* payload, uint64_t bit, unsigned available, unsigned width) {
-    uint32_t index = 0;
-    unsigned remaining = available;
-    while (remaining != 0) {
-        const unsigned byte_bits = 8 - bit % 8;
-        const unsigned take = std::min(remaining, byte_bits);
-        const uint32_t bits = (payload[bit / 8] >> (byte_bits - take)) & ((1u << take) - 1);
-        index = (index << take) | bits;
-        bit += take;
-        remaining -= take;
-    }
-    // Phần thiếu chỉ dùng để tra bảng. Độ dài mã vẫn phải nằm trong số bit thật.
-    return index << (width - available);
-}
-
 // Trả số bit hữu ích. Chunk luôn có dữ liệu gốc, nên 0 biểu thị lỗi.
 uint64_t decode_chunk(const uint8_t* payload, uint64_t begin, uint64_t end, bool packed,
                       const DecodeTable& table, uint8_t* output, uint64_t count) {
-    uint64_t bit = begin;
-    for (uint64_t i = 0; i < count; ++i) {
-        const auto available = static_cast<unsigned>(std::min<uint64_t>(table.max_len, end - bit));
-        const uint16_t entry = table.entries[prefix_index(payload, bit, available, table.max_len)];
-        const unsigned length = entry >> 8;
-        if (length == 0 || length > available) return 0;
-        output[i] = static_cast<uint8_t>(entry);
-        bit += length;
+    const unsigned width = table.max_len;
+    const uint32_t mask = (1u << width) - 1;
+    uint64_t next = begin;
+    uint32_t buffer = 0;
+    unsigned buffered = 0;
+    if (begin % 8 != 0) {
+        // Chunk pack có thể bắt đầu và kết thúc giữa cùng một byte.
+        const unsigned leading = 8 - begin % 8;
+        buffered = static_cast<unsigned>(std::min<uint64_t>(leading, end - begin));
+        buffer = (payload[begin / 8] >> (leading - buffered)) & ((1u << buffered) - 1);
+        next += buffered;
     }
 
+    for (uint64_t i = 0; i < count; ++i) {
+        // Giữ lại bit chưa dùng và chỉ nạp thêm tới ranh giới chunk.
+        while (buffered < width && next < end) {
+            const unsigned take = static_cast<unsigned>(std::min<uint64_t>(8, end - next));
+            buffer = (buffer << take) | (payload[next / 8] >> (8 - take));
+            buffered += take;
+            next += take;
+        }
+        // Bit 0 bổ sung chỉ dùng để tra bảng, không được tính là bit của mã.
+        const uint32_t index = buffered >= width ? (buffer >> (buffered - width)) & mask
+                                                 : (buffer << (width - buffered)) & mask;
+        const uint16_t entry = table.entries[index];
+        const unsigned length = entry >> 8;
+        if (length == 0 || length > std::min(buffered, width)) return 0;
+        output[i] = static_cast<uint8_t>(entry);
+        buffered -= length;
+    }
+
+    const uint64_t bit = next - buffered;
     const uint64_t tail = end - bit;
     if (packed) {
         if (tail != 0) return 0;
