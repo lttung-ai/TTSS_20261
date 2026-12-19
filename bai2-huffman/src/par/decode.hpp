@@ -7,7 +7,8 @@
 #include <vector>
 
 namespace huf {
-// TODO(TV2): mỗi chunk giải mã độc lập vào vùng đầu ra riêng; không đọc vượt payload; mã sai -> ném runtime_error.
+// Giải mã mỗi chunk vào vùng đầu ra riêng theo thông tin trong header.
+// Dữ liệu hỏng ném runtime_error và giữ nguyên out.
 void decode_chunks(const uint8_t* payload, uint64_t payload_size, const Header& h, const DecodeTable& tab,
                    const Options& opt, std::vector<uint8_t>& out);
 } // namespace huf

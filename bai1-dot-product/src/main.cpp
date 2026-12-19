@@ -83,6 +83,9 @@ int main(int argc, char** argv) {
 
     int threads = (a.variant == "seq") ? 1 : (a.threads > 0 ? a.threads : omp_get_max_threads());
     omp_set_num_threads(threads);
+    if (a.variant == "block_simd" && std::getenv("OMP_SCHEDULE") == nullptr) {
+        omp_set_schedule(omp_sched_static, 0);
+    }
 
     try {
         std::vector<double> va, vb;

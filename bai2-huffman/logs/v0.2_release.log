@@ -1,0 +1,284 @@
+Release checks on e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad
+
+Start testing: Dec 11 00:01 SE Asia Standard Time
+----------------------------------------------------------
+1/4 Testing: Q08_histogram
+1/4 Test: Q08_histogram
+Command: "E:/TTSS_20261/bai2-huffman/build/t209-review/checkout/bai2-huffman/build/test_histogram.exe"
+Directory: E:/TTSS_20261/bai2-huffman/build/t209-review/checkout/bai2-huffman/build
+"Q08_histogram" start time: Dec 11 00:01 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"Q08_histogram" end time: Dec 11 00:01 SE Asia Standard Time
+"Q08_histogram" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/4 Testing: Q09_offsets
+2/4 Test: Q09_offsets
+Command: "E:/TTSS_20261/bai2-huffman/build/t209-review/checkout/bai2-huffman/build/test_offsets.exe"
+Directory: E:/TTSS_20261/bai2-huffman/build/t209-review/checkout/bai2-huffman/build
+"Q09_offsets" start time: Dec 11 00:01 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"Q09_offsets" end time: Dec 11 00:01 SE Asia Standard Time
+"Q09_offsets" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: T2_05_encode
+3/4 Test: T2_05_encode
+Command: "E:/TTSS_20261/bai2-huffman/build/t209-review/checkout/bai2-huffman/build/test_encode.exe"
+Directory: E:/TTSS_20261/bai2-huffman/build/t209-review/checkout/bai2-huffman/build
+"T2_05_encode" start time: Dec 11 00:01 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"T2_05_encode" end time: Dec 11 00:01 SE Asia Standard Time
+"T2_05_encode" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: T2_06_decode
+4/4 Test: T2_06_decode
+Command: "E:/TTSS_20261/bai2-huffman/build/t209-review/checkout/bai2-huffman/build/test_decode.exe"
+Directory: E:/TTSS_20261/bai2-huffman/build/t209-review/checkout/bai2-huffman/build
+"T2_06_decode" start time: Dec 11 00:01 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"T2_06_decode" end time: Dec 11 00:01 SE Asia Standard Time
+"T2_06_decode" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 11 00:01 SE Asia Standard Time
+
+== 2026-12-11T00:01:30+07:00  bin=build/huffman  commit=e4bd8d3
+PASS  Q01_empty round-trip (--mode seq --chunk 1024)
+PASS  Q01_empty round-trip (--mode par --threads 1 --chunk 1024)
+PASS  Q01_empty round-trip (--mode par --threads 2 --chunk 1024)
+PASS  Q01_empty round-trip (--mode par --threads 4 --chunk 1024)
+PASS  Q01_empty round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q01_empty round-trip (--mode seq --chunk 65536)
+PASS  Q01_empty round-trip (--mode par --threads 1 --chunk 65536)
+PASS  Q01_empty round-trip (--mode par --threads 2 --chunk 65536)
+PASS  Q01_empty round-trip (--mode par --threads 4 --chunk 65536)
+PASS  Q01_empty round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q01_empty round-trip (--mode seq --chunk 1048576)
+PASS  Q01_empty round-trip (--mode par --threads 1 --chunk 1048576)
+PASS  Q01_empty round-trip (--mode par --threads 2 --chunk 1048576)
+PASS  Q01_empty round-trip (--mode par --threads 4 --chunk 1048576)
+PASS  Q01_empty round-trip (--mode par --threads 8 --chunk 1048576)
+PASS  Q01_empty schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+PASS  Q01_empty schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q02_one_byte round-trip (--mode seq --chunk 1024)
+PASS  Q02_one_byte round-trip (--mode par --threads 1 --chunk 1024)
+PASS  Q02_one_byte round-trip (--mode par --threads 2 --chunk 1024)
+PASS  Q02_one_byte round-trip (--mode par --threads 4 --chunk 1024)
+PASS  Q02_one_byte round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q02_one_byte round-trip (--mode seq --chunk 65536)
+PASS  Q02_one_byte round-trip (--mode par --threads 1 --chunk 65536)
+PASS  Q02_one_byte round-trip (--mode par --threads 2 --chunk 65536)
+PASS  Q02_one_byte round-trip (--mode par --threads 4 --chunk 65536)
+PASS  Q02_one_byte round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q02_one_byte round-trip (--mode seq --chunk 1048576)
+PASS  Q02_one_byte round-trip (--mode par --threads 1 --chunk 1048576)
+PASS  Q02_one_byte round-trip (--mode par --threads 2 --chunk 1048576)
+PASS  Q02_one_byte round-trip (--mode par --threads 4 --chunk 1048576)
+PASS  Q02_one_byte round-trip (--mode par --threads 8 --chunk 1048576)
+PASS  Q02_one_byte schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+PASS  Q02_one_byte schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q03_single_symbol round-trip (--mode seq --chunk 1024)
+PASS  Q03_single_symbol round-trip (--mode par --threads 1 --chunk 1024)
+PASS  Q03_single_symbol round-trip (--mode par --threads 2 --chunk 1024)
+PASS  Q03_single_symbol round-trip (--mode par --threads 4 --chunk 1024)
+PASS  Q03_single_symbol round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q03_single_symbol round-trip (--mode seq --chunk 65536)
+PASS  Q03_single_symbol round-trip (--mode par --threads 1 --chunk 65536)
+PASS  Q03_single_symbol round-trip (--mode par --threads 2 --chunk 65536)
+PASS  Q03_single_symbol round-trip (--mode par --threads 4 --chunk 65536)
+PASS  Q03_single_symbol round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q03_single_symbol round-trip (--mode seq --chunk 1048576)
+PASS  Q03_single_symbol round-trip (--mode par --threads 1 --chunk 1048576)
+PASS  Q03_single_symbol round-trip (--mode par --threads 2 --chunk 1048576)
+PASS  Q03_single_symbol round-trip (--mode par --threads 4 --chunk 1048576)
+PASS  Q03_single_symbol round-trip (--mode par --threads 8 --chunk 1048576)
+PASS  Q03_single_symbol schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+PASS  Q03_single_symbol schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q04_tiny round-trip (--mode seq --chunk 1024)
+PASS  Q04_tiny round-trip (--mode par --threads 1 --chunk 1024)
+PASS  Q04_tiny round-trip (--mode par --threads 2 --chunk 1024)
+PASS  Q04_tiny round-trip (--mode par --threads 4 --chunk 1024)
+PASS  Q04_tiny round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q04_tiny round-trip (--mode seq --chunk 65536)
+PASS  Q04_tiny round-trip (--mode par --threads 1 --chunk 65536)
+PASS  Q04_tiny round-trip (--mode par --threads 2 --chunk 65536)
+PASS  Q04_tiny round-trip (--mode par --threads 4 --chunk 65536)
+PASS  Q04_tiny round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q04_tiny round-trip (--mode seq --chunk 1048576)
+PASS  Q04_tiny round-trip (--mode par --threads 1 --chunk 1048576)
+PASS  Q04_tiny round-trip (--mode par --threads 2 --chunk 1048576)
+PASS  Q04_tiny round-trip (--mode par --threads 4 --chunk 1048576)
+PASS  Q04_tiny round-trip (--mode par --threads 8 --chunk 1048576)
+PASS  Q04_tiny schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+PASS  Q04_tiny schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q05_lt_chunk round-trip (--mode seq --chunk 1024)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 1 --chunk 1024)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 2 --chunk 1024)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 4 --chunk 1024)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q05_lt_chunk round-trip (--mode seq --chunk 65536)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 1 --chunk 65536)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 2 --chunk 65536)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 4 --chunk 65536)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q05_lt_chunk round-trip (--mode seq --chunk 1048576)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 1 --chunk 1048576)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 2 --chunk 1048576)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 4 --chunk 1048576)
+PASS  Q05_lt_chunk round-trip (--mode par --threads 8 --chunk 1048576)
+PASS  Q05_lt_chunk schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+PASS  Q05_lt_chunk schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q06_all256 round-trip (--mode seq --chunk 1024)
+PASS  Q06_all256 round-trip (--mode par --threads 1 --chunk 1024)
+PASS  Q06_all256 round-trip (--mode par --threads 2 --chunk 1024)
+PASS  Q06_all256 round-trip (--mode par --threads 4 --chunk 1024)
+PASS  Q06_all256 round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q06_all256 round-trip (--mode seq --chunk 65536)
+PASS  Q06_all256 round-trip (--mode par --threads 1 --chunk 65536)
+PASS  Q06_all256 round-trip (--mode par --threads 2 --chunk 65536)
+PASS  Q06_all256 round-trip (--mode par --threads 4 --chunk 65536)
+PASS  Q06_all256 round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q06_all256 round-trip (--mode seq --chunk 1048576)
+PASS  Q06_all256 round-trip (--mode par --threads 1 --chunk 1048576)
+PASS  Q06_all256 round-trip (--mode par --threads 2 --chunk 1048576)
+PASS  Q06_all256 round-trip (--mode par --threads 4 --chunk 1048576)
+PASS  Q06_all256 round-trip (--mode par --threads 8 --chunk 1048576)
+PASS  Q06_all256 schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+PASS  Q06_all256 schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q06_not_multiple round-trip (--mode seq --chunk 1024)
+PASS  Q06_not_multiple round-trip (--mode par --threads 1 --chunk 1024)
+PASS  Q06_not_multiple round-trip (--mode par --threads 2 --chunk 1024)
+PASS  Q06_not_multiple round-trip (--mode par --threads 4 --chunk 1024)
+PASS  Q06_not_multiple round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q06_not_multiple round-trip (--mode seq --chunk 65536)
+PASS  Q06_not_multiple round-trip (--mode par --threads 1 --chunk 65536)
+PASS  Q06_not_multiple round-trip (--mode par --threads 2 --chunk 65536)
+PASS  Q06_not_multiple round-trip (--mode par --threads 4 --chunk 65536)
+PASS  Q06_not_multiple round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q06_not_multiple round-trip (--mode seq --chunk 1048576)
+PASS  Q06_not_multiple round-trip (--mode par --threads 1 --chunk 1048576)
+PASS  Q06_not_multiple round-trip (--mode par --threads 2 --chunk 1048576)
+PASS  Q06_not_multiple round-trip (--mode par --threads 4 --chunk 1048576)
+PASS  Q06_not_multiple round-trip (--mode par --threads 8 --chunk 1048576)
+PASS  Q06_not_multiple schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+PASS  Q06_not_multiple schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q06_text round-trip (--mode seq --chunk 1024)
+PASS  Q06_text round-trip (--mode par --threads 1 --chunk 1024)
+PASS  Q06_text round-trip (--mode par --threads 2 --chunk 1024)
+PASS  Q06_text round-trip (--mode par --threads 4 --chunk 1024)
+PASS  Q06_text round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q06_text round-trip (--mode seq --chunk 65536)
+PASS  Q06_text round-trip (--mode par --threads 1 --chunk 65536)
+PASS  Q06_text round-trip (--mode par --threads 2 --chunk 65536)
+PASS  Q06_text round-trip (--mode par --threads 4 --chunk 65536)
+PASS  Q06_text round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q06_text round-trip (--mode seq --chunk 1048576)
+PASS  Q06_text round-trip (--mode par --threads 1 --chunk 1048576)
+PASS  Q06_text round-trip (--mode par --threads 2 --chunk 1048576)
+PASS  Q06_text round-trip (--mode par --threads 4 --chunk 1048576)
+PASS  Q06_text round-trip (--mode par --threads 8 --chunk 1048576)
+PASS  Q06_text schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+PASS  Q06_text schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q17_fibonacci round-trip (--mode seq --chunk 1024)
+PASS  Q17_fibonacci round-trip (--mode par --threads 1 --chunk 1024)
+PASS  Q17_fibonacci round-trip (--mode par --threads 2 --chunk 1024)
+PASS  Q17_fibonacci round-trip (--mode par --threads 4 --chunk 1024)
+PASS  Q17_fibonacci round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q17_fibonacci round-trip (--mode seq --chunk 65536)
+PASS  Q17_fibonacci round-trip (--mode par --threads 1 --chunk 65536)
+PASS  Q17_fibonacci round-trip (--mode par --threads 2 --chunk 65536)
+PASS  Q17_fibonacci round-trip (--mode par --threads 4 --chunk 65536)
+PASS  Q17_fibonacci round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q17_fibonacci round-trip (--mode seq --chunk 1048576)
+PASS  Q17_fibonacci round-trip (--mode par --threads 1 --chunk 1048576)
+PASS  Q17_fibonacci round-trip (--mode par --threads 2 --chunk 1048576)
+PASS  Q17_fibonacci round-trip (--mode par --threads 4 --chunk 1048576)
+PASS  Q17_fibonacci round-trip (--mode par --threads 8 --chunk 1048576)
+PASS  Q17_fibonacci schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+PASS  Q17_fibonacci schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q18_few_chunks round-trip (--mode seq --chunk 1024)
+PASS  Q18_few_chunks round-trip (--mode par --threads 1 --chunk 1024)
+PASS  Q18_few_chunks round-trip (--mode par --threads 2 --chunk 1024)
+PASS  Q18_few_chunks round-trip (--mode par --threads 4 --chunk 1024)
+PASS  Q18_few_chunks round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q18_few_chunks round-trip (--mode seq --chunk 65536)
+PASS  Q18_few_chunks round-trip (--mode par --threads 1 --chunk 65536)
+PASS  Q18_few_chunks round-trip (--mode par --threads 2 --chunk 65536)
+PASS  Q18_few_chunks round-trip (--mode par --threads 4 --chunk 65536)
+PASS  Q18_few_chunks round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q18_few_chunks round-trip (--mode seq --chunk 1048576)
+PASS  Q18_few_chunks round-trip (--mode par --threads 1 --chunk 1048576)
+PASS  Q18_few_chunks round-trip (--mode par --threads 2 --chunk 1048576)
+PASS  Q18_few_chunks round-trip (--mode par --threads 4 --chunk 1048576)
+PASS  Q18_few_chunks round-trip (--mode par --threads 8 --chunk 1048576)
+PASS  Q18_few_chunks schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+PASS  Q18_few_chunks schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q06_text: seq = par (file nén giống nhau), threads=1 schedule=static
+PASS  Q06_text: seq = par (file nén giống nhau), threads=2 schedule=static
+PASS  Q06_text: seq = par (file nén giống nhau), threads=4 schedule=static
+PASS  Q06_text: seq = par (file nén giống nhau), threads=8 schedule=static
+PASS  Q06_text: seq = par (file nén giống nhau), threads=1 schedule=dynamic
+PASS  Q06_text: seq = par (file nén giống nhau), threads=2 schedule=dynamic
+PASS  Q06_text: seq = par (file nén giống nhau), threads=4 schedule=dynamic
+PASS  Q06_text: seq = par (file nén giống nhau), threads=8 schedule=dynamic
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=1 schedule=static
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=2 schedule=static
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=4 schedule=static
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=8 schedule=static
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=1 schedule=dynamic
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=2 schedule=dynamic
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=4 schedule=dynamic
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=8 schedule=dynamic
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=1 schedule=static
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=2 schedule=static
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=4 schedule=static
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=8 schedule=static
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=1 schedule=dynamic
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=2 schedule=dynamic
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=4 schedule=dynamic
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=8 schedule=dynamic
+PASS  Q10 chạy lặp 5 lần cho cùng file nén
+PASS  Q17 độ dài mã tối đa <= 15 với phân bố Fibonacci
+PASS  Q13 bad_magic: báo lỗi (mã thoát 1)
+PASS  Q13 bad_header_byte: báo lỗi (mã thoát 1)
+PASS  Q13 trunc_header: báo lỗi (mã thoát 1)
+PASS  Q13 trunc_payload: báo lỗi (mã thoát 1)
+PASS  Q13 empty: báo lỗi (mã thoát 1)
+-- Bỏ qua Q16 (dùng --big để chạy)
+== KẾT QUẢ: PASS=201 FAIL=0   (log: /e/TTSS_20261/bai2-huffman/build/t209-review/checkout/bai2-huffman/tests/logs/tests_20261211_000130.log)
+
+Tested commit e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad
+PASS Q09 pad layout: sizes 5/2/3, 7 useful bits, offsets 0/8/16, payload 80 60 00
+PASS Q10 schedule=static threads=1 repetitions=5, byte-identical with seq
+PASS Q10 schedule=static threads=2 repetitions=5, byte-identical with seq
+PASS Q10 schedule=static threads=4 repetitions=5, byte-identical with seq
+PASS Q10 schedule=static threads=8 repetitions=5, byte-identical with seq
+PASS Q10 schedule=dynamic threads=1 repetitions=5, byte-identical with seq
+PASS Q10 schedule=dynamic threads=2 repetitions=5, byte-identical with seq
+PASS Q10 schedule=dynamic threads=4 repetitions=5, byte-identical with seq
+PASS Q10 schedule=dynamic threads=8 repetitions=5, byte-identical with seq
+PASS Q10 total=40, archive SHA-256=aa37738e2a508ce1ec20850b4ae5d09a4e3ce55c85608d2f69bbbf8584d59175
+
+PASS v0.2 benchmark smoke: 50 raw rows, 10 summaries, 25/25 round-trips, correct SHA and clean checkout
