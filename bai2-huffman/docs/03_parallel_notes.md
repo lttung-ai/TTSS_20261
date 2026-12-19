@@ -55,7 +55,9 @@ Ca kiểm `T2_05_encode` đối chiếu từng byte với ví dụ tính tay và
 
 Mỗi luồng bắt đầu tại `chunk_bit_offset[i]`, tra bảng giải mã chuẩn tắc từ T1-17 và ghi đúng số byte gốc của chunk vào vùng đầu ra riêng. Chunk cuối ghi số byte gốc còn lại. Giới hạn đọc ở offset chunk kế tiếp hoặc ở cuối payload thực đối với chunk cuối. Với `pack`, giới hạn chunk cuối còn phải tính đến số bit hữu ích. Khi tra bảng với ít bit còn lại, chỉ lấy các bit có sẵn và kiểm tra độ dài mã trả về nằm trong giới hạn. Nếu phát hiện mã sai hoặc thiếu bit trong vùng OpenMP, ghi nhận lỗi và báo sau khi các luồng kết thúc.
 
-**Điểm cần TV1 chốt ở T1-04.** Ví dụ `pad` có offset 16 với `payload_bits = 9`; do đó điều kiện offset nằm trong `[0, payload_bits]` ở §6 mâu thuẫn với cách đếm bit hữu ích ở §5. Đề xuất ở chế độ `pad` là kiểm offset theo kích thước payload thực, kiểm căn byte và kiểm tổng bit hữu ích sau giải mã. Cần thống nhất kiểm tra này trước khi cài phần đọc header và chạy Q13.
+Ở chế độ `pad`, ví dụ mục 2 có offset 16 và chỉ 9 bit hữu ích. Trình đọc header hiện kiểm offset theo kích thước payload thực và yêu cầu căn byte. Bộ giải nén kiểm thêm padding toàn bit 0 và đối chiếu tổng bit đã dùng với `payload_bits` sau khi các luồng kết thúc.
+
+T2-06 dùng bảng tra tiền tố dựng một lần từ mã chuẩn tắc. CLI giải nén định dạng `pad` do bản nén tuần tự tạo. Kiểm thử `T2_06_decode` còn dùng payload `pack` đã tách header để kiểm ranh giới bit dùng chung một byte. Chạy `ctest --test-dir build -R T2_06_decode --output-on-failure` từ thư mục `bai2-huffman/` sau khi build.
 
 ## 5. Lịch chia việc
 

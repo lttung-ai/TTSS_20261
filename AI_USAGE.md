@@ -96,6 +96,15 @@
 - Kiểm chứng: Build Release bằng CMake với GCC 14.2, OpenMP và `-Werror`. Q08, Q09 và T2_05 đều đạt qua 5 lần lặp và khi giới hạn OpenMP còn 3 luồng. Test T2_05 cũng đạt dưới AddressSanitizer với Clang 19.1.7 và libomp trên Windows. Kiểm từng byte, dữ liệu rỗng, chunk cuối ngắn, mã 15 bit và offset sai.
 - Issue liên quan: #35.
 
+### T2-06
+
+- Thời gian: 10/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-06 (TV2)
+- Phần đã sử dụng: Cài bảng tra giải mã từ mã chuẩn tắc, giải nén từng chunk theo offset bit 64-bit và nối với CLI sử dụng phần đọc header của TV1.
+- Kiểm chứng: Build Release bằng GCC 14.2, OpenMP và `-Werror`. Cả bốn bài CTest đạt qua năm lần lặp và một lượt giới hạn ba luồng. Test `T2_06_decode` đạt dưới AddressSanitizer với Clang và LLVM OpenMP trên Windows. CLI giải nén song song khớp dữ liệu gốc và bản tuần tự qua 128 cấu hình `pad`, đồng thời báo lỗi đúng với ba file nén hỏng.
+- Issue liên quan: #36.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
