@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-17T14:15:55+07:00",
+  "candidate_source": "fee1c9efc78d61fcb93ee93c0076a427df9af509",
+  "rehearsal": [
+    {
+      "file": "random_100MiB.bin",
+      "op": "compress",
+      "schedule": "static",
+      "chunk": 1048576,
+      "median_total": 0.098118667,
+      "iqr_over_median": 0.040273519003269725
+    },
+    {
+      "file": "random_100MiB.bin",
+      "op": "compress",
+      "schedule": "dynamic",
+      "chunk": 65536,
+      "median_total": 0.093626917,
+      "iqr_over_median": 0.025876180457805698
+    },
+    {
+      "file": "random_100MiB.bin",
+      "op": "decompress",
+      "schedule": "static",
+      "chunk": 1048576,
+      "median_total": 0.107909542,
+      "iqr_over_median": 0.05526889364427108
+    },
+    {
+      "file": "random_100MiB.bin",
+      "op": "decompress",
+      "schedule": "dynamic",
+      "chunk": 65536,
+      "median_total": 0.101332792,
+      "iqr_over_median": 0.06704106208777894
+    },
+    {
+      "file": "skewed_100MiB.bin",
+      "op": "compress",
+      "schedule": "static",
+      "chunk": 262144,
+      "median_total": 0.103222667,
+      "iqr_over_median": 0.019598408554973655
+    },
+    {
+      "file": "skewed_100MiB.bin",
+      "op": "compress",
+      "schedule": "dynamic",
+      "chunk": 65536,
+      "median_total": 0.097737375,
+      "iqr_over_median": 0.001378694690746391
+    },
+    {
+      "file": "skewed_100MiB.bin",
+      "op": "decompress",
+      "schedule": "static",
+      "chunk": 65536,
+      "median_total": 0.132899875,
+      "iqr_over_median": 0.019495255356711195
+    },
+    {
+      "file": "skewed_100MiB.bin",
+      "op": "decompress",
+      "schedule": "dynamic",
+      "chunk": 65536,
+      "median_total": 0.129083084,
+      "iqr_over_median": 0.05115698196364763
+    }
+  ],
+  "official_huffman": "NOT_MEASURED",
+  "candidate_raw_rows": 60,
+  "rehearsal_raw_rows": 320
+}
