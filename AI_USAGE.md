@@ -86,6 +86,15 @@
 - Kiểm chứng: Với từng lịch `static` và `dynamic,1`, cả TSan và ASan đều đạt 1.241 kiểm thử đơn vị và 64 cấu hình CLI. TSan chạy với Clang 16.0.6 và Archer trên Debian 12. Kết quả và giới hạn của mỗi lượt được ghi trong [ghi chú P1-07](bai1-dot-product/docs/06_sanitizer_checks.md).
 - Issue liên quan: #7.
 
+### P1-10
+
+- Thời gian: 08/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: P1-10 (TV2)
+- Phần đã sử dụng: Chuẩn bị mốc `bai1-v1.0`, chạy lại bộ test Bài 1 trên commit được chọn và ghi hướng dẫn bàn giao cho TV3.
+- Kiểm chứng: Đối chiếu SHA của commit và SHA-256 của gói mã. Chạy Release, ASan + UBSan, TSan + Archer trên Debian 12 với cả hai lịch OpenMP. Sáu lượt đạt 1.241/1.241 test đơn vị và 64/64 cấu hình CLI mỗi lượt. Ghi kết quả và điều kiện build trong [tài liệu môi trường Bài 1](bai1-dot-product/docs/03_environment.md#mốc-bàn-giao-p1-10).
+- Issue liên quan: #10.
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
