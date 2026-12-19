@@ -7,7 +7,9 @@
 
 #include <omp.h>
 
-#include <charconv>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
@@ -19,14 +21,7 @@ using namespace huf;
 static void usage() {
     std::cerr <<
         "Dùng: huffman <compress|decompress> --in FILE --out FILE [--mode seq|par] [--threads N]\n"
-        "              [--chunk BYTES] [--schedule static|dynamic] [--boundary pad] [--timing-csv FILE]\n";
-}
-
-template <typename Integer>
-static bool parse_positive(const std::string& text, Integer& value) {
-    const char* end = text.data() + text.size();
-    const auto parsed = std::from_chars(text.data(), end, value);
-    return parsed.ec == std::errc{} && parsed.ptr == end && value > 0;
+        "              [--chunk BYTES] [--schedule static|dynamic] [--boundary pad|or] [--timing-csv FILE]\n";
 }
 
 static bool parse_args(int argc, char** argv, Options& o) {
@@ -46,13 +41,18 @@ static bool parse_args(int argc, char** argv, Options& o) {
             if (!next(v)) return false;
             if (v == "seq") o.par = false; else if (v == "par") o.par = true; else return false;
         } else if (a == "--threads") {
-            if (!next(v) || !parse_positive(v, o.threads)) return false;
+            if (!next(v)) return false;
+            o.threads = std::atoi(v.c_str());
+            if (o.threads < 1) return false;
         } else if (a == "--chunk") {
-            if (!next(v) || !parse_positive(v, o.chunk)) return false;
+            if (!next(v)) return false;
+            unsigned long long c = std::strtoull(v.c_str(), nullptr, 10);
+            if (c == 0 || c > 0xFFFFFFFFull) return false;
+            o.chunk = static_cast<uint32_t>(c);
         } else if (a == "--schedule") {
             if (!next(o.schedule) || (o.schedule != "static" && o.schedule != "dynamic")) return false;
         } else if (a == "--boundary") {
-            if (!next(o.boundary) || o.boundary != "pad") return false;
+            if (!next(o.boundary) || (o.boundary != "pad" && o.boundary != "or")) return false;
         } else return false;
     }
     return !o.in_path.empty() && !o.out_path.empty();
