@@ -54,6 +54,15 @@
 - Kiểm chứng: Đối chiếu SHA-256 của hai CSV với hồ sơ TV3, tính lại thống kê từ 60 lượt chạy, kiểm tra các vùng đo trong mã nguồn đúng SHA và ghi rõ phần chờ benchmark v1.0.
 - Tham chiếu: [Issue #42](https://github.com/lttung-ai/TTSS_20261/issues/42) · [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76).
 
+### T2-13
+
+- Thời gian: 13/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-13 (TV2)
+- Phần đã sử dụng: Soạn [slide Huffman song song](bai2-huffman/deliverables/slides/03_parallel_T2-13.pptx) về cách triển khai OpenMP và kết quả kiểm thử `v0.2`, dựa trên báo cáo T2-11 và log bàn giao H05.
+- Kiểm chứng: Đối chiếu ví dụ `pad`, dung lượng bộ nhớ phụ và số ca đạt với mã và log. Rà bản render của từng slide, bảng có thể chỉnh sửa và nguồn trong ghi chú thuyết trình.
+- Issue liên quan: #43.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
