@@ -15,6 +15,7 @@ for a in "$@"; do
   esac
 done
 BIN="$BUILD/huffman"
+[ -x "$BIN" ] || { [ ! -x "$BIN.exe" ] || BIN="$BIN.exe"; }
 [ -x "$BIN" ] || { echo "Không thấy $BIN — hãy build trước (xem README)."; exit 2; }
 command -v sha256sum >/dev/null || { echo "Cần sha256sum"; exit 2; }
 command -v python3  >/dev/null || { echo "Cần python3"; exit 2; }
@@ -88,11 +89,19 @@ done
 for f in "$TMP"/Q06_text.bin "$TMP"/Q06_not_multiple.bin "$TMP"/Q17_fibonacci.bin; do
   [ "$SEQONLY" = 1 ] && break
   name="$(basename "$f" .bin)"
-  "$BIN" compress --in "$f" --out "$TMP/s.huf" --mode seq --chunk 65536 >>"$LOG" 2>&1
-  for th in 1 2 4 8; do
-    "$BIN" compress --in "$f" --out "$TMP/p.huf" --mode par --threads "$th" --chunk 65536 >>"$LOG" 2>&1
-    if cmp -s "$TMP/s.huf" "$TMP/p.huf"; then ok "$name: seq = par (file nén giống nhau), threads=$th"
-    else bad "$name: file nén seq khác par, threads=$th"; fi
+  if ! "$BIN" compress --in "$f" --out "$TMP/s.huf" --mode seq --chunk 65536 >>"$LOG" 2>&1; then
+    bad "$name: không tạo được file nén tuần tự để đối chiếu"
+    continue
+  fi
+  for sch in static dynamic; do
+    for th in 1 2 4 8; do
+      if "$BIN" compress --in "$f" --out "$TMP/p.huf" --mode par --threads "$th" --chunk 65536 \
+          --schedule "$sch" --boundary pad >>"$LOG" 2>&1 && cmp -s "$TMP/s.huf" "$TMP/p.huf"; then
+        ok "$name: seq = par (file nén giống nhau), threads=$th schedule=$sch"
+      else
+        bad "$name: nén par lỗi hoặc file nén seq khác par, threads=$th schedule=$sch"
+      fi
+    done
   done
 done
 
@@ -117,24 +126,63 @@ sys.exit(0 if ok else 1)
 PY
 then ok "Q17 độ dài mã tối đa <= 15 với phân bố Fibonacci"; else bad "Q17 header: độ dài mã vượt 15 hoặc header sai"; fi
 
-# ---------- Q13: file nén hỏng phải báo lỗi (mã thoát 1..127), không crash (>=128) ----------
-SRC="$TMP/Q06_text.bin"
-"$BIN" compress --in "$SRC" --out "$TMP/good.huf" --mode seq >>"$LOG" 2>&1
-corrupt_check() {  # corrupt_check <tên> <file hỏng>
-  "$BIN" decompress --in "$2" --out "$TMP/c.dec" --mode seq >>"$LOG" 2>&1; local rc=$?
-  if [ $rc -ge 1 ] && [ $rc -lt 128 ]; then ok "Q13 $1: báo lỗi (mã thoát $rc)"; else bad "Q13 $1: mã thoát $rc (mong đợi 1..127)"; fi
+# ---------- Q13: file nén hỏng phải trả mã lỗi CLI và giữ nguyên file đầu ra ----------
+if ! {
+  printf 'BAACA' > "$TMP/pad_source.bin" &&
+  "$BIN" compress --in "$TMP/Q06_text.bin" --out "$TMP/good.huf" --mode seq &&
+  "$BIN" compress --in "$TMP/pad_source.bin" --out "$TMP/good_pad.huf" --mode seq --chunk 2 &&
+  "$BIN" compress --in "$TMP/Q01_empty.bin" --out "$TMP/good_empty.huf" --mode seq
+} >>"$LOG" 2>&1; then
+  say "Q13: không tạo được file nén mẫu"
+  exit 1
+fi
+printf 'existing output\n' > "$TMP/c.expected"
+corrupt_check() {  # corrupt_check <tên> <file hỏng> <tham số giải nén>
+  local name="$1" input="$2"
+  shift 2
+  cp "$TMP/c.expected" "$TMP/c.dec" || exit 1
+  "$BIN" decompress --in "$input" --out "$TMP/c.dec" "$@" >>"$LOG" 2>&1
+  local rc=$?
+  if [ "$rc" -eq 1 ] && cmp -s "$TMP/c.expected" "$TMP/c.dec"; then
+    ok "Q13 $name: báo lỗi và giữ nguyên đầu ra ($*)"
+  else
+    bad "Q13 $name: mã thoát $rc hoặc file đầu ra bị thay đổi ($*)"
+  fi
 }
-python3 - "$TMP" <<'PY'
-import sys, os
-d = sys.argv[1]
-g = open(os.path.join(d, "good.huf"), "rb").read()
-open(os.path.join(d, "bad_magic.huf"), "wb").write(b"XXXX" + g[4:])
-open(os.path.join(d, "bad_header_byte.huf"), "wb").write(g[:40] + bytes([g[40] ^ 0xFF]) + g[41:])
-open(os.path.join(d, "trunc_header.huf"), "wb").write(g[:20])
-open(os.path.join(d, "trunc_payload.huf"), "wb").write(g[: len(g) // 2])
-open(os.path.join(d, "empty.huf"), "wb").write(b"")
+if ! python3 - "$TMP" <<'PY'
+from pathlib import Path
+import sys
+
+d = Path(sys.argv[1])
+g = (d / "good.huf").read_bytes()
+(d / "bad_magic.huf").write_bytes(b"XXXX" + g[4:])
+(d / "bad_header_byte.huf").write_bytes(g[:40] + bytes([g[40] ^ 0xFF]) + g[41:])
+(d / "trunc_header.huf").write_bytes(g[:20])
+(d / "trunc_payload.huf").write_bytes(g[: len(g) // 2])
+(d / "empty.huf").write_bytes(b"")
+
+# Chunk cuối của BAACA chỉ chứa A; bit thấp nhất của byte cuối là bit đệm.
+padded = (d / "good_pad.huf").read_bytes()
+if padded[-1] & 1:
+    raise ValueError("Q13: bit đệm cuối của file mẫu phải bằng 0")
+(d / "nonzero_tail_padding.huf").write_bytes(padded[:-1] + bytes([padded[-1] | 1]))
+
+# File nén của dữ liệu rỗng chỉ có header; nối một byte để tạo payload thừa.
+empty_archive = (d / "good_empty.huf").read_bytes()
+(d / "empty_with_payload.huf").write_bytes(empty_archive + b"\x00")
 PY
-for n in bad_magic bad_header_byte trunc_header trunc_payload empty; do corrupt_check "$n" "$TMP/$n.huf"; done
+then
+  say "Q13: không tạo được dữ liệu kiểm thử file nén hỏng"
+  exit 1
+fi
+for n in bad_magic bad_header_byte trunc_header trunc_payload empty nonzero_tail_padding empty_with_payload; do
+  corrupt_check "$n" "$TMP/$n.huf" --mode seq
+  if [ "$SEQONLY" = 0 ]; then
+    for schedule in static dynamic; do
+      corrupt_check "$n" "$TMP/$n.huf" --mode par --threads 4 --schedule "$schedule"
+    done
+  fi
+done
 
 # ---------- Q16: file lớn (tổng bit nén > 2^32) — chỉ chạy khi --big ----------
 if [ "$BIG" = 1 ]; then

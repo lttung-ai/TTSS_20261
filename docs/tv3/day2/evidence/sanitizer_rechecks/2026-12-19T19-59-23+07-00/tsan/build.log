@@ -1,0 +1,8 @@
+{"started_at": "2026-12-19T19:59:29+07:00", "cwd": "build/tv3/day1/checkouts/bai2/bai2-huffman", "argv": ["cmake", "--build", "build/day2-tsan", "--parallel", "4"]}
+[ 10%] Built target test_offsets
+[ 25%] Built target test_histogram
+[ 39%] Built target test_encode
+[ 78%] Built target huffman
+[100%] Built target test_decode
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.166870
