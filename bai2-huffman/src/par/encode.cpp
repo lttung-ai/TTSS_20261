@@ -1,5 +1,6 @@
 #include "par/encode.hpp"
 #include "common/format.hpp"
+#include "par/schedule.hpp"
 
 #include <algorithm>
 #include <cstddef>
@@ -52,6 +53,7 @@ void encode_chunks(const uint8_t* data, uint64_t n, const Options& opt, const Ca
     if (opt.boundary != "pad") {
         throw std::invalid_argument("encode_chunks: chỉ hỗ trợ --boundary pad");
     }
+    ScopedChunkSchedule chunk_schedule(opt.schedule);
     if (n == 0) {
         if (!offsets.empty()) throw std::invalid_argument("encode_chunks: file rỗng không có offset");
         payload.clear();
@@ -98,7 +100,7 @@ void encode_chunks(const uint8_t* data, uint64_t n, const Options& opt, const Ca
 
     const int thread_count = opt.threads > 0 ? opt.threads : omp_get_max_threads();
     bool valid = true;
-    #pragma omp parallel for if(num_chunks > 1) num_threads(thread_count) schedule(static) reduction(&&:valid)
+    #pragma omp parallel for if(num_chunks > 1) num_threads(thread_count) schedule(runtime) reduction(&&:valid)
     for (uint64_t i = 0; i < num_chunks; ++i) {
         const uint64_t start = i * chunk_size;
         const uint64_t count = std::min(chunk_size, n - start);
