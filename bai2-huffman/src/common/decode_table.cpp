@@ -1,46 +1,37 @@
 #include "common/decode_table.hpp"
-#include "common/format.hpp"
+#include "common/format.hpp"   // kMaxCodeLen
 
-#include <algorithm>
 #include <stdexcept>
+#include <string>
 
 namespace huf {
 
 DecodeTable build_decode_table(const CanonicalCode& cc) {
-    DecodeTable table;
-    const auto max_len = *std::max_element(cc.len.begin(), cc.len.end());
-    if (max_len == 0) return table;
-    if (max_len > kMaxCodeLen) throw std::runtime_error("bảng tra: mã Huffman quá dài");
-
-    table.max_len = max_len;
-    table.entries.resize(std::size_t{1} << max_len);
-    unsigned symbols = 0;
-    for (std::size_t symbol = 0; symbol < cc.len.size(); ++symbol) {
-        const auto length = cc.len[symbol];
-        if (length == 0) continue;
-        ++symbols;
-        if (cc.code[symbol] >= (uint32_t{1} << length)) {
-            throw std::runtime_error("bảng tra: mã vượt độ dài đã khai báo");
-        }
-
-        const int suffix_bits = max_len - length;
-        auto begin = table.entries.begin() + (cc.code[symbol] << suffix_bits);
-        auto end = begin + (std::size_t{1} << suffix_bits);
-        if (std::any_of(begin, end, [](uint16_t entry) { return entry != 0; })) {
-            throw std::runtime_error("bảng tra: hai mã Huffman trùng tiền tố");
-        }
-        const auto entry = static_cast<uint16_t>((length << 8) | symbol);
-        std::fill(begin, end, entry);
+    DecodeTable tab;
+    int max_len = 0;
+    for (int s = 0; s < 256; ++s) {
+        if (cc.len[s] > kMaxCodeLen)
+            throw std::runtime_error("build_decode_table: do dai ma " + std::to_string(cc.len[s]) + " > " + std::to_string(kMaxCodeLen));
+        if (cc.len[s] > max_len) max_len = cc.len[s];
     }
+    tab.max_len = max_len;
+    if (max_len == 0) return tab;                       // file rỗng: không có ký hiệu nào
 
-    if (symbols == 1) {
-        if (max_len != 1 || table.entries.front() == 0) {
-            throw std::runtime_error("bảng tra: một ký hiệu phải dùng mã 0 dài 1 bit");
+    tab.entries.assign(static_cast<size_t>(1) << max_len, 0);
+    for (int s = 0; s < 256; ++s) {
+        const int L = cc.len[s];
+        if (L == 0) continue;
+        const uint32_t c = cc.code[s];
+        if (c >> L) throw std::runtime_error("build_decode_table: ma cua ky hieu " + std::to_string(s) + " dai hon do dai khai bao");
+        const size_t first = static_cast<size_t>(c) << (max_len - L);   // mọi cửa sổ bắt đầu bằng mã này
+        const size_t count = static_cast<size_t>(1) << (max_len - L);
+        const uint16_t e = static_cast<uint16_t>((L << 8) | s);
+        for (size_t i = first; i < first + count; ++i) {
+            if (tab.entries[i] != 0) throw std::runtime_error("build_decode_table: hai ma chong nhau (vi pham Kraft)");
+            tab.entries[i] = e;
         }
-    } else if (std::find(table.entries.begin(), table.entries.end(), 0) != table.entries.end()) {
-        throw std::runtime_error("bảng tra: bộ mã Huffman không đầy đủ");
     }
-    return table;
+    return tab;
 }
 
 } // namespace huf
