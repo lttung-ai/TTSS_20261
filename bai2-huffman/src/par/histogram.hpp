@@ -4,8 +4,9 @@
 #include <cstdint>
 
 namespace huf {
-// TODO(TV2): phương án A — cập nhật atomic vào mảng 256 dùng chung.
+// threads = 0 dùng số luồng mặc định của OpenMP. n = 0 cho phép data = nullptr.
+// Phương án A — cập nhật atomic vào mảng 256 dùng chung.
 Freq histogram_atomic(const uint8_t* data, uint64_t n, int threads);
-// TODO(TV2): phương án B — histogram cục bộ từng thread rồi reduction (chú ý false sharing).
+// Phương án B — mỗi luồng đếm riêng, sau đó cộng các mảng đếm.
 Freq histogram_local(const uint8_t* data, uint64_t n, int threads);
 } // namespace huf
