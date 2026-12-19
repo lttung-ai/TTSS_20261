@@ -1,0 +1,6 @@
+{"started_at": "2026-12-15T23:53:17+07:00", "cwd": "build/tv3/day1/checkouts/bai1/bai1-dot-product", "argv": ["cmake", "--build", "build", "--parallel", "4"]}
+[ 50%] Built target dotlib
+[ 75%] Built target test_dotprod
+[100%] Built target dotprod
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.119561

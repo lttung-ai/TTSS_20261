@@ -1,0 +1,223 @@
+{
+  "started_at": "2026-12-15T23:53:17+07:00",
+  "scope": "day1: dotprod + Huffman seq only",
+  "parts": {
+    "bai1": {
+      "tag": "bai1-v1.0",
+      "commit": "6cf2ac06bf2a8df48480d7023b6f5d71342d6d43",
+      "status": "PASS",
+      "checks": [
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai1/configure.log",
+          "sha256": "d8c31f470f887a600d833b7f178d77bed941c0bf055decc0d27f39e568bfb1ed",
+          "finished_at": "2026-12-15T23:53:17+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai1/build.log",
+          "sha256": "53e304ccd64e4ec16a49afa585b6da81e795f03c503d8f3ffb148e69ebdf6beb",
+          "finished_at": "2026-12-15T23:53:17+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai1/tests.log",
+          "sha256": "c1a87fffcd3256c74f181948fd96a12bc369f98f2bd31ecbc5486042707e59f8",
+          "finished_at": "2026-12-15T23:53:28+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai1/tests_raw.log",
+          "sha256": "8dc661e8fb72d77aac6560fe6e3c14b3102110b7b92db6871d49eee1f172b7c3",
+          "kind": "raw upstream CLI/unit log"
+        }
+      ],
+      "binary_sha256": "ef8e93b40c91340444764f6803071cbba09d1e6be14d809dc7658c8529cd6259",
+      "binary_libraries": "linux-vdso.so.1 (0x0000ffff829ec000)\n\tlibgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000ffff82910000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ffff826f0000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffff826b0000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff82500000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffff82450000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ffff829b0000)",
+      "source_clean_after": true,
+      "timing_smoke_rows": 0,
+      "roundtrips": [],
+      "cmake_cache": [
+        "CMAKE_BUILD_TYPE:STRING=Release",
+        "CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++",
+        "CMAKE_CXX_FLAGS:STRING=",
+        "CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG"
+      ]
+    },
+    "bai2": {
+      "tag": "v0.2",
+      "commit": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+      "status": "PASS",
+      "checks": [
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/configure.log",
+          "sha256": "507ba5b6bf3d7c7c8030f77e7de44a1b23d00f45c0d8518a236804c8a5e5bfa8",
+          "finished_at": "2026-12-15T23:53:28+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/build.log",
+          "sha256": "b048485ba00990a507e63133a29b9aaa9cd653efc5082519f5a0dd86cafef1ef",
+          "finished_at": "2026-12-15T23:53:29+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/tests.log",
+          "sha256": "013bb1c51cc2f1fc9d104c50c51fa880091af8a949acadc452a183666854b5a2",
+          "finished_at": "2026-12-15T23:53:29+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/tests_raw.log",
+          "sha256": "196f20280d355a55a4531ffc42ae8b294ae1cdda7d4848aab7fdb03f2053423a",
+          "kind": "raw upstream CLI/unit log"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/build_format.log",
+          "sha256": "fd3675c141970e09396c0a762e201993cea7bbc6a895b56757ec0baa23734f54",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/test_format.log",
+          "sha256": "e2e21941f6ac072f8d5b128e6da744e1ec6eb7a58ee5b3cf7e3a5a53c9f7dcc2",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/build_canonical.log",
+          "sha256": "e43f36d5a56748f55a9d3fba46110f54a10c039a4db306f8f0cff841a32db137",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/test_canonical.log",
+          "sha256": "3cc5213361e70d76873b6f7f9d2303c445b16be3dc3e07ae8b631067301a9d89",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/smoke_binary_256KiB_compress.log",
+          "sha256": "2e75611e3ba3070d6afdc82bedc6620a0c9254906dd4190bb02d8b021c07e4d3",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/smoke_binary_256KiB_decompress.log",
+          "sha256": "1ee93feab4906e75da691bc601de1c587d086acc31b845d0739509a84709d7ce",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/smoke_random_256KiB_compress.log",
+          "sha256": "99933042bf702c39aebe94e2428d71c1753a12e2e7f7c5adba0a236a74d94bb5",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/smoke_random_256KiB_decompress.log",
+          "sha256": "b500876d1a5f5d5c2ec7db453f8b49980bf2dfe804eaa705673c19df68997ab3",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/smoke_skewed_256KiB_compress.log",
+          "sha256": "afff57a96f2f6c45dabde9bf153f31008e912c13bc5e98970b4f86a93eda4932",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/smoke_skewed_256KiB_decompress.log",
+          "sha256": "000e5a24b6259f63d07ea1c78e0975caf81ed83186a4d7baf4ba150f36db863c",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/smoke_text_256KiB_compress.log",
+          "sha256": "5730e49a22d30638233e88261395b2b73e0ab48eb15080f9e71938b3d09f0897",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/smoke_text_256KiB_decompress.log",
+          "sha256": "538eb879d3c6771a223539a778cb42ef2091ed8ad5b4221605253092f698a2fc",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/smoke_alice_pg11_utf8_compress.log",
+          "sha256": "9532c0fd4b59e69b160ecace87d7e034ad6097b9496619508dccdb9cb00d6535",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        },
+        {
+          "status": "PASS",
+          "log": "docs/tv3/day1/evidence/bai2/smoke_alice_pg11_utf8_decompress.log",
+          "sha256": "d660bd17a961a867b135aba742f1ae4d58fd29e1695332a3180eb25070590c25",
+          "finished_at": "2026-12-15T23:53:30+07:00"
+        }
+      ],
+      "binary_sha256": "9a83c18de1312654e57ed8a8a526c9560636235e6085bbe8ff0424c995c32a66",
+      "binary_libraries": "linux-vdso.so.1 (0x0000ffff9a75f000)\n\tlibgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000ffff9a670000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ffff9a450000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffff9a410000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff9a260000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffff9a1b0000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ffff9a710000)",
+      "source_clean_after": true,
+      "timing_smoke_rows": 10,
+      "roundtrips": [
+        {
+          "input": "bai2-huffman/data/sample/binary_256KiB.bin",
+          "input_bytes": 262144,
+          "input_sha256": "18860df5c887cdb350daee411e3a7b5336da694f60c174a1c2bda267ce32f016",
+          "decoded_sha256": "18860df5c887cdb350daee411e3a7b5336da694f60c174a1c2bda267ce32f016",
+          "compressed_sha256": "89e818ab05811191f918001fd5bae94f93225c7a064af45958c317e8c9e3273a",
+          "status": "PASS"
+        },
+        {
+          "input": "bai2-huffman/data/sample/random_256KiB.bin",
+          "input_bytes": 262144,
+          "input_sha256": "2b7e4e01e031d00e4fb2aae938f71d9d3cad4817cd20b87a52dbd81275791ab5",
+          "decoded_sha256": "2b7e4e01e031d00e4fb2aae938f71d9d3cad4817cd20b87a52dbd81275791ab5",
+          "compressed_sha256": "fa3054504167aac17980299af101b07a2fe6e7c0e30fb24cc55d0d48ffcd4571",
+          "status": "PASS"
+        },
+        {
+          "input": "bai2-huffman/data/sample/skewed_256KiB.bin",
+          "input_bytes": 262144,
+          "input_sha256": "d32cdbf05ac2ba9f34b4b5d63a773352908add6a7740e8140b9fc6c7817adf3c",
+          "decoded_sha256": "d32cdbf05ac2ba9f34b4b5d63a773352908add6a7740e8140b9fc6c7817adf3c",
+          "compressed_sha256": "972c19d3bdfa2d6a161dca1714ee294c1d4a139126de65b9edc712655a9372fb",
+          "status": "PASS"
+        },
+        {
+          "input": "bai2-huffman/data/sample/text_256KiB.bin",
+          "input_bytes": 262144,
+          "input_sha256": "65ef0efb6b159e5cbef11a022bed0470d0f107562337d7a2aa06265a7d6c94ef",
+          "decoded_sha256": "65ef0efb6b159e5cbef11a022bed0470d0f107562337d7a2aa06265a7d6c94ef",
+          "compressed_sha256": "5cb81142a8156cf38d3d1b457b12cebb277c9e4de76578925fc91ea14215c4a5",
+          "status": "PASS"
+        },
+        {
+          "input": "build/tv3/day1/data/public/alice_pg11_utf8.txt",
+          "input_bytes": 174311,
+          "input_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+          "decoded_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+          "compressed_sha256": "99b9248fc6bd6f74fdb765ead29eef0ff587a6ef2921a64c06a4eea3f49db990",
+          "status": "PASS"
+        }
+      ],
+      "cmake_cache": [
+        "CMAKE_BUILD_TYPE:STRING=Release",
+        "CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++",
+        "CMAKE_CXX_FLAGS:STRING=",
+        "CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG"
+      ]
+    }
+  },
+  "not_run": [
+    "Huffman par/Q07-Q12",
+    "Q16 >=600MiB",
+    "sanitizers",
+    "benchmarks"
+  ],
+  "status": "PASS",
+  "completed_at": "2026-12-15T23:53:30+07:00"
+}

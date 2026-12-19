@@ -7,12 +7,12 @@
 |---|---|---|---|
 | TV1 — Lê Thanh Tùng | @lttung-ai | [điền] | [điền] |
 | TV2 — [tên] | [@...] | [điền] | [điền] |
-| TV3 — [tên] | [@...] | [điền] | [điền] |
+| TV3 — Trần Thanh Tùng | @TrTung208 | Cập nhật cuối kỳ từ Git | Chưa xác nhận review |
 
 ## Phân công theo phần
 | Phần | TV1 | TV2 | TV3 |
 |---|---|---|---|
-| Bài 1 — tích vô hướng | [điền] | [điền] | [điền] |
+| Bài 1 — tích vô hướng | [điền] | [điền] | Ngày 1: tái sinh mẫu, đối chiếu math.fsum, kiểm thử trên tag |
 | Bài 2 — Huffman (chủ đề 11) | Lõi tuần tự, Git, báo cáo | Song song OpenMP | Kiểm thử, benchmark, README, AI_USAGE |
 
 ## TV1 — [tên]
@@ -27,11 +27,13 @@
 - Nội dung đã làm (kèm commit/PR/issue): [điền]
 - Phần mã/tài liệu chịu trách nhiệm giải thích khi bảo vệ: [điền]
 
-## TV3 — [tên]
-- Bài 1 (tích vô hướng): [điền nội dung đã làm, kèm commit/PR/issue]
+## TV3 — Trần Thanh Tùng
+- Bài 1 (tích vô hướng): sinh lại dữ liệu mẫu, đối chiếu `math.fsum`; build và chạy bộ test trên `bai1-v1.0` trong môi trường Docker ngày 1.
 - Vai trò: kiểm thử, benchmark, biểu đồ, README, AI_USAGE
-- Nội dung đã làm (kèm commit/PR/issue): [điền]
-- Phần mã/tài liệu chịu trách nhiệm giải thích khi bảo vệ: [điền]
+- Nội dung ngày 1: công cụ `scripts/tv3/`, 12 tệp Huffman lớn có seed/manifest, bốn mẫu nhỏ, dữ liệu công khai có nguồn và SHA-256; kiểm thử Huffman seq trên `v0.2`; audit công cụ đo và khai báo AI. Minh chứng: [hồ sơ ngày 1](docs/tv3/day1/README.md).
+- Truy vết: nhánh `codex/tv3-day1`, [PR nháp #73](https://github.com/lttung-ai/TTSS_20261/pull/73); commit code và commit minh chứng được ghi trong [trạng thái ngày 1](docs/tv3/day1/STATUS.md).
+- Chưa thực hiện: benchmark, kiểm thử Huffman par, sanitizer, biểu đồ và phần kết quả báo cáo. Review/nhận bàn giao của thành viên khác còn chờ xác nhận.
+- Phần chịu trách nhiệm giải thích khi bảo vệ: nguồn dữ liệu/seed, SHA-256, kiểm đúng và dung sai bài 1, timer theo pha, thống kê median/IQR/độ lệch chuẩn, quy trình chọn tag và giới hạn môi trường Docker. Việc đã hiểu toàn bộ mã cần được kiểm qua hỏi đáp chéo, chưa tự xác nhận.
 
 ## Phần làm chung
 - Họp/tổng duyệt/hỏi đáp chéo (ngày, nội dung): [điền]
