@@ -8,7 +8,7 @@ kết quả, tài liệu, báo cáo, slide) và có `README.md` riêng:
 | **Bài 1** (A1, bài chung) | [`bai1-dot-product/`](bai1-dot-product/) | Tích vô hướng của 2 vector | C++17 + OpenMP |
 | **Bài 2** (A2, đề riêng) | [`bai2-huffman/`](bai2-huffman/) | Chủ đề 11: nén dữ liệu bằng mã Huffman | C++17 + OpenMP |
 
-> Trạng thái: **khung ban đầu**. Hàm lõi còn là `TODO` (bài 1: nhóm đưa mã đã có vào; bài 2: nhóm tự cài đặt).
+> Bài 1 đã có bốn biến thể tích vô hướng bắt buộc. Bài 2 đang trong giai đoạn cài đặt.
 > Mọi số liệu, biểu đồ, log trong `results/` phải do nhóm **tự chạy thật** bằng script trong kho.
 
 ## Nhóm
@@ -36,7 +36,7 @@ cd ../bai2-huffman
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
 python3 scripts/gen_data.py --samples && scripts/run_tests.sh build
 ```
-(Khung chưa cài đặt hàm lõi nên test sẽ báo FAIL cho đến khi nhóm hoàn thành — đó là hành vi mong đợi.)
+(Bộ test Bài 2 cần các hàm nén và giải nén đã được cài đặt.)
 
 ## Cấu trúc kho
 ```

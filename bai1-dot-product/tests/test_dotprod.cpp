@@ -11,6 +11,7 @@
 #include <cmath>
 #include <cstdio>
 #include <functional>
+#include <limits>
 #include <map>
 #include <stdexcept>
 #include <string>
@@ -137,6 +138,7 @@ int main() {
         // Q-D08: số thread lớn hơn n
         { auto a = generateRandomVector_parallel(3, 0.0, 10.0, 1, 2, 0); auto b = generateRandomVector_parallel(3, 0.0, 10.0, 1, 2, 1);
           check_close(v, 16, "threads>n", a, b); }
+        check_exact(v, 16, "threads>n signed integers", {3.0, -2.0, 4.0}, {7.0, 5.0, -3.0}, -1.0);
 
         // Q-D09: lặp lại 5 lần cùng cấu hình -> luôn trong dung sai (tham khảo: có giống bit hay không)
         if (v.parallel) {
@@ -161,6 +163,27 @@ int main() {
             auto a = generateRandomVector_parallel(1u << 22, 0.0, 100.0, 1, 13, 0);
             auto b = generateRandomVector_parallel(1u << 22, 0.0, 100.0, 1, 13, 1);
             for (int th : threads) check_close(v, th, "large(2^22)", a, b);
+        }
+    }
+
+    // Giá trị khác biệt ở cuối vector giúp phát hiện việc bỏ sót hoặc đếm lặp phần đuôi.
+    for (std::size_t n : {2047u, 2048u, 2049u}) {
+        std::vector<double> a(n, 1.0), b(n, 2.0);
+        a.back() = -3.0;
+        b.back() = 7.0;
+        const double expected = 2.0 * static_cast<double>(n - 1) - 21.0;
+        for (std::size_t block : {std::size_t{0}, std::size_t{1}, std::size_t{2048},
+                                  std::numeric_limits<std::size_t>::max()}) {
+            const Variant variant{
+                "block_simd(B=" + std::to_string(block) + ")",
+                [block](const double* x, const double* y, std::size_t size) {
+                    return dot_product_omp_block_simd(x, y, size, block);
+                },
+                true
+            };
+            for (int th : {1, 8}) {
+                check_exact(variant, th, "block-boundary", a, b, expected);
+            }
         }
     }
 
