@@ -132,6 +132,24 @@
 - Kiểm chứng: Chạy lại 4 bài CTest và 201 ca CLI trên bản clone sạch. Xác minh offset và thêm 40 lượt nén lặp theo số luồng và lịch OpenMP. Đối chiếu SHA trong log TSan/ASan và chạy thử kiểm tra tag của script benchmark.
 - Issue liên quan: #39.
 
+### T2-11
+
+- Thời gian: 11/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-11 (TV2)
+- Phần đã sử dụng: Soạn [phần báo cáo cài đặt Huffman song song](bai2-huffman/deliverables/report/03_parallel.md) từ mã tại `v0.2`, đặc tả `HUFP` và các log đã có trong repo.
+- Kiểm chứng: Đối chiếu thứ tự pha, phạm vi ghi theo chunk, phép gộp OpenMP và cách cấp bộ nhớ với mã nguồn. Kiểm các liên kết trong báo cáo và so số liệu với log Release, TSan và ASan của cùng commit. Chạy lại 4 bài CTest và xác nhận ví dụ `pad` bằng lệnh nén, giải nén trên checkout `v0.2`.
+- Issue liên quan: #41.
+
+### Review T1-17
+
+- Thời gian: 13/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: TV2 review PR #72 của TV1.
+- Phần đã sử dụng: Bổ sung test hồi quy sát biên chunk và ghi [kết quả review tương thích](bai2-huffman/tests/README.md#t1-17--review-tương-thích-pr-72).
+- Kiểm chứng: Ghép đúng bảng tra của commit `c47392e` với mã TV2. Release đạt 4/4 CTest, 11/11 ca bảng tra và 201/201 ca CLI. Test giải nén dùng cả hai lịch OpenMP và đạt khi chạy với AddressSanitizer. Đối chiếu lại đường giải nén tuần tự và điều kiện đọc ở biên chunk trong mã.
+- Issue liên quan: #30.
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
