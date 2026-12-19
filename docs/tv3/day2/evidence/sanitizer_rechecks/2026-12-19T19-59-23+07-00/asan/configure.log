@@ -1,0 +1,6 @@
+{"started_at": "2026-12-19T19:59:23+07:00", "cwd": "build/tv3/day1/checkouts/bai2/bai2-huffman", "argv": ["cmake", "-S", ".", "-B", "build/day2-asan", "-DCMAKE_CXX_COMPILER=clang++-16", "-DCMAKE_BUILD_TYPE=RelWithDebInfo", "-DSANITIZE=address"]}
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-asan
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.139455
