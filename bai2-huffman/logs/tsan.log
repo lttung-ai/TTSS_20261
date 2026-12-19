@@ -1,0 +1,644 @@
+source.tar: OK
+T208_TESTED_COMMIT=e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad
+Linux 6.1.0-57-cloud-amd64 x86_64 GNU/Linux
+12.15
+Debian clang version 16.0.6 (15~deb12u1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+cmake version 3.25.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+clang-16	1:16.0.6-15~deb12u1
+libclang-rt-16-dev:amd64	1:16.0.6-15~deb12u1
+libomp-16-dev	1:16.0.6-15~deb12u1
+libomp5-16:amd64	1:16.0.6-15~deb12u1
+
+T208_SANITIZER=tsan
+ARCHER_OPTIONS=verbose=1
+LLVM_SYMBOLIZER_PATH=/usr/bin/llvm-symbolizer-16
+OMP_DYNAMIC=FALSE
+OMP_NUM_THREADS=8
+OMP_THREAD_LIMIT=16
+OMP_TOOL=enabled
+OMP_TOOL_LIBRARIES=/usr/lib/llvm-16/lib/libarcher.so
+OMP_WAIT_POLICY=PASSIVE
+TSAN_OPTIONS=ignore_noninstrumented_modules=1:halt_on_error=1:exitcode=66:log_path=/var/tmp/ttss-t208/diagnostics-tsan/tsan
+
+cmake -G Ninja -DCMAKE_CXX_COMPILER=clang++-16 -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS=-Werror -DSANITIZE=thread
+-- The CXX compiler identification is Clang 16.0.6
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++-16 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp=libomp (found version "5.0")
+-- Found OpenMP: TRUE (found version "5.0")
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /var/tmp/ttss-t208/build-tsan
+[1/28] Building CXX object CMakeFiles/huffman.dir/src/common/decode_table.cpp.o
+[2/28] Building CXX object CMakeFiles/huffman.dir/src/common/format.cpp.o
+[3/28] Building CXX object CMakeFiles/huffman.dir/src/common/canonical.cpp.o
+[4/28] Building CXX object CMakeFiles/huffman.dir/src/par/histogram.cpp.o
+[5/28] Building CXX object CMakeFiles/huffman.dir/src/main.cpp.o
+[6/28] Building CXX object CMakeFiles/huffman.dir/src/par/offsets.cpp.o
+[7/28] Building CXX object CMakeFiles/huffman.dir/src/par/encode.cpp.o
+[8/28] Building CXX object CMakeFiles/huffman.dir/src/seq/seq_codec.cpp.o
+[9/28] Building CXX object CMakeFiles/huffman.dir/src/par/decode.cpp.o
+[10/28] Building CXX object CMakeFiles/test_histogram.dir/src/par/histogram.cpp.o
+[11/28] Building CXX object CMakeFiles/test_histogram.dir/tests/unit_histogram.cpp.o
+[12/28] Building CXX object CMakeFiles/huffman.dir/src/par/par_codec.cpp.o
+[13/28] Linking CXX executable huffman
+[14/28] Building CXX object CMakeFiles/test_histogram.dir/src/common/canonical.cpp.o
+[15/28] Linking CXX executable test_histogram
+[16/28] Building CXX object CMakeFiles/test_offsets.dir/tests/unit_offsets.cpp.o
+[17/28] Building CXX object CMakeFiles/test_offsets.dir/src/par/offsets.cpp.o
+[18/28] Linking CXX executable test_offsets
+[19/28] Building CXX object CMakeFiles/test_encode.dir/src/par/offsets.cpp.o
+[20/28] Building CXX object CMakeFiles/test_encode.dir/src/par/encode.cpp.o
+[21/28] Building CXX object CMakeFiles/test_encode.dir/tests/unit_encode.cpp.o
+[22/28] Linking CXX executable test_encode
+[23/28] Building CXX object CMakeFiles/test_decode.dir/src/common/decode_table.cpp.o
+[24/28] Building CXX object CMakeFiles/test_decode.dir/tests/unit_decode.cpp.o
+[25/28] Building CXX object CMakeFiles/test_decode.dir/src/par/decode.cpp.o
+[26/28] Building CXX object CMakeFiles/test_decode.dir/src/par/encode.cpp.o
+[27/28] Building CXX object CMakeFiles/test_decode.dir/src/par/offsets.cpp.o
+[28/28] Linking CXX executable test_decode
+
+== ctest --verbose --output-on-failure ==
+Internal ctest changing into directory: /var/tmp/ttss-t208/build-tsan
+UpdateCTestConfiguration  from :/var/tmp/ttss-t208/build-tsan/DartConfiguration.tcl
+Parse Config file:/var/tmp/ttss-t208/build-tsan/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/var/tmp/ttss-t208/build-tsan/DartConfiguration.tcl
+Parse Config file:/var/tmp/ttss-t208/build-tsan/DartConfiguration.tcl
+Test project /var/tmp/ttss-t208/build-tsan
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: Q08_histogram
+
+1: Test command: /var/tmp/ttss-t208/build-tsan/test_histogram
+1: Working Directory: /var/tmp/ttss-t208/build-tsan
+1: Test timeout computed to be: 1500
+1: Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+1/4 Test #1: Q08_histogram ....................   Passed    1.38 sec
+test 2
+    Start 2: Q09_offsets
+
+2: Test command: /var/tmp/ttss-t208/build-tsan/test_offsets
+2: Working Directory: /var/tmp/ttss-t208/build-tsan
+2: Test timeout computed to be: 1500
+2: Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+2/4 Test #2: Q09_offsets ......................   Passed    0.50 sec
+test 3
+    Start 3: T2_05_encode
+
+3: Test command: /var/tmp/ttss-t208/build-tsan/test_encode
+3: Working Directory: /var/tmp/ttss-t208/build-tsan
+3: Test timeout computed to be: 1500
+3: Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+3/4 Test #3: T2_05_encode .....................   Passed    1.35 sec
+test 4
+    Start 4: T2_06_decode
+
+4: Test command: /var/tmp/ttss-t208/build-tsan/test_decode
+4: Working Directory: /var/tmp/ttss-t208/build-tsan
+4: Test timeout computed to be: 1500
+4: Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+4/4 Test #4: T2_06_decode .....................   Passed    0.57 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   3.94 sec
+
+== bash scripts/run_tests.sh /var/tmp/ttss-t208/build-tsan ==
+== 2026-12-10T16:46:59+00:00  bin=/var/tmp/ttss-t208/build-tsan/huffman  commit=?
+PASS  Q01_empty round-trip (--mode seq --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 1 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 2 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 4 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q01_empty round-trip (--mode seq --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 1 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 2 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 4 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q01_empty round-trip (--mode seq --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 1 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 2 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 4 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty round-trip (--mode par --threads 8 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q01_empty schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q02_one_byte round-trip (--mode seq --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 1 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 2 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 4 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q02_one_byte round-trip (--mode seq --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 1 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 2 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 4 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q02_one_byte round-trip (--mode seq --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 1 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 2 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 4 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte round-trip (--mode par --threads 8 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q02_one_byte schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q03_single_symbol round-trip (--mode seq --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 1 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 2 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 4 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q03_single_symbol round-trip (--mode seq --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 1 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 2 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 4 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q03_single_symbol round-trip (--mode seq --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 1 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 2 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 4 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol round-trip (--mode par --threads 8 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q03_single_symbol schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q04_tiny round-trip (--mode seq --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 1 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 2 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 4 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q04_tiny round-trip (--mode seq --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 1 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 2 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 4 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q04_tiny round-trip (--mode seq --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 1 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 2 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 4 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny round-trip (--mode par --threads 8 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q04_tiny schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q05_lt_chunk round-trip (--mode seq --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 1 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 2 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 4 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q05_lt_chunk round-trip (--mode seq --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 1 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 2 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 4 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q05_lt_chunk round-trip (--mode seq --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 1 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 2 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 4 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk round-trip (--mode par --threads 8 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q05_lt_chunk schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q06_all256 round-trip (--mode seq --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 1 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 2 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 4 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q06_all256 round-trip (--mode seq --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 1 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 2 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 4 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q06_all256 round-trip (--mode seq --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 1 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 2 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 4 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 round-trip (--mode par --threads 8 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_all256 schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q06_not_multiple round-trip (--mode seq --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 1 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 2 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 4 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q06_not_multiple round-trip (--mode seq --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 1 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 2 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 4 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q06_not_multiple round-trip (--mode seq --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 1 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 2 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 4 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple round-trip (--mode par --threads 8 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q06_text round-trip (--mode seq --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 1 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 2 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 4 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q06_text round-trip (--mode seq --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 1 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 2 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 4 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q06_text round-trip (--mode seq --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 1 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 2 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 4 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text round-trip (--mode par --threads 8 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q17_fibonacci round-trip (--mode seq --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 1 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 2 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 4 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q17_fibonacci round-trip (--mode seq --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 1 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 2 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 4 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q17_fibonacci round-trip (--mode seq --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 1 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 2 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 4 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci round-trip (--mode par --threads 8 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+PASS  Q18_few_chunks round-trip (--mode seq --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 1 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 2 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 4 --chunk 1024)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 8 --chunk 1024)
+PASS  Q18_few_chunks round-trip (--mode seq --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 1 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 2 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 4 --chunk 65536)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 8 --chunk 65536)
+PASS  Q18_few_chunks round-trip (--mode seq --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 1 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 2 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 4 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks round-trip (--mode par --threads 8 --chunk 1048576)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks schedule (--mode par --threads 4 --chunk 4096 --schedule static)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q18_few_chunks schedule (--mode par --threads 4 --chunk 4096 --schedule dynamic)
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text: seq = par (file nén giống nhau), threads=1 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text: seq = par (file nén giống nhau), threads=2 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text: seq = par (file nén giống nhau), threads=4 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text: seq = par (file nén giống nhau), threads=8 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text: seq = par (file nén giống nhau), threads=1 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text: seq = par (file nén giống nhau), threads=2 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text: seq = par (file nén giống nhau), threads=4 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_text: seq = par (file nén giống nhau), threads=8 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=1 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=2 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=4 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=8 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=1 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=2 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=4 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q06_not_multiple: seq = par (file nén giống nhau), threads=8 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=1 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=2 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=4 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=8 schedule=static
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=1 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=2 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=4 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q17_fibonacci: seq = par (file nén giống nhau), threads=8 schedule=dynamic
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS  Q10 chạy lặp 5 lần cho cùng file nén
+PASS  Q17 độ dài mã tối đa <= 15 với phân bố Fibonacci
+lỗi: file nén không hợp lệ: sai magic (không phải file HUFP)
+PASS  Q13 bad_magic: báo lỗi (mã thoát 1)
+lỗi: file nén không hợp lệ: CRC header sai (header bị hỏng)
+PASS  Q13 bad_header_byte: báo lỗi (mã thoát 1)
+lỗi: file nén không hợp lệ: quá ngắn so với phần header
+PASS  Q13 trunc_header: báo lỗi (mã thoát 1)
+lỗi: file nén không hợp lệ: payload_bits lớn hơn dữ liệu thực có
+PASS  Q13 trunc_payload: báo lỗi (mã thoát 1)
+lỗi: file nén không hợp lệ: quá ngắn so với phần header
+PASS  Q13 empty: báo lỗi (mã thoát 1)
+-- Bỏ qua Q16 (dùng --big để chạy)
+== KẾT QUẢ: PASS=201 FAIL=0   (log: /var/tmp/ttss-t208/bai2-huffman/tests/logs/tests_20261210_164659.log)
+== KẾT QUẢ: PASS=201 FAIL=0   (log: /var/tmp/ttss-t208/bai2-huffman/tests/logs/tests_20261210_164659.log)
+
+T208_CTEST_EXIT=0
+T208_CLI_EXIT=0
+T208_RUNTIME_DIAGNOSTIC_FILES=0
+T208_RESULT=PASS
