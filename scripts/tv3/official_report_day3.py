@@ -18,7 +18,7 @@ OPS = ("compress", "decompress")
 FIELDS = ("file", "op", "chunk", "schedule", "boundary", "mode", "threads")
 
 
-def verified_matrix(root, evidence, results, name, specs, sha):
+def verified_matrix(root, evidence, results, name, specs, sha, runtime=None):
     path = evidence / f"{name}.json"
     if not path.is_file():
         raise RuntimeError(f"Chưa có minh chứng {name}.json")
@@ -32,15 +32,23 @@ def verified_matrix(root, evidence, results, name, specs, sha):
     for directory, (record, threads, chunk, schedule, kind) in sorted(specs.items()):
         folder = results / directory
         marker = json.loads((folder / "validation.json").read_text())
+        observed = marker["identity"].get("runtime")
+        if (not isinstance(observed, dict) or not observed.get("cpu_affinity")
+                or not observed.get("binary_sha256") or not isinstance(observed.get("openmp_env"), dict)
+                or not observed.get("platform")):
+            raise RuntimeError(f"Thiếu thông tin môi trường đo: {directory}")
+        if runtime is None:
+            runtime = observed
         identity = {"kind": kind, "source_sha": sha, "input_sha256": record["sha256"], "threads": threads,
-                    "chunk": chunk, "schedule": schedule, "reps": 5, "required_tag": "v1.0"}
+                    "chunk": chunk, "schedule": schedule, "reps": 5, "required_tag": "v1.0", "runtime": runtime}
         if marker["identity"] != identity:
             raise RuntimeError(f"Sai phiên bản hoặc cấu hình đo: {directory}")
         for filename in ("raw.csv", "summary.csv", "env.json"):
             if c.sha256(folder / filename) != marker["files"].get(filename):
                 raise RuntimeError(f"Mã băm không khớp: {directory}/{filename}")
         env = json.loads((folder / "env.json").read_text())
-        if env["git_commit"] != sha or env["git_tag_exact"] != "v1.0" or env["git_dirty"]:
+        if (env["git_commit"] != sha or env["git_tag_exact"] != "v1.0" or env["git_dirty"]
+                or env.get("tv3_measurement_runtime") != runtime):
             raise RuntimeError(f"env.json không khớp bản đóng băng: {directory}")
         expected = {
             (Path(record["path"]).name, record["kind"], str(record["size_bytes"]),
@@ -50,7 +58,7 @@ def verified_matrix(root, evidence, results, name, specs, sha):
         validate_pair(folder / "raw.csv", folder / "summary.csv", "huffman", expected, 5)
         raw.extend(read(folder / "raw.csv"))
         summary.extend(read(folder / "summary.csv"))
-    return raw, summary
+    return raw, summary, runtime
 
 
 def scaling_table(raw, summary):
@@ -97,10 +105,7 @@ def best_rows(rows, parameters=False):
                    f"{best['median_fraction_io']:.1%} | {at_max['speedup_seq']:.3f} |")
 
 
-def generate(root, evidence, results):
-    release = json.loads((evidence / "release.json").read_text())
-    path = evidence / "release_acceptance.json"
-    sha = check_acceptance(release["remote_tags"], json.loads(path.read_text()) if path.is_file() else {}, root)
+def experiment_specs(root):
     manifest = json.loads((root / "docs/tv3/day1/evidence/data_manifest.json").read_text())
     files = {Path(r["path"]).name: r for r in manifest["files"]}
     official_specs = {
@@ -113,8 +118,16 @@ def generate(root, evidence, results):
         (files[f"{kind}_100MiB.bin"], [11], chunk, schedule, "PARAMS_V1_0")
         for kind in ("random", "skewed") for schedule in ("static", "dynamic") for chunk in CHUNKS
     }
-    raw, summary = verified_matrix(root, evidence, results, "official", official_specs, sha)
-    param_raw, params = verified_matrix(root, evidence, results, "params", param_specs, sha)
+    return official_specs, param_specs
+
+
+def generate(root, evidence, results):
+    release = json.loads((evidence / "release.json").read_text())
+    path = evidence / "release_acceptance.json"
+    sha = check_acceptance(release["remote_tags"], json.loads(path.read_text()) if path.is_file() else {}, root)
+    official_specs, param_specs = experiment_specs(root)
+    raw, summary, runtime = verified_matrix(root, evidence, results, "official", official_specs, sha)
+    param_raw, params, _ = verified_matrix(root, evidence, results, "params", param_specs, sha, runtime=runtime)
     scaling = scaling_table(raw, summary)
     survey = scaling_table(param_raw, params)
     rows = "\n".join(best_rows(scaling))

@@ -1,0 +1,51 @@
+{"started_at": "2026-12-19T19:59:29+07:00", "cwd": "build/tv3/day1/checkouts/bai2/bai2-huffman", "argv": ["ctest", "--test-dir", "build/day2-tsan", "-V", "--output-on-failure"]}
+Internal ctest changing into directory: /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan
+UpdateCTestConfiguration  from :/work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan/DartConfiguration.tcl
+Parse Config file:/work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan/DartConfiguration.tcl
+Parse Config file:/work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan/DartConfiguration.tcl
+Test project /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: Q08_histogram
+
+1: Test command: /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan/test_histogram
+1: Working Directory: /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan
+1: Test timeout computed to be: 1500
+1: Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+1/4 Test #1: Q08_histogram ....................   Passed    0.06 sec
+test 2
+    Start 2: Q09_offsets
+
+2: Test command: /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan/test_offsets
+2: Working Directory: /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan
+2: Test timeout computed to be: 1500
+2: Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+2/4 Test #2: Q09_offsets ......................   Passed    0.01 sec
+test 3
+    Start 3: T2_05_encode
+
+3: Test command: /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan/test_encode
+3: Working Directory: /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan
+3: Test timeout computed to be: 1500
+3: Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+3/4 Test #3: T2_05_encode .....................   Passed    0.06 sec
+test 4
+    Start 4: T2_06_decode
+
+4: Test command: /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan/test_decode
+4: Working Directory: /work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/day2-tsan
+4: Test timeout computed to be: 1500
+4: Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+4/4 Test #4: T2_06_decode .....................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.16 sec
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.170159
