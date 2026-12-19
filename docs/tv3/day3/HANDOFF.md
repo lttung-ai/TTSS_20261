@@ -26,4 +26,6 @@ Chưa gửi tin nhắn riêng hoặc tự ghi review PASS cho TV1/TV2. PR/tài l
 4. Chạy official đủ 720 mẫu/144 nhóm, kiểm SHA mọi lần giải nén, giữ lỗi và chỉ chạy lại đợt ảnh hưởng. Chạy params sau T3-10 trên đúng SHA, đủ 320 mẫu/64 nhóm; nhận số đo histogram atomic/local riêng của TV2 nếu có.
 5. Xuất hình chính thức và thay phần chờ trong báo cáo bằng phân tích số liệu v1.0. Cần review thật; các bản thảo hiện tại chưa hoàn tất ngày 3.
 
+Khi lưu log vào chỉ mục, giữ dòng SHA đầy đủ của bản đã kiểm (ví dụ `T208_TESTED_COMMIT=<SHA>`) và dòng tổng kết CLI. Runner đọc cả nội dung và mã băm. Kết quả TSan phải ghi Archer nhận diện OpenMP. Mỗi checkpoint chính thức lưu SHA binary, affinity và biến môi trường OpenMP trong `env.json`. Khảo sát kiểm lại đủ 12 checkpoint benchmark với cùng môi trường trước khi bắt đầu.
+
 Bản final report/slide/README kiểm từ checkout sạch thuộc ngày 4. Không dùng lịch sử bốn ngày này để bù giả các commit/khai báo theo tuần.
