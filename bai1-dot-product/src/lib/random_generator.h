@@ -15,7 +15,7 @@ std::vector<double> generateRandomVector_parallel(std::size_t n, double lo, doub
 // Ghi mỗi phần tử một dòng. precision = số chữ số có nghĩa; 17 để round-trip chính xác.
 void writeVectorToFile(const std::string& path, const std::vector<double>& v, int precision = 17);
 
-// Đọc file mỗi dòng một số thực. Ném std::runtime_error nếu không mở được/sai định dạng.
+// Đọc file mỗi dòng một số thực, chấp nhận BOM UTF-8. Ném std::runtime_error nếu không mở được hoặc sai định dạng.
 std::vector<double> readVectorFromFile(const std::string& path);
 
 } // namespace dot
