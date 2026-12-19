@@ -15,6 +15,7 @@ for a in "$@"; do
   esac
 done
 BIN="$BUILD/huffman"
+[ -x "$BIN" ] || { [ ! -x "$BIN.exe" ] || BIN="$BIN.exe"; }
 [ -x "$BIN" ] || { echo "Không thấy $BIN — hãy build trước (xem README)."; exit 2; }
 command -v sha256sum >/dev/null || { echo "Cần sha256sum"; exit 2; }
 command -v python3  >/dev/null || { echo "Cần python3"; exit 2; }
@@ -88,11 +89,19 @@ done
 for f in "$TMP"/Q06_text.bin "$TMP"/Q06_not_multiple.bin "$TMP"/Q17_fibonacci.bin; do
   [ "$SEQONLY" = 1 ] && break
   name="$(basename "$f" .bin)"
-  "$BIN" compress --in "$f" --out "$TMP/s.huf" --mode seq --chunk 65536 >>"$LOG" 2>&1
-  for th in 1 2 4 8; do
-    "$BIN" compress --in "$f" --out "$TMP/p.huf" --mode par --threads "$th" --chunk 65536 >>"$LOG" 2>&1
-    if cmp -s "$TMP/s.huf" "$TMP/p.huf"; then ok "$name: seq = par (file nén giống nhau), threads=$th"
-    else bad "$name: file nén seq khác par, threads=$th"; fi
+  if ! "$BIN" compress --in "$f" --out "$TMP/s.huf" --mode seq --chunk 65536 >>"$LOG" 2>&1; then
+    bad "$name: không tạo được file nén tuần tự để đối chiếu"
+    continue
+  fi
+  for sch in static dynamic; do
+    for th in 1 2 4 8; do
+      if "$BIN" compress --in "$f" --out "$TMP/p.huf" --mode par --threads "$th" --chunk 65536 \
+          --schedule "$sch" --boundary pad >>"$LOG" 2>&1 && cmp -s "$TMP/s.huf" "$TMP/p.huf"; then
+        ok "$name: seq = par (file nén giống nhau), threads=$th schedule=$sch"
+      else
+        bad "$name: nén par lỗi hoặc file nén seq khác par, threads=$th schedule=$sch"
+      fi
+    done
   done
 done
 
