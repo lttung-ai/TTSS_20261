@@ -5,7 +5,7 @@ Mọi lệnh dưới đây chạy **trong thư mục `bai1-dot-product/`**: `cd 
 
 Để tái lập từ gốc kho bằng Docker trên tag `bai1-v1.0`, xem [hướng dẫn TV3](../docs/tv3/day4/README.md#chạy-nhanh-từ-checkout-sạch).
 
-> Trạng thái: **khung ban đầu** — các hàm trong `src/lib/dot_product.cpp` còn là `TODO` (nhóm đưa mã đã có vào).
+> Trạng thái: đã chuyển mã tích vô hướng vào thư viện. CLI chạy được với `seq`, `omp`, `simd` và `block_simd`. Biến thể tùy chọn `comp` đang chờ nhóm quyết định.
 > Số liệu/biểu đồ/log chỉ có sau khi nhóm **tự chạy thật**. Không có kết quả nào trong kho này được tạo hộ.
 
 Tài liệu: [docs/00_scope.md](docs/00_scope.md) · [docs/01_pcam.md](docs/01_pcam.md) ·
@@ -32,7 +32,7 @@ build/dotprod --variant omp --in-a data/sample/uniform_1000_a.txt --in-b data/sa
 | `--n N` | số phần tử mỗi vector (vector sinh tất định) | bắt buộc nếu không có `--in-a/--in-b` |
 | `--in-a F --in-b F` | đọc vector từ file (mỗi dòng một số) | — |
 | `--threads T` | số thread OpenMP (`seq` luôn 1) | số lõi logic |
-| `--block B` | block size cho `block_simd` (0 = mặc định) | `0` |
+| `--block B` | số phần tử mỗi block của `block_simd` (0 = dùng 2048 như mã cũ) | `0` |
 | `--seed S` | hạt giống sinh vector | `1` |
 | `--warmup W` / `--reps R` | số lần chạy nóng (không đo) / số lần đo trong tiến trình | `1` / `1` |
 | `--verify` | so với đáp án tham chiếu (long double, cộng bù); mã thoát 3 nếu sai | tắt |
@@ -69,5 +69,6 @@ docs/        00_scope, 01_pcam, 02_variants_accuracy, 03_environment
 deliverables/ report/, slides/
 ```
 
-## Đưa mã đã có vào khung
-Xem mục "Ghi chú chuyển mã cũ vào khung" trong [docs/00_scope.md](docs/00_scope.md) (bỏ `windows.h`, `int` → `size_t`, tham số dòng lệnh thay cho `std::cin`).
+## Tương thích với mã cũ
+
+CLI nhận kích thước và số luồng qua `--n` và `--threads`. Với file vector do chương trình cũ tạo, dùng `--in-a` và `--in-b`. Bộ đọc hỗ trợ BOM UTF-8 ở đầu file.
