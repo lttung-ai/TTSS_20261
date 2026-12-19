@@ -83,6 +83,24 @@ cmake --build build --parallel
 OMP_SCHEDULE=dynamic,1 build/dotprod --variant block_simd --n 13 --threads 8 --block 5 --verify
 ```
 
+## Rà soát kỹ thuật ngày 18/12/2026
+
+Dựng lại bản Release trên Windows với MinGW GCC 14.2.0 và OpenMP 4.5. Bài 1 giữ `bai1-v1.0`. Bài 2 dùng ứng viên `fee1c9efc78d61fcb93ee93c0076a427df9af509` của PR #75. Các câu hỏi và kết quả ngày 13/12 ở trên gắn với `v0.2`. Khi mở mã của ứng viên trong buổi tổng duyệt, dùng phần cập nhật bên dưới. [Tag Bài 1](https://github.com/lttung-ai/TTSS_20261/tree/bai1-v1.0/bai1-dot-product) · [Ứng viên Bài 2](https://github.com/lttung-ai/TTSS_20261/tree/fee1c9efc78d61fcb93ee93c0076a427df9af509/bai2-huffman) · [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75)
+
+| Phần kiểm tra | Kết quả trên bản dựng mới |
+|---|---|
+| Tích vô hướng | `test_dotprod` đạt 1.241 ca. 64/64 ca CLI khớp đáp án độc lập trong `expected.json`. Ví dụ 13 phần tử, block 5, yêu cầu 8 luồng với lịch `dynamic,1` đạt `verify=PASS`. |
+| Huffman, dữ liệu hợp lệ | CTest 7/7 đạt. 56/56 ca nén song song khớp từng byte với bản tuần tự và giải nén song song khớp SHA-256. Giữ ma trận 7 đầu vào, 2 lịch, 4 mức luồng như lần trước. Với `BAACA`, header dài 321 byte, offset là 0, 8, 16 bit, payload là `80 60 00` với 7 bit hữu ích. |
+| Huffman, file sai định dạng | 15/15 lượt thuộc năm dạng đầu vào Q13 (sai magic, đổi byte trong header, thiếu header, thiếu payload, file đầu vào 0 byte) trả mã 1 và giữ nguyên tệp đầu ra đã có. Hai ca kiểm thêm được ghi riêng dưới đây. |
+
+**Câu hỏi để trình bày trên ứng viên**
+
+1. **Bộ đệm bit giữ ranh giới chunk bằng biến nào?** `next` theo dõi vị trí nạp, `buffered` đếm số bit đã nạp còn trong đệm và `next - buffered` là vị trí bit đã tiêu thụ. Hàm chỉ nạp trong phạm vi `next < end`, với tối đa `min(8, end - next)` bit mỗi lượt nạp. Khi số bit còn lại ít hơn độ rộng bảng, hàm bổ sung 0 vào chỉ số tra và chỉ chấp nhận mã có độ dài nằm trong số bit thực có. Mỗi luồng giữ bộ đệm cục bộ và ghi vào khoảng đầu ra riêng của chunk. [Bộ giải mã song song của ứng viên](https://github.com/lttung-ai/TTSS_20261/blob/fee1c9efc78d61fcb93ee93c0076a427df9af509/bai2-huffman/src/par/decode.cpp)
+2. **Vì sao cần báo cả `seq → par11` lẫn `par1 → par11`?** `seq` dùng `CanonDecoder`, còn `par` dùng bảng tra. Với giải nén random 100 MiB trong pilot, tỷ số trung vị `seq/par11` là 5,485 lần. Khi giữ cùng đường `par` và chỉ tăng từ 1 lên 11 luồng, tỷ số là 3,808 lần. Khi trình bày, nêu rõ hai baseline và phạm vi số liệu pilot. [Phân tích T2-12](https://github.com/lttung-ai/TTSS_20261/blob/58fb2369b9d2c043dd6e4ddc670e0f4098179f30/bai2-huffman/deliverables/report/04a_t2_12_speedup.md)
+3. **Hai đường giải nén phản ứng thế nào với bit đệm hoặc payload thừa?** Từ file nén của `BAACA`, lật bit thấp nhất ở byte cuối. Từ file nén hợp lệ của dữ liệu rỗng, nối thêm một byte `00`. Bản `par` với cả `static` và `dynamic` từ chối và giữ nguyên đầu ra ở cả hai ca. Bản `seq` trả mã 0 ở cả hai ca, lần lượt ghi `BAACA` và ghi tệp rỗng đè lên đầu ra có sẵn. Đường `seq` trả về sớm nếu kích thước gốc bằng 0 và không kiểm bit đệm sau mỗi chunk. Hai quan sát này cần TV1 rà soát với đặc tả trước khi chốt ứng viên. [Đặc tả HUFP](../docs/02_format_spec.md) · [Mã tuần tự của ứng viên](https://github.com/lttung-ai/TTSS_20261/blob/fee1c9efc78d61fcb93ee93c0076a427df9af509/bai2-huffman/src/seq/seq_codec.cpp) · [T2-10](https://github.com/lttung-ai/TTSS_20261/issues/40)
+
+Các ví dụ trình bày đã chạy trên đúng phiên bản ghi ở trên. Phần chạy thử này là rà soát kỹ thuật ngày 18/12. Hai buổi hỏi đáp chéo của nhóm và xác nhận từ TV1 được ghi vào bảng bên dưới khi có kết quả thực tế.
+
 ## Biên bản hai buổi tổng duyệt của nhóm
 
 TV1 điều phối và xác nhận. Trong mỗi buổi, TV2 trình bày cả hai bài, chạy ví dụ và ghi lại câu hỏi chéo phát sinh. Điền bảng sau buổi họp và cập nhật kết quả ở issue #45 khi TV1 đã rà soát. [T2-15](https://github.com/lttung-ai/TTSS_20261/issues/45) · [T1-16](https://github.com/lttung-ai/TTSS_20261/issues/29)
