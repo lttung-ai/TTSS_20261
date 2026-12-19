@@ -246,6 +246,15 @@
 - Kiểm chứng: Build sạch GCC 14.2 và OpenMP 4.5 với `-Werror` đạt 4/4 CTest và 203/203 ca CLI có file 600 MiB. Chạy thêm 15 lượt kiểm file hỏng, đọc offset thật vượt 32 bit, kiểm thử xuất CSV/JSON và xác nhận script chặn tag phát hành sai. Đối chiếu log TSan/ASan T2-08 trên cùng SHA. [Log kiểm tra](bai2-huffman/logs/t2_10_preflight.log).
 - Tham chiếu: [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Commit được kiểm tra](https://github.com/lttung-ai/TTSS_20261/commit/e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad).
 
+### T2-11 — Cập nhật báo cáo theo ứng viên Huffman
+
+- Thời gian: 18/12/2026
+- Công cụ: OpenAI Codex
+- Nhiệm vụ: T2-11 (TV2). Cập nhật mô tả bộ đệm bit, ranh giới chunk, đồng bộ và bộ nhớ phụ theo ứng viên ở PR #75.
+- Phần đã sử dụng: [Báo cáo cài đặt song song](bai2-huffman/deliverables/report/03_parallel.md), có liên kết mã theo SHA, kết quả kiểm thử ứng viên và hai ca cần TV1 rà soát từ T2-15.
+- Kiểm chứng: So báo cáo với mã tại SHA đã kiểm, đối chiếu H09 và log Release/ASan/TSan, chạy lại CTest và ví dụ BAACA trên bản dựng ứng viên, kiểm đường dẫn Git và diff.
+- Tham chiếu: [Issue #41](https://github.com/lttung-ai/TTSS_20261/issues/41) · [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75) · [Commit rà soát T2-15](https://github.com/lttung-ai/TTSS_20261/commit/ed45c0284e041730674c96c4125f412671a81610).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ## Tuyên bố
