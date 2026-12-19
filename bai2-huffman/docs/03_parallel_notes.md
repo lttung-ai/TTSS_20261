@@ -1,22 +1,63 @@
-# 03 — Ghi chú nghiên cứu OpenMP cho bài toán
+# 03 — Ghi chú nghiên cứu OpenMP cho Huffman
 
-> Chủ sở hữu: TV2 (T2-01), review: TV1. Hạn: ngày 3. Viết bằng lời của TV2, kèm nguồn đã đọc (ghi vào THIRD_PARTY.md nếu dùng mã).
+> T2-01 · Phụ trách TV2 · Review TV1
 
-## 1. Histogram: atomic và cục bộ + reduction
-- Ý tưởng, ưu/nhược, khi nào xung đột nặng (phân phối lệch). [điền]
-- Dự kiến cách đo để so sánh (liên hệ T3-11): [điền]
+Luồng nén dự kiến là đếm tần suất song song → dựng một bảng mã Huffman chuẩn tắc cho cả file → tính số bit của từng chunk → tính vị trí bắt đầu → ghi bit song song. Bảng mã được dựng tuần tự từ 256 bộ đếm và dùng chung ở chế độ chỉ đọc.
 
-## 2. Prefix sum cho bit offset
-- Bao nhiêu chunk? Có đáng song song hóa prefix sum không, hay tuần tự là đủ? [điền]
+## 1. Hai cách đếm tần suất byte
 
-## 3. Ghi bit và byte biên
-- `pad` vs `or`: ưu/nhược, rủi ro race, cách kiểm (TSan). [điền]
+| Cách làm | Cách chia việc | Chi phí cần đo |
+|---|---|---|
+| Mảng dùng chung + `atomic` | Khởi tạo 256 bộ đếm về 0. Mỗi luồng đọc một phần dữ liệu và tăng bộ đếm tương ứng bằng `atomic update`. | Bộ nhớ phụ nhỏ. Khi nhiều luồng gặp cùng một byte, chúng phải cập nhật cùng một ô. Dữ liệu lệch mạnh về một vài giá trị dễ làm chi phí tranh chấp tăng. |
+| Mảng riêng từng luồng + gộp | Mỗi luồng đếm vào 256 ô riêng. Chờ tất cả luồng đếm xong rồi cộng các mảng theo từng giá trị byte để có histogram chung. | Tốn 2 KiB mỗi luồng cho 256 bộ đếm 64 bit, chưa tính căn hàng. Bù lại, vòng lặp đếm tránh được cập nhật nguyên tử trên từng byte. Chi phí khởi tạo và gộp có thể đáng kể với file nhỏ. |
 
-## 4. Giải nén song song theo chunk
-- Dùng bảng tra giải mã (T1-17); cách tránh đọc vượt biên. [điền]
+Nếu đặt các mảng riêng liên tiếp trong cùng một vùng nhớ, căn hàng và bố trí để hai luồng tránh ghi lên cùng một dòng cache. Hai luồng ghi vào các ô khác nhau trên cùng dòng cache vẫn có thể làm chậm nhau (false sharing).
 
-## 5. Schedule và false sharing
-- `static` vs `dynamic` khi chunk cuối ngắn; buffer theo thread để tránh false sharing. [điền]
+Ở Q08, so sánh từng ô của cả hai histogram với bản tuần tự và kiểm tra tổng 256 ô bằng kích thước đầu vào. Chạy với 1, 2, 4, 8 luồng trên dữ liệu phân phối đều, lệch mạnh, rỗng và chỉ có một giá trị byte. Khi khảo sát T3-11, giữ nguyên dữ liệu, số luồng và máy giữa hai cách. Ghi riêng thời gian pha histogram, tính cả khởi tạo và gộp, rồi so median của ít nhất 5 lần chạy mỗi cấu hình.
 
-## 6. Nguồn đã đọc
-- [điền: tên tài liệu, URL, ngày đọc]
+## 2. Tính vị trí bit bằng tổng tiền tố
+
+Với file có `N` byte và kích thước chunk `C > 0`, số chunk là `N / C + (N % C != 0)` theo phép chia nguyên. File rỗng có 0 chunk. Với `C = 1 MiB`, file 1 GiB có 1.024 chunk.
+
+1. Tính song song `L[i]` bằng cách cộng độ dài mã của từng byte gốc thuộc chunk `i`. Mỗi lượt chỉ ghi vào một phần tử `L[i]`.
+2. Đặt `S[i]` bằng `L[i]` ở chế độ `pack`, hoặc bằng `L[i]` làm tròn lên bội tiếp theo của 8 nếu còn dư ở chế độ `pad`.
+3. Tính tổng tiền tố loại trừ. Chunk đầu bắt đầu ở bit 0. Vị trí của mỗi chunk sau bằng vị trí chunk trước cộng `S` của chunk trước.
+
+Giữ riêng hai tổng 64 bit: `sum(L)` là số bit hữu ích ghi vào `payload_bits`, còn `sum(S)` dùng để tính dung lượng buffer. Số byte cần cấp phát là `sum(S) / 8 + (sum(S) % 8 != 0)`. Kiểm tra tràn khi làm tròn, cộng dồn và đổi sang kích thước cấp phát.
+
+Đề xuất cho T2-04 là tính `L[i]` song song và lấy tổng tiền tố tuần tự ở mốc 1 MiB/chunk. Nếu phép đo ở chunk nhỏ cho thấy tổng tiền tố chiếm thời gian đáng kể, chia mảng `S` thành các đoạn, tính tổng tiền tố trong mỗi đoạn song song, rồi cộng tổng độ dài của các đoạn đứng trước vào offset của từng đoạn.
+
+Ví dụ kiểm Q09 với `L = [3, 2, 4]` và ba chuỗi bit `101`, `11`, `0111`:
+
+| Chế độ | Offset bắt đầu (bit) | Payload (hex) | Bit hữu ích |
+|---|---|---|---|
+| `pad` | `[0, 8, 16]` | `A0 C0 70` | 9 |
+| `pack` | `[0, 3, 5]` | `BB 80` | 9 |
+
+Q09 cũng cần kiểm mảng rỗng, chunk đã đủ byte và tổng vượt `2^32` bit. Có thể kiểm trường hợp cuối bằng mảng kích thước giả lập, không cần cấp phát payload lớn.
+
+## 3. Thứ tự ghi bit và byte biên
+
+Theo đặc tả, bit đầu tiên trong mỗi byte nằm ở vị trí cao nhất (MSB trước). Bit toàn cục `k` nằm trong byte `k / 8` và dùng mặt nạ `1 << (7 - k % 8)`.
+
+- **`pad` (mặc định).** Khởi tạo buffer bằng 0 và ghi mỗi chunk vào vùng byte riêng. Các bit đệm cuối chunk giữ giá trị 0. Cách này không cần đồng bộ ở byte biên và tốn tối đa 7 bit đệm mỗi chunk.
+- **`pack` (phương án so sánh).** Nối các chunk sát nhau theo bit. Một byte có thể chứa bit của nhiều chunk, như byte đầu trong ví dụ trên. Với cách `or`, khởi tạo buffer bằng 0 và dùng `atomic update` với phép OR cho **mọi** cập nhật vào byte dùng chung. Ghi thường chỉ ở byte do một chunk sở hữu. Một cách khác là lưu riêng mặt nạ của mỗi chunk rồi ghép sau khi tất cả luồng ghi xong. Kiểm riêng trường hợp nhiều chunk ngắn dùng chung một byte.
+
+Ở T2-05, ưu tiên `pad` để có bản chạy đầu tiên. Với cùng bảng mã, kích thước chunk và chế độ ghi, so sánh file nén giữa bản tuần tự và song song. Kiểm tra nén rồi giải nén trên nhiều số luồng. Nếu bổ sung `or`, chạy thêm ThreadSanitizer trên các đầu vào có byte biên dùng chung (Q11).
+
+## 4. Giải nén theo chunk
+
+Mỗi luồng bắt đầu tại `chunk_bit_offset[i]`, tra bảng giải mã chuẩn tắc từ T1-17 và ghi đúng số byte gốc của chunk vào vùng đầu ra riêng. Chunk cuối ghi số byte gốc còn lại. Giới hạn đọc ở offset chunk kế tiếp hoặc ở cuối payload thực đối với chunk cuối. Với `pack`, giới hạn chunk cuối còn phải tính đến số bit hữu ích. Khi tra bảng với ít bit còn lại, chỉ lấy các bit có sẵn và kiểm tra độ dài mã trả về nằm trong giới hạn. Nếu phát hiện mã sai hoặc thiếu bit trong vùng OpenMP, ghi nhận lỗi và báo sau khi các luồng kết thúc.
+
+**Điểm cần TV1 chốt ở T1-04.** Ví dụ `pad` có offset 16 với `payload_bits = 9`; do đó điều kiện offset nằm trong `[0, payload_bits]` ở §6 mâu thuẫn với cách đếm bit hữu ích ở §5. Đề xuất ở chế độ `pad` là kiểm offset theo kích thước payload thực, kiểm căn byte và kiểm tổng bit hữu ích sau giải mã. Cần thống nhất kiểm tra này trước khi cài phần đọc header và chạy Q13.
+
+## 5. Lịch chia việc
+
+Dùng `static` làm mặc định cho vòng lặp theo chunk. Khi các chunk có khối lượng gần nhau, cách này giảm chi phí phân việc. Thử `dynamic` khi số bit cần xử lý giữa các chunk chênh lệch rõ. Nếu chỉ có chunk cuối ngắn thì giữ `static` trong lần đo đầu. Đối chiếu thời gian nén và giải nén theo pha ở T3-11.
+
+## 6. Nguồn tham khảo
+
+- OpenMP 5.1, §2.19.7, quy tắc cập nhật nguyên tử và phép OR. Đọc ngày 04/12/2026. [Atomic Construct](https://www.openmp.org/spec-html/5.1/openmpsu105.html)
+- OpenMP 5.2, §5.5.8, bản sao riêng và phép gộp. Đọc ngày 04/12/2026. [Reduction Clause](https://www.openmp.org/spec-html/5.2/openmpsu52.html)
+- OpenMP 5.1, §2.11.4, chia vòng lặp theo `static` và `dynamic`. Đọc ngày 04/12/2026. [Worksharing-Loop Construct](https://www.openmp.org/spec-html/5.1/openmpsu48.html)
+- Tài liệu dự án về định dạng và kiểm thử. [Đặc tả file nén](02_format_spec.md) · [Danh sách ca kiểm thử](../tests/README.md)
