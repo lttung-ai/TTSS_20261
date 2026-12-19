@@ -45,6 +45,12 @@ Theo đặc tả, bit đầu tiên trong mỗi byte nằm ở vị trí cao nh�
 
 Ở T2-05, ưu tiên `pad` để có bản chạy đầu tiên. Với cùng bảng mã, kích thước chunk và chế độ ghi, so sánh file nén giữa bản tuần tự và song song. Kiểm tra nén rồi giải nén trên nhiều số luồng. Nếu bổ sung `or`, chạy thêm ThreadSanitizer trên các đầu vào có byte biên dùng chung (Q11).
 
+### Quyết định T2-05
+
+`encode_chunks` triển khai `pad`. Offset từ T2-04 xác định vùng byte mỗi chunk được ghi. Offset tiếp theo đánh dấu điểm kết thúc của vùng đó. Riêng chunk cuối, hàm tính số bit từ bảng mã để xác định kích thước payload. Các luồng đọc chung bảng mã và ghi vào những byte riêng, nên phần ghi không cần `atomic OR`. `--boundary or` thuộc phương án `pack` tùy chọn.
+
+Ca kiểm `T2_05_encode` đối chiếu từng byte với ví dụ tính tay và bộ ghi tham chiếu tuần tự. Chạy `ctest --test-dir build -R T2_05 --output-on-failure` từ thư mục `bai2-huffman/` sau khi build. Khi tích hợp header, ghi tổng **bit hữu ích** vào `payload_bits` và dùng kích thước payload đã đệm để kiểm giới hạn offset, theo điểm cần TV1 chốt ở mục 4.
+
 ## 4. Giải nén theo chunk
 
 Mỗi luồng bắt đầu tại `chunk_bit_offset[i]`, tra bảng giải mã chuẩn tắc từ T1-17 và ghi đúng số byte gốc của chunk vào vùng đầu ra riêng. Chunk cuối ghi số byte gốc còn lại. Giới hạn đọc ở offset chunk kế tiếp hoặc ở cuối payload thực đối với chunk cuối. Với `pack`, giới hạn chunk cuối còn phải tính đến số bit hữu ích. Khi tra bảng với ít bit còn lại, chỉ lấy các bit có sẵn và kiểm tra độ dài mã trả về nằm trong giới hạn. Nếu phát hiện mã sai hoặc thiếu bit trong vùng OpenMP, ghi nhận lỗi và báo sau khi các luồng kết thúc.
