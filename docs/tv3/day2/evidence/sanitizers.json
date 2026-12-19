@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-16T16:02:25+07:00",
+  "source_tag": "v0.2",
+  "source_sha": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+  "local": {
+    "asan": {
+      "status": "PASS",
+      "build": "build/day2-asan",
+      "compiler": "Clang 16 + LLVM OpenMP",
+      "env": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_THREAD_LIMIT": "16",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "leak_detection": true
+    },
+    "tsan": {
+      "status": "PASS",
+      "build": "build/day2-tsan",
+      "compiler": "Clang 16 + LLVM OpenMP",
+      "env": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_THREAD_LIMIT": "16",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "TSAN_OPTIONS": "ignore_noninstrumented_modules=1:halt_on_error=1:exitcode=66",
+        "OMP_TOOL": "enabled",
+        "OMP_TOOL_LIBRARIES": "/usr/lib/llvm-16/lib/libarcher.so",
+        "ARCHER_OPTIONS": "verbose=1"
+      },
+      "leak_detection": false
+    }
+  },
+  "upstream": {
+    "tsan": {
+      "source_ref": "origin/feature/tv2-t2-08",
+      "source_path": "bai2-huffman/logs/tsan.log",
+      "source_commit": "9d9f8ae170eabe9710d7310065d1b74bfa168d6b",
+      "sha256": "630f8396a82590fcabdb565e0fad3aaaf63201e559396ee6e10a402fd6786d5a",
+      "tested_sha_matches": true,
+      "platform": "Debian 12 x86_64, TV2 run; see raw log"
+    },
+    "asan": {
+      "source_ref": "origin/feature/tv2-t2-08",
+      "source_path": "bai2-huffman/logs/asan.log",
+      "source_commit": "9d9f8ae170eabe9710d7310065d1b74bfa168d6b",
+      "sha256": "908f091066d77d7252fd418dc85fdc821686a71946974dcecc10419246ae8805",
+      "tested_sha_matches": true,
+      "platform": "Debian 12 x86_64, TV2 run; see raw log"
+    }
+  }
+}

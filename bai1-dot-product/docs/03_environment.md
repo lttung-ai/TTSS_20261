@@ -57,6 +57,10 @@ Sáu lượt `scripts/run_tests.sh` đều thoát với mã `0`, và các lượ
 ## Giới hạn đã biết
 - [điền: ví dụ laptop giảm xung khi nóng, số lõi ít, ...]
 
+## Cập nhật ngày 2 — máy đo đã được TV3 chọn
+
+Ngày 16/12/2026, người dùng xác nhận dùng Mac M3 Pro/Docker hiện tại cho cả hai bài. Cấu hình thực, giới hạn của VM, cờ compile hiệu lực và cache policy ở [ENVIRONMENT ngày 2](../../docs/tv3/day2/ENVIRONMENT.md). Số đo trên đúng tag nằm trong [results/day2](../results/day2/), kèm env từng kích thước. Bảng trống ban đầu ở trên và ghi chú quan sát ngày 1 là lịch sử khung; dùng hồ sơ ngày 2 làm nguồn cấu hình đã đo.
+
 ## Quan sát TV3 ngày 1 — chưa phải cấu hình benchmark được nhóm chốt
 
 Build/kiểm thử tag `bai1-v1.0` trong Docker Debian 12 aarch64 trên Mac Apple M3 Pro.

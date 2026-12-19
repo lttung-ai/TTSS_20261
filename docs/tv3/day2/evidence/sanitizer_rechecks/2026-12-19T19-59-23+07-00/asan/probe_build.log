@@ -1,0 +1,3 @@
+{"started_at": "2026-12-19T19:59:23+07:00", "cwd": ".", "argv": ["clang++-16", "-fsanitize=address", "/work/build/tv3/day2/probe_asan.cpp", "-o", "/work/build/tv3/day2/probe_asan"]}
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.147629

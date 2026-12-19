@@ -19,7 +19,7 @@ import pandas as pd
 
 def label_size(b):
     b = int(b)
-    for unit, mul in (("GB", 1 << 30), ("MB", 1 << 20), ("KB", 1 << 10)):
+    for unit, mul in (("GiB", 1 << 30), ("MiB", 1 << 20), ("KiB", 1 << 10)):
         if b >= mul:
             return f"{b / mul:g}{unit}"
     return f"{b}B"
