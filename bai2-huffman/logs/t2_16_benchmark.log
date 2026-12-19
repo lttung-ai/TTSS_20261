@@ -1,0 +1,35 @@
+T2-16 local comparative benchmark
+Completed: 2026-12-17T00:07:14+07:00
+Baseline: e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad
+Candidate: fe6d808e7f46e97a808bec204ee8e8a20bba3244
+Build: CMake Release, -O3, -Werror; OpenMP 4.5
+Windows-11-10.0.26300-SP0, logical CPUs=12
+g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 14.2.0
+v0.2 huffman.exe SHA256=038011035905004925881457d29da14c395d027283e80d09b3aefb6950c62f6e
+T2-16 huffman.exe SHA256=1050ed55da81b5322eb64ed683fb42a37781ca8feec9226cc14c4ea4e20609e6
+OMP_DYNAMIC=FALSE OMP_THREAD_LIMIT=16, 1 warmup, 5 paired repeats
+text_10MB: 10485760 bytes, SHA256=1d4b0c02d96142077031239feda7d0b1316a291cb36011a074adb08bdfa5a2ea
+text_10MB chunk=1048576 static threads=1: 0.089624s -> 0.055048s (1.628x)
+text_10MB chunk=1048576 static threads=4: 0.033096s -> 0.024060s (1.376x)
+text_10MB chunk=1048576 static threads=8: 0.023015s -> 0.017088s (1.347x)
+text_10MB chunk=1048576 dynamic threads=1: 0.087549s -> 0.054056s (1.620x)
+text_10MB chunk=1048576 dynamic threads=4: 0.031277s -> 0.019779s (1.581x)
+text_10MB chunk=1048576 dynamic threads=8: 0.022936s -> 0.014953s (1.534x)
+text_10MB chunk=262144 static threads=8: 0.018329s -> 0.013278s (1.380x)
+text_10MB chunk=262144 dynamic threads=8: 0.018927s -> 0.013378s (1.415x)
+text_10MB chunk=4194304 static threads=8: 0.041292s -> 0.025800s (1.600x)
+text_10MB chunk=4194304 dynamic threads=8: 0.042422s -> 0.027025s (1.570x)
+random_100MB: 104857600 bytes, SHA256=0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508
+random_100MB chunk=1048576 static threads=1: 0.660445s -> 0.389182s (1.697x)
+random_100MB chunk=1048576 static threads=4: 0.201133s -> 0.132314s (1.520x)
+random_100MB chunk=1048576 static threads=8: 0.130818s -> 0.090923s (1.439x)
+random_100MB chunk=1048576 dynamic threads=1: 0.671380s -> 0.385720s (1.741x)
+random_100MB chunk=1048576 dynamic threads=4: 0.189422s -> 0.123353s (1.536x)
+random_100MB chunk=1048576 dynamic threads=8: 0.116663s -> 0.080909s (1.442x)
+random_100MB chunk=262144 static threads=8: 0.137271s -> 0.095946s (1.431x)
+random_100MB chunk=262144 dynamic threads=8: 0.124622s -> 0.090836s (1.372x)
+random_100MB chunk=4194304 static threads=8: 0.143820s -> 0.098720s (1.457x)
+random_100MB chunk=4194304 dynamic threads=8: 0.144449s -> 0.095748s (1.509x)
+Verified: 200/200 decoded outputs equal input SHA-256
+Phase speedup range across 20 groups: 1.346895x to 1.740588x
+t2_16_decode.csv SHA256=1baf0db30308b98a4a6034d4a350092b6142c18fe4e665a4c215fc60ec1d7a6f
