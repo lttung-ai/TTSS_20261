@@ -117,6 +117,12 @@
 - Kiểm chứng trong Docker bằng dữ liệu tổng hợp đặt trong thư mục tạm. Lệnh từ chối khi thiếu tag, thiếu đợt đo hoặc có sai lệch mã băm. Trường hợp kiểm thử đủ 720 + 320 dòng cho 35 hình và kiểm mã băm thành công. 23 unit test hiện có đạt. Số liệu thực trên `v1.0` còn chờ bàn giao.
 - Truy vết trong [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) và [hướng dẫn ngày 3](docs/tv3/day3/README.md).
 
+### 11 — TV3 chuẩn bị trước các phần ngày 4
+- Ngày 18/12/2026. Trần Thanh Tùng dùng OpenAI Codex để chuẩn bị tài liệu bàn giao trong lúc nhóm chờ Huffman `v1.0`.
+- Codex hỗ trợ viết README, bổ sung lệnh tái lập, làm bản thảo 6 slide bằng Artifact Tool và chuẩn bị nội dung hỏi đáp. Slide dùng CSV và log đã lưu. Phần kết quả Huffman ghi phiên bản của từng phép thử.
+- Kiểm từ một clone mới của commit `9daf44b` trong Docker. Build, kiểm thử, benchmark nhỏ và sinh hình đạt với `bai1-v1.0` và Huffman `v0.2`. Phần rà soát theo tuần và xác nhận của TV1/TV2 còn chờ từng thành viên.
+- Nguồn và truy vết trong [hồ sơ chuẩn bị ngày 4](docs/tv3/day4/README.md).
+
 ### 12 — TV3 kiểm tag Huffman v1.0 đã phát hành
 - Ngày 19/12/2026. Trần Thanh Tùng dùng OpenAI Codex để đối chiếu tag và H09 trên GitHub rồi kiểm trước phép đo trên máy Mac/Docker của nhóm.
 - Codex điều phối build Release, ASan/UBSan, TSan/Archer và kiểm SHA đầu vào. Release đạt 219/219 CLI gồm Q16, mỗi build sanitizer đạt 217/217 CLI. Hai ca Q13 và đối chứng đều đạt trong phép kiểm riêng. Cả 12 tệp dữ liệu đúng SHA-256.
@@ -261,6 +267,11 @@
 - Phần đã sử dụng: Nối các bước nén song song theo định dạng `pad`, kiểm tra tham số CLI và áp dụng lịch `static` hoặc `dynamic` cho các vòng lặp theo chunk.
 - Kiểm chứng: Build Release bằng GCC 14.2 và OpenMP với `-Werror`. Bốn bài CTest đạt qua năm lượt lặp và một lượt với `OMP_THREAD_LIMIT=3`. `scripts/run_tests.sh build/t207-review --big` đạt 203/203, gồm 24 lượt so từng byte của file nén tuần tự và song song, cùng lượt nén và giải nén file 600 MiB ở cả hai chế độ. Kiểm thêm offset, bảng thời gian CLI, kích thước chunk từ header khi giải nén và 9 bộ tham số sai.
 - Issue liên quan: #37.
+
+### 13 — TV3 xử lý review và hoàn tất kiểm tái lập
+- Ngày 19/12/2026. Trần Thanh Tùng dùng OpenAI Codex để xử lý review của TV2, đồng bộ chuỗi PR với `main` và chạy kiểm tái lập từ clone sạch trên hai tag phát hành.
+- Đã chạy lại ASan/UBSan và TSan/Archer trên `v0.2` với log thô. Bổ sung kiểm thử log bàn giao sai nội dung, checkpoint khác môi trường và ma trận thiếu. Kiểm tái lập `v1.0` đạt 217/217 CLI và 15/15 lượt giải nén mẫu khớp SHA-256. Slide kiểm thử dùng log đúng tag.
+- [Minh chứng ngày 4](docs/tv3/day4/README.md) · [Yêu cầu review của TV1](https://github.com/lttung-ai/TTSS_20261/pull/77#issuecomment-7866147842).
 
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 

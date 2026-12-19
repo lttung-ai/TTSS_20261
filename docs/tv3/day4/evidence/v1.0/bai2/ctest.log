@@ -1,0 +1,17 @@
+{"started_at": "2026-12-19T19:57:19+07:00", "cwd": "build/tv3/day4-smoke-h1dg39iu/bai2/source/bai2-huffman", "argv": ["ctest", "--test-dir", "build", "--output-on-failure"]}
+Internal ctest changing into directory: /work/build/tv3/day4-smoke-h1dg39iu/bai2/source/bai2-huffman/build
+Test project /work/build/tv3/day4-smoke-h1dg39iu/bai2/source/bai2-huffman/build
+    Start 1: Q08_histogram
+1/4 Test #1: Q08_histogram ....................   Passed    0.02 sec
+    Start 2: Q09_offsets
+2/4 Test #2: Q09_offsets ......................   Passed    0.00 sec
+    Start 3: T2_05_encode
+3/4 Test #3: T2_05_encode .....................   Passed    0.01 sec
+    Start 4: T2_06_decode
+4/4 Test #4: T2_06_decode .....................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.04 sec
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.046072

@@ -3,6 +3,8 @@
 C++17 + OpenMP. Các biến thể: tuần tự (`seq`), `omp` (reduction), `simd`, `block_simd` (+ tùy chọn `comp`).
 Mọi lệnh dưới đây chạy **trong thư mục `bai1-dot-product/`**: `cd bai1-dot-product`.
 
+Để tái lập từ gốc kho bằng Docker trên tag `bai1-v1.0`, xem [hướng dẫn TV3](../docs/tv3/day4/README.md#chạy-nhanh-từ-checkout-sạch).
+
 > Trạng thái: đã chuyển mã tích vô hướng vào thư viện. CLI chạy được với `seq`, `omp`, `simd` và `block_simd`. Biến thể tùy chọn `comp` đang chờ nhóm quyết định.
 > Số liệu/biểu đồ/log chỉ có sau khi nhóm **tự chạy thật**. Không có kết quả nào trong kho này được tạo hộ.
 
