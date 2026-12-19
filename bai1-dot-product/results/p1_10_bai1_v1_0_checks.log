@@ -1,0 +1,191 @@
+source.tar: OK
+P110_TESTED_COMMIT=6cf2ac06bf2a8df48480d7023b6f5d71342d6d43
+Linux 6.1.0-57-cloud-amd64 x86_64 GNU/Linux
+12.15
+Debian clang version 16.0.6 (15~deb12u1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+cmake version 3.25.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+clang-16	1:16.0.6-15~deb12u1
+libclang-rt-16-dev:amd64	1:16.0.6-15~deb12u1
+libomp-16-dev	1:16.0.6-15~deb12u1
+libomp5-16:amd64	1:16.0.6-15~deb12u1
+OMP_DYNAMIC=FALSE OMP_NUM_THREADS=8 OMP_THREAD_LIMIT=16 OMP_WAIT_POLICY=PASSIVE
+
+P110_BUILD=release
+CMAKE_CXX_FLAGS=-Werror
+-- The CXX compiler identification is Clang 16.0.6
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++-16 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp=libomp (found version "5.0")
+-- Found OpenMP: TRUE (found version "5.0")
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /var/tmp/ttss-p110/build-release
+[1/8] Building CXX object CMakeFiles/dotlib.dir/src/lib/reference.cpp.o
+[2/8] Building CXX object CMakeFiles/dotlib.dir/src/lib/dot_product.cpp.o
+[3/8] Building CXX object CMakeFiles/dotlib.dir/src/lib/random_generator.cpp.o
+[4/8] Linking CXX static library libdotlib.a
+[5/8] Building CXX object CMakeFiles/dotprod.dir/src/main.cpp.o
+[6/8] Linking CXX executable dotprod
+[7/8] Building CXX object CMakeFiles/test_dotprod.dir/tests/test_dotprod.cpp.o
+[8/8] Linking CXX executable test_dotprod
+
+P110_BUILD=address
+CMAKE_CXX_FLAGS=-Werror -Wno-error=pass-failed
+-- The CXX compiler identification is Clang 16.0.6
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++-16 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp=libomp (found version "5.0")
+-- Found OpenMP: TRUE (found version "5.0")
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /var/tmp/ttss-p110/build-address
+[1/8] Building CXX object CMakeFiles/dotlib.dir/src/lib/reference.cpp.o
+[2/8] Building CXX object CMakeFiles/dotlib.dir/src/lib/dot_product.cpp.o
+/var/tmp/ttss-p110/bai1-dot-product/src/lib/dot_product.cpp:31:5: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+    #pragma omp parallel for simd schedule(static) reduction(+:result)
+    ^
+/var/tmp/ttss-p110/bai1-dot-product/src/lib/dot_product.cpp:50:9: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+        #pragma omp simd reduction(+:local_sum)
+        ^
+2 warnings generated.
+[3/8] Building CXX object CMakeFiles/dotlib.dir/src/lib/random_generator.cpp.o
+[4/8] Linking CXX static library libdotlib.a
+[5/8] Building CXX object CMakeFiles/dotprod.dir/src/main.cpp.o
+[6/8] Linking CXX executable dotprod
+[7/8] Building CXX object CMakeFiles/test_dotprod.dir/tests/test_dotprod.cpp.o
+[8/8] Linking CXX executable test_dotprod
+
+P110_BUILD=thread
+CMAKE_CXX_FLAGS=-Werror -Wno-error=pass-failed
+-- The CXX compiler identification is Clang 16.0.6
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++-16 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp=libomp (found version "5.0")
+-- Found OpenMP: TRUE (found version "5.0")
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /var/tmp/ttss-p110/build-thread
+[1/8] Building CXX object CMakeFiles/dotlib.dir/src/lib/reference.cpp.o
+[2/8] Building CXX object CMakeFiles/dotlib.dir/src/lib/dot_product.cpp.o
+[3/8] Building CXX object CMakeFiles/dotlib.dir/src/lib/random_generator.cpp.o
+[4/8] Linking CXX static library libdotlib.a
+[5/8] Building CXX object CMakeFiles/dotprod.dir/src/main.cpp.o
+[6/8] Linking CXX executable dotprod
+[7/8] Building CXX object CMakeFiles/test_dotprod.dir/tests/test_dotprod.cpp.o
+[8/8] Linking CXX executable test_dotprod
+
+P110_SUITE=release static
+== 2026-12-08T16:01:52+00:00 commit=?
+-- [1] test đơn vị
+INFO  omp_reduction repeat x5: kết quả giống nhau từng bit
+INFO  omp_simd repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(auto) repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(B=1000) repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(B=7) repeat x5: kết quả giống nhau từng bit
+== KẾT QUẢ: PASS=1241 FAIL=0
+-- [2] đối chiếu CLI với đáp án math.fsum (dữ liệu mẫu)
+
+== mẫu: 64/64 PASS
+== TỔNG: PASS   (log: /var/tmp/ttss-p110/bai1-dot-product/tests/logs/tests_20261208_160152.log)
+P110_SUITE_EXIT=0
+
+P110_SUITE=release dynamic,1
+== 2026-12-08T16:03:27+00:00 commit=?
+-- [1] test đơn vị
+INFO  omp_reduction repeat x5: kết quả giống nhau từng bit
+INFO  omp_simd repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(auto) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+INFO  block_simd(B=1000) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+INFO  block_simd(B=7) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+== KẾT QUẢ: PASS=1241 FAIL=0
+-- [2] đối chiếu CLI với đáp án math.fsum (dữ liệu mẫu)
+
+== mẫu: 64/64 PASS
+== TỔNG: PASS   (log: /var/tmp/ttss-p110/bai1-dot-product/tests/logs/tests_20261208_160327.log)
+P110_SUITE_EXIT=0
+
+P110_SUITE=address static
+ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+== 2026-12-08T16:05:10+00:00 commit=?
+-- [1] test đơn vị
+INFO  omp_reduction repeat x5: kết quả giống nhau từng bit
+INFO  omp_simd repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(auto) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+INFO  block_simd(B=1000) repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(B=7) repeat x5: kết quả giống nhau từng bit
+== KẾT QUẢ: PASS=1241 FAIL=0
+-- [2] đối chiếu CLI với đáp án math.fsum (dữ liệu mẫu)
+
+== mẫu: 64/64 PASS
+== TỔNG: PASS   (log: /var/tmp/ttss-p110/bai1-dot-product/tests/logs/tests_20261208_160510.log)
+P110_SUITE_EXIT=0
+
+P110_SUITE=address dynamic,1
+ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+== 2026-12-08T16:07:21+00:00 commit=?
+-- [1] test đơn vị
+INFO  omp_reduction repeat x5: kết quả giống nhau từng bit
+INFO  omp_simd repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(auto) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+INFO  block_simd(B=1000) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+INFO  block_simd(B=7) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+== KẾT QUẢ: PASS=1241 FAIL=0
+-- [2] đối chiếu CLI với đáp án math.fsum (dữ liệu mẫu)
+
+== mẫu: 64/64 PASS
+== TỔNG: PASS   (log: /var/tmp/ttss-p110/bai1-dot-product/tests/logs/tests_20261208_160721.log)
+P110_SUITE_EXIT=0
+
+P110_SUITE=thread static
+OMP_TOOL_LIBRARIES=/usr/lib/llvm-16/lib/libarcher.so TSAN_OPTIONS=ignore_noninstrumented_modules=1:halt_on_error=1:exitcode=66
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+variant=omp n=13 threads=2
+result=30564.500994743328
+reference=30564.500994743325 abs_err=2.76e-12 bound=4.41e-11 verify=PASS
+== 2026-12-08T16:10:48+00:00 commit=?
+-- [1] test đơn vị
+INFO  omp_reduction repeat x5: kết quả giống nhau từng bit
+INFO  omp_simd repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(auto) repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(B=1000) repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(B=7) repeat x5: kết quả giống nhau từng bit
+== KẾT QUẢ: PASS=1241 FAIL=0
+-- [2] đối chiếu CLI với đáp án math.fsum (dữ liệu mẫu)
+
+== mẫu: 64/64 PASS
+== TỔNG: PASS   (log: /var/tmp/ttss-p110/bai1-dot-product/tests/logs/tests_20261208_161048.log)
+P110_SUITE_EXIT=0
+
+P110_SUITE=thread dynamic,1
+OMP_TOOL_LIBRARIES=/usr/lib/llvm-16/lib/libarcher.so TSAN_OPTIONS=ignore_noninstrumented_modules=1:halt_on_error=1:exitcode=66
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+variant=omp n=13 threads=2
+result=30564.500994743328
+reference=30564.500994743325 abs_err=2.76e-12 bound=4.41e-11 verify=PASS
+== 2026-12-08T16:15:42+00:00 commit=?
+-- [1] test đơn vị
+INFO  omp_reduction repeat x5: kết quả giống nhau từng bit
+INFO  omp_simd repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(auto) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+INFO  block_simd(B=1000) repeat x5: kết quả giống nhau từng bit
+INFO  block_simd(B=7) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+== KẾT QUẢ: PASS=1241 FAIL=0
+-- [2] đối chiếu CLI với đáp án math.fsum (dữ liệu mẫu)
+
+== mẫu: 64/64 PASS
+== TỔNG: PASS   (log: /var/tmp/ttss-p110/bai1-dot-product/tests/logs/tests_20261208_161542.log)
+P110_SUITE_EXIT=0

@@ -103,7 +103,10 @@ void decompress_seq(const std::vector<uint8_t>& in, const Options&, std::vector<
 
     ScopedTimer st(t.decode);
     out.assign(static_cast<size_t>(h.original_size), 0);
-    if (h.original_size == 0) return;
+    if (h.original_size == 0) {
+        if (in.size() != hdr) throw std::runtime_error("file nén không hợp lệ: file rỗng nhưng còn payload thừa");
+        return;
+    }
 
     const uint8_t* payload = in.data() + hdr;
     const uint64_t payload_bits_avail = static_cast<uint64_t>(in.size() - hdr) * 8;
@@ -128,6 +131,12 @@ void decompress_seq(const std::vector<uint8_t>& in, const Options&, std::vector<
                 if (code - dec.first[l] < dec.count[l]) break;       // hiệu không dấu: nhỏ hơn count nghĩa là code nằm trong [first, first+count)
             }
             out[static_cast<size_t>(k)] = dec.sorted[static_cast<size_t>(dec.base[l] + static_cast<int>(code - dec.first[l]))];
+        }
+        // bit đệm cuối chunk (chế độ pad): tối đa 7 bit và phải bằng 0
+        if (limit - pos >= 8) throw std::runtime_error("file nén không hợp lệ: thừa dữ liệu cuối chunk " + std::to_string(c));
+        for (; pos < limit; ++pos) {
+            if ((payload[pos >> 3] >> (7 - (pos & 7))) & 1u)
+                throw std::runtime_error("file nén không hợp lệ: bit đệm cuối chunk " + std::to_string(c) + " khác 0");
         }
     }
 }
