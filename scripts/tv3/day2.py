@@ -140,22 +140,25 @@ def verify():
 
 
 def sanitizers():
+    from sanitizer_logs import verify_output
+
     src = source("bai2")
+    evidence = E / "sanitizer_rechecks" / c.now().replace(":", "-")
+    upstream = "9d9f8ae170eabe9710d7310065d1b74bfa168d6b"
     results = {"at": c.now(), "source_tag": "v0.2", "source_sha": c.PARTS["bai2"][2], "local": {}, "upstream": {}}
     # Upstream evidence is separately labelled, never represented as a local run.
     for sanitizer in ("tsan", "asan"):
         path = f"bai2-huffman/logs/{sanitizer}.log"
-        raw = subprocess.check_output(["git", "show", f"origin/feature/tv2-t2-08:{path}"], cwd=ROOT)
+        raw = subprocess.check_output(["git", "show", f"{upstream}:{path}"], cwd=ROOT)
         text = raw.decode("utf-8")
-        out = E / "upstream" / f"{sanitizer}.log"; out.parent.mkdir(parents=True, exist_ok=True)
+        out = evidence / "upstream" / f"{sanitizer}.log"; out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(raw)
         if f"T208_TESTED_COMMIT={c.PARTS['bai2'][2]}" not in text:
             raise RuntimeError("Upstream sanitizer evidence has a different source SHA")
-        results["upstream"][sanitizer] = {"source_ref": "origin/feature/tv2-t2-08", "source_path": path,
-            "source_commit": c.capture(["git", "rev-parse", "origin/feature/tv2-t2-08"]),
+        results["upstream"][sanitizer] = {"source_path": path, "source_commit": upstream,
             "sha256": c.sha256(out), "tested_sha_matches": True, "platform": "Debian 12 x86_64, TV2 run; see raw log"}
     for name, flag in (("asan", "address"), ("tsan", "thread")):
-        logs = E / name
+        logs = evidence / name
         probe_cpp = WORK / f"probe_{name}.cpp"; probe_cpp.write_text("int main() { return 0; }\n")
         probe = WORK / f"probe_{name}"
         env = {"OMP_NUM_THREADS": "8", "OMP_THREAD_LIMIT": "16", "OMP_WAIT_POLICY": "PASSIVE"}
@@ -170,21 +173,38 @@ def sanitizers():
         except RuntimeError as error:
             results["local"][name] = {"status": "BLOCKED_RUNTIME", "reason": str(error),
                                       "explanation": "An empty, valid program could not start with this sanitizer; not a Huffman race verdict."}
-            save("sanitizers.json", results)
+            c.save(evidence / "sanitizers.json", results)
             continue
         build = f"build/day2-{name}"
         try:
             c.run(["cmake", "-S", ".", "-B", build, "-DCMAKE_CXX_COMPILER=clang++-16", "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
                    f"-DSANITIZE={flag}"], logs / "configure.log", src)
             c.run(["cmake", "--build", build, "--parallel", "4"], logs / "build.log", src)
-            c.run(["ctest", "--test-dir", build, "--output-on-failure"], logs / "ctest.log", src, env)
-            c.run(["bash", "scripts/run_tests.sh", build], logs / "cli.log", src, env)
+            c.run(["ctest", "--test-dir", build, "-V", "--output-on-failure"], logs / "ctest.log", src, env)
+            test_dir = src / "tests/logs"
+            before = {p: p.stat().st_mtime_ns for p in test_dir.glob("tests_*.log")}
+            raw_logs = []
+            try:
+                c.run(["bash", "scripts/run_tests.sh", build], logs / "cli.log", src, env)
+            finally:
+                for path in sorted(test_dir.glob("tests_*.log")):
+                    if path.stat().st_mtime_ns != before.get(path):
+                        raw = logs / path.name
+                        shutil.copyfile(path, raw)
+                        raw_logs.append(raw)
+            if not raw_logs:
+                raise RuntimeError("Missing raw CLI test log")
+            verify_output("\n".join(p.read_text(errors="replace") for p in [logs / "ctest.log", *raw_logs]),
+                          require_archer=name == "tsan")
             results["local"][name] = {"status": "PASS", "build": build, "compiler": "Clang 16 + LLVM OpenMP",
-                                      "env": env, "leak_detection": name == "asan"}
+                                      "env": env, "leak_detection": name == "asan",
+                                      "raw_logs": [{"path": c.relative(p), "sha256": c.sha256(p)} for p in raw_logs],
+                                      "archer_loaded": name == "tsan"}
         except RuntimeError as error:
             results["local"][name] = {"status": "FAIL", "reason": str(error), "env": env}
-        save("sanitizers.json", results)
-    save("sanitizers.json", results)
+        c.save(evidence / "sanitizers.json", results)
+    if any(run["status"] != "PASS" for run in results["local"].values()):
+        raise RuntimeError(f"Sanitizer checks incomplete or failed. See {c.relative(evidence / 'sanitizers.json')}")
 
 
 def pilot():
