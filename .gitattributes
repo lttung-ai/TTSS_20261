@@ -1,8 +1,4 @@
 * text=auto
-*.sh text eol=lf
-*.py text eol=lf
-*.cpp text eol=lf
-*.md text eol=lf
 *.bin binary
 *.csv text eol=lf
 **/results/day2/** linguist-generated=true
@@ -10,4 +6,8 @@ docs/tv3/day2/evidence/** linguist-generated=true
 **/results/day3/** linguist-generated=true
 docs/tv3/day3/evidence/** linguist-generated=true
 docs/tv3/day3/updates/*/evidence/** linguist-generated=true
+*.sh text eol=lf
+*.py text eol=lf
+*.cpp text eol=lf
+*.md text eol=lf
 bai2-huffman/logs/t2_10_v1_0_*.log text eol=lf
