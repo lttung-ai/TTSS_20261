@@ -130,6 +130,15 @@
 - Kiểm chứng: Đối chiếu SHA-256 của hai CSV với hồ sơ TV3, tính lại thống kê từ 60 lượt chạy, kiểm tra các vùng đo trong mã nguồn đúng SHA và ghi rõ phần chờ benchmark v1.0.
 - Tham chiếu: [Issue #42](https://github.com/lttung-ai/TTSS_20261/issues/42) · [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) · [Nhật ký gốc và commit 58fb236](https://github.com/lttung-ai/TTSS_20261/commit/58fb2369b9d2c043dd6e4ddc670e0f4098179f30).
 
+### T2-12 — Phân tích số liệu Huffman v1.0
+
+- Thời gian: 20/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ: Dùng CSV chính thức của TV3 để chốt speedup, hiệu suất, phần tuần tự và giới hạn Amdahl cho báo cáo Bài 2.
+- Phần đã sử dụng: Tính lại từ dữ liệu thô và viết phần kết quả chính thức trong [báo cáo T2-12](bai2-huffman/deliverables/report/04a_t2_12_speedup.md).
+- Kiểm chứng: Đối chiếu SHA-256 của ba CSV tổng và 36 tệp trong 12 lần chạy; tính lại thống kê của 144 cấu hình, kiểm 120 dòng scaling và cờ SHA-256 của 360 lượt giải nén. Dùng mốc `par1` để kiểm mô hình Amdahl, đối chiếu vùng đo trong mã nguồn tại tag.
+- Tham chiếu: [Issue #42](https://github.com/lttung-ai/TTSS_20261/issues/42) · [PR benchmark của TV3](https://github.com/lttung-ai/TTSS_20261/pull/76).
+
 ### T2-15 — Rà soát trên ứng viên Huffman
 
 - Thời gian: 18/12/2026
