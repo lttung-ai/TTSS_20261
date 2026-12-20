@@ -185,6 +185,15 @@
 - Kiểm chứng: Build Release bằng GCC 14.2 và OpenMP với `-Werror`. Bốn bài CTest đạt qua năm lượt lặp và một lượt với `OMP_THREAD_LIMIT=3`. `scripts/run_tests.sh build/t207-review --big` đạt 203/203, gồm 24 lượt so từng byte của file nén tuần tự và song song, cùng lượt nén và giải nén file 600 MiB ở cả hai chế độ. Kiểm thêm offset, bảng thời gian CLI, kích thước chunk từ header khi giải nén và 9 bộ tham số sai.
 - Issue liên quan: #37.
 
+### T2-15 — Chạy thử tổng duyệt trên hai tag phát hành
+
+- Thời gian: 20/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ: Chuẩn bị kịch bản và chạy thử hai bài trước khi nhóm tổ chức tổng duyệt.
+- Phần đã sử dụng: Cập nhật [tài liệu T2-15](bai2-huffman/deliverables/T2-15_tong_duyet.md) theo `bai1-v1.0` và Huffman `v1.0`. Ghi lệnh trình bày và kết quả chạy thử. Biên bản hai buổi chờ kết quả thực tế và xác nhận TV1.
+- Kiểm chứng: Bài 1 đạt 1.241 kiểm thử đơn vị, 64/64 ca CLI mẫu và ví dụ block cuối. Huffman đạt 4/4 CTest, 56/56 lượt nén–giải nén và 6/6 lượt cho hai ca Q13 đã sửa. Đối chiếu SHA của hai gói nguồn với tag phát hành.
+- Tham chiếu: [T2-15](https://github.com/lttung-ai/TTSS_20261/issues/45) · [T1-16](https://github.com/lttung-ai/TTSS_20261/issues/29) · [Bản sửa Q13](https://github.com/lttung-ai/TTSS_20261/pull/103).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ### P1-01
