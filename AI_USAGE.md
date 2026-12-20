@@ -556,6 +556,14 @@ Các mục dưới đây giữ nguyên nội dung khai báo do TV2 tự ghi tron
 - Kiểm chứng: rà diff từng nhánh, kiểm 29/29 unit test công cụ TV3, mở lại tracker và chạy tái lập từ clone sạch trên hai tag. [Log tái lập](docs/tv3/day4/evidence/synced-2026-12-20/manifest.json).
 - Tham chiếu: [PR #73](https://github.com/lttung-ai/TTSS_20261/pull/73), [#74](https://github.com/lttung-ai/TTSS_20261/pull/74), [#76](https://github.com/lttung-ai/TTSS_20261/pull/76), [#77](https://github.com/lttung-ai/TTSS_20261/pull/77).
 
+### TV3 đối chiếu hồ sơ H09 và T2-12, 21/12/2026
+
+- Người sử dụng và công cụ: Trần Thanh Tùng, OpenAI Codex.
+- Yêu cầu: tiếp tục hoàn thành các việc của TV3 sau khi TV2 cập nhật H09 và phân tích chính thức Huffman.
+- Phần sử dụng: tính lại các bảng T2-12 từ CSV, kiểm ba blob log của H09, đối chiếu lịch sử Git cho T1-16 và sắp xếp các quy tắc `.gitattributes` để xử lý việc gộp PR theo hai thứ tự.
+- Kiểm chứng: 144 trung vị, 120 dòng scaling, 30 giá trị tổng hợp và 24 ô Amdahl khớp CSV. Ba log H09 và chỉ mục khớp từng byte. [Đối chiếu T3-10 và T3-13](docs/tv3/day3/AUDIT.md) · [Đối chiếu T1-16](docs/tv3/day4/REHEARSAL.md#kiểm-lịch-sử-git-cho-t1-16)
+- Tham chiếu: [PR #105](https://github.com/lttung-ai/TTSS_20261/pull/105), [PR #108](https://github.com/lttung-ai/TTSS_20261/pull/108), [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76).
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.

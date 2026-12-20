@@ -22,6 +22,7 @@ Chuỗi #73 → #74 → #76 → #77 đã nhận `main` tại `ec8870a`. Lượt 
 | H02, H04 | [Dữ liệu và test](../day1/README.md), [bộ đo và env](../day2/STATUS.md) | TV1/TV2 kiểm đầu ra trên máy nhận. |
 | H06, H07 | [CSV và hình chính thức](../day3/AUDIT.md), [báo cáo và slide](README.md#bàn-giao-báo-cáo) | TV1/TV2 thống nhất số liệu dùng trong báo cáo cuối. |
 | H09 | [TV3 đã xác minh tag và log](../day3/HANDOFF.md) | TV1 duyệt [PR #105](https://github.com/lttung-ai/TTSS_20261/pull/105) của TV2. |
+| T2-12 và T3-13 | [Phân tích chính thức của TV2](https://github.com/lttung-ai/TTSS_20261/pull/108) và [kết quả TV3 tính lại](../day3/AUDIT.md) | TV1 duyệt phần phương pháp, số liệu và nhận xét đưa vào báo cáo. |
 | Z02–Z05 | [Tái lập từ clone sạch](README.md#chạy-nhanh-từ-checkout-sạch), [kiểm số liệu](../day3/AUDIT.md) | TV1/TV2 duyệt các ô được giao trong tracker. |
 | Z07 | [Đóng góp](../../../CONTRIBUTIONS.md) và [nhật ký AI](../../../AI_USAGE.md) | Mỗi thành viên xác nhận phần khai báo của mình. TV1 chốt hồ sơ. |
-| Hai lượt tổng duyệt | [Kịch bản và biên bản](REHEARSAL.md) | TV1 tổ chức. Nhóm ghi kết quả thực tế. |
+| Hai lượt tổng duyệt | [Kịch bản, biên bản và đối chiếu lịch sử Git](REHEARSAL.md) | TV1 tổ chức. Nhóm ghi kết quả thực tế và xác nhận checklist gói nộp. |

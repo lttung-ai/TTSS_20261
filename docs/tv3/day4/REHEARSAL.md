@@ -28,6 +28,7 @@ Dùng [PowerPoint 6 slide](../../../bai2-huffman/deliverables/slides/04_experime
 | Một byte biên giữa chunk có thể gây race ra sao? | Nếu ghép bit liên tục, hai luồng có thể cùng ghi vào hai vùng bit của một byte. `pad` bắt đầu mỗi chunk ở biên byte, nên các vùng ghi độc lập. Với `BAACA` chia theo 2 byte, offset là 0, 8, 16 bit và payload có 7 bit hữu ích. |
 | Hai lỗi Q13 đã sửa xuất hiện ở đâu? | Seq trên ứng viên chấp nhận bit đệm cuối khác 0, và payload thừa của dữ liệu rỗng. Tag `v1.0` từ chối cả hai, trả mã 1 và giữ nguyên tệp đầu ra đã tồn tại. Dùng log cùng tag để cho xem ca kiểm. |
 | Vì sao thêm luồng đôi khi chậm hơn? | Mở `text` 1 GiB. Median nén là 1,333 s ở 8 luồng và 1,511 s ở 11. Đo tổng thấy phần I/O lớn. Đồng bộ, phân việc, băng thông và cách Docker/macOS lập lịch là các yếu tố có thể góp phần. Mức đóng góp của từng yếu tố chưa được đo riêng. |
+| Ước lượng Amdahl so với số đo ra sao? | Nén `random` 1 GiB có khoảng 38,3% thời gian `par1` ở I/O và dựng mã. Mô hình với phần này cố định ước lượng 2,28× ở 11 luồng. Số đo là 1,79× cùng mốc `par1`. Xem thêm các ví dụ trong [phân tích đã đối chiếu của TV2](https://github.com/lttung-ai/TTSS_20261/pull/108). |
 | Vì sao efficiency của Bài 1 có thể >100%? | So `block_simd` với seq đổi cả cách tính và số luồng. `7,59/4≈1,90` bao gồm lợi ích SIMD và nguồn dữ liệu/cache; để bàn riêng mở rộng số luồng, giữ nguyên biến thể và so với bản 1 luồng. |
 | So histogram atomic/cục bộ ở đâu? | TV3 đo trực tiếp hai hàm của TV2 trên buffer 100 MiB với 11 luồng, cùng SHA phát hành. Tỷ số thời gian pha histogram là 127,54× trên `random` và 146,04× trên `skewed`. Binary benchmark chính dùng histogram cục bộ. |
 | Khi review hỏi cách ngăn ghép số liệu khác máy hoặc khác phiên bản? | Mỗi checkpoint ghi tag/SHA nguồn, SHA binary, CPU affinity và biến OpenMP. Trước khảo sát, runner kiểm đủ 12 checkpoint, đối chiếu từng mã băm và `env.json`. [Các góp ý và minh chứng](REVIEW.md#review-pr-76-và-77) |
@@ -69,3 +70,15 @@ Kết quả dự kiến `80 60 00` từ byte 321. Nếu không tiện chạy t�
 | 2 | Chờ nhóm thực hiện | Hỏi đáp chéo hai bài, demo block cuối và chunk, kiểm lại các mục của lượt 1 | Điền sau buổi | Chờ xác nhận |
 
 TV1 điều phối và xác nhận hai lượt. Tài liệu này ghi nội dung chuẩn bị của TV3. [Quy ước hỏi đáp](../../../CONTRIBUTING.md#5-hỏi-đáp-chéo) · [T1-16](https://github.com/lttung-ai/TTSS_20261/issues/29)
+
+## Kiểm lịch sử Git cho T1-16
+
+TV3 kiểm các nhánh `origin` đã tải ngày 21/12, gồm `main` tại `ec8870a`, nhánh ngày 4 tại `a610809` và các nhánh TV2 của PR #105, #106, #108. Số dưới đây đếm commit duy nhất theo ngày tác giả ở UTC+7, bỏ merge commit và dùng mốc quy ước 29/11/2026 của hồ sơ theo tuần. Ô ngày bắt đầu chính thức trong tracker vẫn trống.
+
+| Thành viên | 29/11–05/12 | 06–12/12 | 13–19/12 | Từ 20/12 đến lúc kiểm |
+|---|---:|---:|---:|---:|
+| TV1 | 7 | 3 | 6 | 0 |
+| TV2 | 5 | 12 | 14 | 4 |
+| TV3 | 0 | 0 | 20 | 6 |
+
+Hai commit tài liệu ở tuần 4 có tác giả Git là Claude, được ghi riêng. Lịch sử đã công bố có commit của cả ba tài khoản. Hai tuần đầu chưa thấy commit của TV3 trong các nhánh đã tải. TV1 xác nhận lại mốc tuần, kết quả kiểm lịch sử và checklist gói nộp khi chốt T1-16. [Đóng góp của nhóm](../../../CONTRIBUTIONS.md) · [Tracker](../../../Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx)
