@@ -29,6 +29,8 @@ Lượt kiểm ngày 19/12 dùng clone mới của `9014bf8`. Bài 1 đạt 35 l
 
 Ngày 20/12, TV3 lặp lại từ bản sao sạch của `f1f2f41`. Cả hai bài vẫn đạt, xuất đủ 17 hình và khớp SHA-256 cả 15 lượt giải nén trên Huffman. Hồ sơ mới giữ nguyên manifest, CSV, môi trường và log. Danh sách hình và mã băm nằm trong manifest; bộ hình của lượt ngày 19/12 đã được lưu riêng ở trên. [Manifest và log mới](evidence/rehearsal/) · [Đối chiếu với số liệu chính thức](evidence/rehearsal/handoff-checks.log)
 
+Sau khi đồng bộ với `main` (`ec8870a`), lượt tái lập từ clone sạch ở `2d92f75` kết thúc lúc 23:29 ngày 20/12 (UTC+7). Bài 1 đạt 1.241 ca đơn vị và 64 ca CLI, đo 35 lượt và tạo 10 hình. Huffman đạt 4 CTest và 217 ca CLI, đo 30 lượt, kiểm đúng 15 lượt giải nén và tạo 7 hình. [Manifest và hiện vật](evidence/synced-2026-12-20/) · [Log P1-06](../../../bai1-dot-product/results/p1_06_bai1_v1_0_checks.log)
+
 ## Kiểm lại số liệu đã công bố
 
 Từ gốc kho, kiểm lại hiện vật đã commit. Lệnh này đọc dữ liệu sẵn có và trả lỗi nếu có tệp thiếu hoặc khác mã băm đã ghi.

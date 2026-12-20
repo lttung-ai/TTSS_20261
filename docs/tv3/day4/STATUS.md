@@ -12,3 +12,16 @@ Ngày 20/12/2026, TV3 đã cập nhật phần Huffman trong bộ slide theo 720
 | Kết quả Huffman ngày 3 | [Đối chiếu góp ý](REVIEW.md#review-pr-76-và-77) · [Minh chứng kết quả](../day3/AUDIT.md) | TV1 / TV2 | Các bản sửa đã kiểm lại. PR #76 chưa có review lại trên SHA mới |
 
 TV1 duyệt số liệu và phương pháp. TV2 kiểm phạm vi phiên bản và khảo sát tham số.
+
+## Bàn giao sau khi đồng bộ
+
+Chuỗi #73 → #74 → #76 → #77 đã nhận `main` tại `ec8870a`. Lượt [tái lập sau đồng bộ](evidence/synced-2026-12-20/manifest.json) đạt trên cả hai tag. [Tracker](../../../Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx) ghi sản phẩm, minh chứng và người cần xác nhận.
+
+| Mốc | Minh chứng | Xác nhận còn lại |
+|---|---|---|
+| H02, H04 | [Dữ liệu và test](../day1/README.md), [bộ đo và env](../day2/STATUS.md) | TV1/TV2 kiểm đầu ra trên máy nhận. |
+| H06, H07 | [CSV và hình chính thức](../day3/AUDIT.md), [báo cáo và slide](README.md#bàn-giao-báo-cáo) | TV1/TV2 thống nhất số liệu dùng trong báo cáo cuối. |
+| H09 | [TV3 đã xác minh tag và log](../day3/HANDOFF.md) | TV1 duyệt [PR #105](https://github.com/lttung-ai/TTSS_20261/pull/105) của TV2. |
+| Z02–Z05 | [Tái lập từ clone sạch](README.md#chạy-nhanh-từ-checkout-sạch), [kiểm số liệu](../day3/AUDIT.md) | TV1/TV2 duyệt các ô được giao trong tracker. |
+| Z07 | [Đóng góp](../../../CONTRIBUTIONS.md) và [nhật ký AI](../../../AI_USAGE.md) | Mỗi thành viên xác nhận phần khai báo của mình. TV1 chốt hồ sơ. |
+| Hai lượt tổng duyệt | [Kịch bản và biên bản](REHEARSAL.md) | TV1 tổ chức. Nhóm ghi kết quả thực tế. |

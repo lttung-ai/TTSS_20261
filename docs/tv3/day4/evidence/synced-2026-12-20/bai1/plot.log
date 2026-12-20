@@ -1,0 +1,13 @@
+{"started_at": "2026-12-20T23:23:50+07:00", "cwd": "build/tv3/day4-smoke-bvrpugtu/bai1/source/bai1-dot-product", "argv": ["/usr/bin/python3", "scripts/plot.py", "--summary", "/work/build/tv3/day4-smoke-bvrpugtu/bai1/summary.csv", "--out", "/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures"]}
+/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures/speedup_block_simd_B4096.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures/efficiency_block_simd_B4096.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures/bandwidth_GBps_block_simd_B4096.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures/speedup_omp.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures/efficiency_omp.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures/bandwidth_GBps_omp.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures/speedup_simd.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures/efficiency_simd.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures/bandwidth_GBps_simd.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai1/figures/time_vs_n.png
+
+EXIT_CODE=0 ELAPSED_SECONDS=1.033019
