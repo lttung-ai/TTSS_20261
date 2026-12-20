@@ -1,0 +1,8 @@
+{"started_at": "2026-12-20T16:49:27+07:00", "cwd": "build/tv3/day3/checkouts/official_9c67da455f64/bai2-huffman", "argv": ["/usr/bin/python3", "scripts/run_bench.py", "--bin", "build/huffman", "--files", "/work/build/tv3/day1/data/skewed_100MiB.bin", "--threads", "11", "--chunks", "1048576", "--schedules", "dynamic", "--boundaries", "pad", "--reps", "5", "--out", "/work/build/tv3/day3/measurements/params/dynamic/skewed_100MiB/1048576/raw.csv", "--summary", "/work/build/tv3/day3/measurements/params/dynamic/skewed_100MiB/1048576/summary.csv", "--env", "/work/build/tv3/day3/measurements/params/dynamic/skewed_100MiB/1048576/env.json", "--require-tag", "v1.0"]}
+[5/20] skewed_100MiB.bin seq th=1 chunk=1048576 dynamic/pad compress
+[10/20] skewed_100MiB.bin seq th=1 chunk=1048576 dynamic/pad decompress
+[15/20] skewed_100MiB.bin par th=11 chunk=1048576 dynamic/pad compress
+[20/20] skewed_100MiB.bin par th=11 chunk=1048576 dynamic/pad decompress
+Đã ghi /work/build/tv3/day3/measurements/params/dynamic/skewed_100MiB/1048576/raw.csv, /work/build/tv3/day3/measurements/params/dynamic/skewed_100MiB/1048576/summary.csv, /work/build/tv3/day3/measurements/params/dynamic/skewed_100MiB/1048576/env.json
+
+EXIT_CODE=0 ELAPSED_SECONDS=8.269346

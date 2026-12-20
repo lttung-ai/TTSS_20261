@@ -1,6 +1,6 @@
 # TV3 — công việc ngày 3
 
-[Cập nhật 19/12](updates/2026-12-19/README.md) ghi tag `v1.0` đã được TV1 phát hành, kết quả kiểm tra trên máy TV3 và phần log TV2 còn chờ bàn giao.
+Ngày 20/12/2026, TV3 đã nhận H09 và xác minh ba log của TV2 trên đúng tag `v1.0` (`9c67da4`). [H09 của TV2](https://github.com/lttung-ai/TTSS_20261/pull/105) · [Hồ sơ xác minh](evidence/release_acceptance.json) · [Kiểm thử độc lập ngày 19/12](updates/2026-12-19/README.md)
 
 Tiếp nối [ngày 2](../day2/README.md) trên máy Mac M3 Pro/Docker đã chốt. Xem [PR/commit đã công bố](PUBLISH.md), [đối chiếu kế hoạch](AUDIT.md), [trạng thái hiện tại](STATUS.md), [bàn giao](HANDOFF.md), [tiến độ nhiệm vụ](TASKS.csv) và [snapshot GitHub](evidence/github_snapshot.json).
 
@@ -23,7 +23,7 @@ bash scripts/tv3/docker.sh day3 report
 
 `refresh` đọc GitHub API công khai và tag remote; cần mạng. `candidate` khóa đúng SHA đã kiểm trong hồ sơ này, không tự chuyển sang HEAD nhánh có thể thay đổi. Nếu có ứng viên mới, cần đọc bàn giao/diff trước khi đổi SHA. `candidate_pilot` chỉ là thử nghiệm trên ứng viên, `rehearsal` là khảo sát thử trên v0.2. Không gắn chúng là số liệu chính thức.
 
-`report` dựng lại bảng, hình và bản thảo từ CSV có sẵn, không chạy benchmark. Kết quả: [bài 1](../../../bai1-dot-product/deliverables/report/04_results.md), [Huffman](../../../bai2-huffman/deliverables/report/04_results.md). Bài 1 giữ số liệu chính thức ngày 2 và 10 hình đã sinh; ngày 3 bổ sung phân tích, không đo lại để chọn kết quả đẹp hơn.
+`report` dựng lại hình chạy thử Huffman và bản thảo kết quả Bài 1 từ CSV có sẵn. Khi đã có ma trận chính thức, bản báo cáo và trạng thái Huffman được giữ khi chạy lại lệnh này. [Báo cáo Bài 1](../../../bai1-dot-product/deliverables/report/04_results.md) · [Báo cáo Huffman](../../../bai2-huffman/deliverables/report/04_results.md)
 
 ## Ma trận và kiểm dữ liệu
 
@@ -37,7 +37,7 @@ Mỗi đợt có file/chunk/schedule riêng, env.json và validation.json. SHA �
 
 ## Tiếp tục khi có bản đóng băng
 
-Đọc [HANDOFF.md](HANDOFF.md) trước khi đo. Sau khi đã nhận review và log cuối, lấy ref mới, đối chiếu v1.0 với SHA được bàn giao và ghi `evidence/release_acceptance.json` từ bằng chứng thật. File này là chỉ mục bằng chứng, không phải hộp xác nhận hoặc quyền tự phát hành. Không tạo file acceptance giả để vượt gate.
+Đọc [HANDOFF.md](HANDOFF.md) trước khi đo. Kho đã có chỉ mục bằng chứng và ba log bàn giao của TV2. Lấy tag từ `origin` để runner đối chiếu SHA local, SHA remote và SHA đã kiểm trong từng log.
 
 ```bash
 git fetch origin --tags
@@ -45,8 +45,9 @@ bash scripts/tv3/docker.sh day3 refresh
 bash scripts/tv3/docker.sh day3 official
 bash scripts/tv3/docker.sh day3 params
 bash scripts/tv3/docker.sh day3 official_report
+bash scripts/tv3/docker.sh day3 histogram
 ```
 
 `official` đối chiếu tag remote/local, review TV1 trên GitHub, code diff với SHA được review và log Release/ASan/TSan đúng SHA phát hành. Lệnh chạy bộ kiểm đúng rồi đo bằng runner gốc với `--require-tag v1.0`. `params` chạy sau khi `official` đạt. `official_report` đọc lại đủ 12 đợt benchmark và 16 đợt khảo sát, kiểm SHA nguồn, SHA đầu vào, số lượt, thống kê và cờ xác minh giải nén. Lệnh xuất bảng, CSV và biểu đồ vào `bai2-huffman/results/day3/official_report/`. Dùng bảng này và CSV theo pha để chốt nhận xét về độ phân tán, bão hòa và I/O trong bản thảo sau khi có dữ liệu thật.
 
-Không sửa CLI/thuật toán TV1/TV2; CLI hiện dùng histogram local và chỉ pad. Chưa có CSV đo riêng atomic/local của TV2 để đối chiếu; không phát minh cấu hình histogram hoặc pack trong runner. Review bởi thành viên khác còn chờ.
+`histogram` đo trực tiếp hai hàm của TV2 trong tag sau khi kiểm lại đủ ma trận khảo sát. Mỗi hàm được khởi động một lần, sau đó đo 5 lần trên buffer đã đọc vào RAM, luân phiên hàm chạy trước và đối chiếu 256 bộ đếm với mốc tuần tự từng lượt. Dữ liệu riêng nằm ở `bai2-huffman/results/day3/histogram/`. Đây là phép đo pha của TV3. CLI phát hành dùng histogram cục bộ và boundary `pad` xuyên suốt các ma trận chính. [Hai hàm của TV2](https://github.com/lttung-ai/TTSS_20261/pull/84)

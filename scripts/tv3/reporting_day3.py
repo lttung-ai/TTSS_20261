@@ -276,10 +276,15 @@ Histogram production dùng local+reduction, có hàm atomic trong mã và unit t
 3. Khi T3-10 hoàn tất, chạy ma trận tham số trên đúng v1.0 (320 lượt/64 nhóm) và nhận đo histogram riêng từ TV2 nếu có.
 4. Xuất biểu đồ chính thức speedup/efficiency/throughput/ratio, phân tích phiên bản cuối và đưa bảng/hình vào phần này. Review TV1/TV2 còn chờ; chưa tự nghiệm thu.
 """
-    path=root/"bai2-huffman/deliverables/report/04_results.md";path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text)
+    official_available = (results / "official_report/bench_summary.csv").is_file()
     c.save(evidence/"findings.json",{"at":c.now(),"candidate_source":CANDIDATE,"rehearsal":observations,
-        "official_huffman":"NOT_MEASURED","candidate_raw_rows":len(pilot_raw),"rehearsal_raw_rows":len(raw)})
-    (evidence.parent/"STATUS.md").write_text(f"""# TV3 — tiến độ ngày 3
+        "official_huffman":"AVAILABLE" if official_available else "NOT_MEASURED",
+        "candidate_raw_rows":len(pilot_raw),"rehearsal_raw_rows":len(raw)})
+    if not official_available:
+        path = root / "bai2-huffman/deliverables/report/04_results.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        (evidence.parent/"STATUS.md").write_text(f"""# TV3 — tiến độ ngày 3
 
 {followup_notice(root,'')}
 Cập nhật {c.now()}, nguồn GitHub kiểm lúc {snapshot['checked_at']}. Người dùng đã chốt Mac/Docker cho cả hai bài.
