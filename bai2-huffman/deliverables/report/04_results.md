@@ -34,6 +34,12 @@ Ma trận gồm 720 lượt đo, 144 cấu hình và 360/360 lượt giải nén
 
 Bộ 25 hình chính gồm speedup, efficiency, throughput theo loại dữ liệu và thao tác, cùng một hình tỷ lệ nén. Dải sai số của speedup dùng min–max thời gian `par` và giữ trung vị `seq` làm mốc. [Biểu đồ chính thức](../../results/day3/official_report/figures/)
 
+### Đối chiếu phân tích T2-12
+
+TV2 tổng hợp kết quả với 12 tệp có trọng số bằng nhau cho mỗi thao tác. Từ 8 lên 11 luồng, trung vị speedup của nén tăng từ 2,83× lên 2,94×, còn hiệu suất giảm từ 35,4% xuống 26,7%. Với giải nén, speedup tăng từ 5,45× lên 6,47×, còn hiệu suất giảm từ 68,1% xuống 58,8%. TV3 tính lại hai bảng từ CSV thô và đối chiếu với bản phân tích của TV2. [Phân tích T2-12](https://github.com/lttung-ai/TTSS_20261/blob/74bf952b8cfe3b06db859f403f3903a2cb7136e5/bai2-huffman/deliverables/report/04a_t2_12_speedup.md)
+
+Khi nén `random` 1 GiB, tỷ trọng I/O và dựng mã ở `par1` là 38,3%. Giữ cố định tỷ trọng này, mô hình Amdahl ước lượng 2,28× ở 11 luồng, với trần lý tưởng 2,61×. Giá trị đo cùng mốc `par1` là 1,79×. Đây là ước lượng theo các pha tuần tự đã đo. Thời gian I/O, chi phí OpenMP và các pha còn lại có thể đổi khi tăng số luồng. [CSV thô](../../results/day3/official_report/bench_raw.csv)
+
 ## Khảo sát chunk và schedule
 
 Khảo sát chính thức gồm 320 lượt, 64 cấu hình và 160/160 lượt giải nén khớp SHA-256. Bảng chọn chunk có trung vị nhỏ nhất ở mỗi lịch cho `par` 11 luồng trên tệp 100 MiB. [CSV khảo sát](../../results/day3/official_report/params.csv) · [CSV thô](../../results/day3/official_report/params_raw.csv) · [10 biểu đồ khảo sát](../../results/day3/official_report/params_figures/)
