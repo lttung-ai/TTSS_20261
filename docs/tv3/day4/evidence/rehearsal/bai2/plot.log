@@ -1,0 +1,10 @@
+{"started_at": "2026-12-20T17:11:18+07:00", "cwd": "build/tv3/day4-smoke-0cqhp087/bai2/source/bai2-huffman", "argv": ["/usr/bin/python3", "/work/build/tv3/day4/rehearsal-check-f1f2f41/bai2-huffman/scripts/plot.py", "--summary", "/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai2/summary.csv", "--out", "/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai2/figures"]}
+/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai2/figures/speedup_random_compress.png
+/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai2/figures/efficiency_random_compress.png
+/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai2/figures/throughput_random_compress.png
+/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai2/figures/speedup_random_decompress.png
+/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai2/figures/efficiency_random_decompress.png
+/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai2/figures/throughput_random_decompress.png
+/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai2/figures/compression_ratio.png
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.748710
