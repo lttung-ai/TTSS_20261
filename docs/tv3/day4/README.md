@@ -27,6 +27,8 @@ Lệnh in đường dẫn `build/tv3/day4-smoke-*/manifest.json` của lần ch�
 
 Lượt kiểm ngày 19/12 dùng clone mới của `9014bf8`. Bài 1 đạt 35 lượt đo và xuất 10 hình. Huffman `v1.0` đạt 4 CTest và 217 ca CLI, đo 30 lượt, xác minh SHA-256 cả 15 lượt giải nén và xuất 7 hình. Đây là phép kiểm quy trình tái lập trên dữ liệu nhỏ. [Manifest và log ngày 19/12](evidence/v1.0/)
 
+Ngày 20/12, TV3 lặp lại từ bản sao sạch của `f1f2f41`. Cả hai bài vẫn đạt, xuất đủ 17 hình và khớp SHA-256 cả 15 lượt giải nén trên Huffman. Hồ sơ mới giữ nguyên manifest, CSV, môi trường và log. Danh sách hình và mã băm nằm trong manifest; bộ hình của lượt ngày 19/12 đã được lưu riêng ở trên. [Manifest và log mới](evidence/rehearsal/) · [Đối chiếu với số liệu chính thức](evidence/rehearsal/handoff-checks.log)
+
 ## Ma trận đầy đủ
 
 Máy đo của nhóm hiện là Mac M3 Pro với Docker Debian 12 aarch64, 11 vCPU. Xem cờ biên dịch, cấu hình OpenMP và giới hạn máy ảo trong [hồ sơ môi trường](../day2/ENVIRONMENT.md). Các lệnh dưới đây dùng thêm dung lượng đĩa cho bộ dữ liệu và các tệp tạm. Bước `prepare` cần tối thiểu 10 GiB đĩa trống và truy cập nguồn dữ liệu công khai nếu chưa có bản cục bộ.

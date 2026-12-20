@@ -1,11 +1,25 @@
 # Đối chiếu đóng góp và nhật ký AI
 
+## Review PR #76 và #77
+
+Kiểm trên GitHub ngày 20/12/2026. PR #76 ở `055f80f` còn `CHANGES_REQUESTED` của TV2 trên `19ec261`. Ba luồng góp ý vẫn mở; các sửa đổi đã có trong commit `e9b2a4c` trên nhánh ngày 3. PR #77 ở `f1f2f41` chưa có lượt review chính thức. Bình luận của TV1 yêu cầu sửa góp ý cũ, đồng bộ `main`, đưa các PR sang Ready for review và đo đúng tag sau H09. Các bước kỹ thuật đã kiểm lại; hai PR đang chờ đánh giá của người review. [Review của TV2](https://github.com/lttung-ai/TTSS_20261/pull/76#pullrequestreview-6396343975) · [Bình luận của TV1](https://github.com/lttung-ai/TTSS_20261/pull/77#issuecomment-7866147842)
+
+| Ý kiến trên PR #76 | Thay đổi đã có | Minh chứng kiểm lại |
+|---|---|---|
+| Đọc SHA và kết quả trong log, kể cả nếu mã băm của log sai nội dung vẫn khớp | `verify_release_log()` kiểm SHA, tổng kết CLI, lỗi runtime và, với TSan, dấu hiệu Archer | `test_valid_digest_does_not_hide_wrong_sha_or_failure` và đối chiếu đủ ba log phát hành. [Luồng góp ý](https://github.com/lttung-ai/TTSS_20261/pull/76#discussion_r4966112603) |
+| Ràng buộc checkpoint với OpenMP, affinity và binary | `measurement_runtime()` là một phần của identity; kiểm runtime lúc dùng lại checkpoint và khi ghép CSV | `test_checkpoint_refuses_openmp_change` và đối chiếu runtime cả 28 đợt đã công bố. [Luồng góp ý](https://github.com/lttung-ai/TTSS_20261/pull/76#discussion_r4966112638) |
+| Từ chối khảo sát nếu thiếu hoặc sai 12 checkpoint benchmark chính | `params()` gọi `verified_matrix()` trước khi đo và kiểm danh sách, cấu hình, SHA nguồn, mã băm, môi trường và thống kê từng đợt | `test_params_stops_on_empty_official_matrix`; kiểm thử lại ma trận thật đủ 720 mẫu với đúng `v1.0`. [Luồng góp ý](https://github.com/lttung-ai/TTSS_20261/pull/76#discussion_r4966112652) |
+
+29/29 unit test đạt. Kiểm từ bản sao sạch cũng xác nhận mã băm của 42 hiện vật báo cáo Huffman và 27 hiện vật Bài 1, cùng các số liệu chính trên slide. [Log unit test](evidence/rehearsal/review-tests.log) · [Log kiểm lại hồ sơ](evidence/rehearsal/handoff-checks.log) · [Commit sửa góp ý](https://github.com/lttung-ai/TTSS_20261/commit/e9b2a4c7885b943dbd44fd45ea2721fa84d04ad4)
+
+## Hồ sơ từng thành viên
+
 | Thành viên | Hồ sơ để đối chiếu | Việc cần xác nhận |
 |---|---|---|
 | TV1 | [CONTRIBUTIONS trên main](https://github.com/lttung-ai/TTSS_20261/blob/main/CONTRIBUTIONS.md), [PR #72](https://github.com/lttung-ai/TTSS_20261/pull/72) | TV1 đối chiếu phần thuật toán, phiên bản và đóng góp rồi ký xác nhận phần của mình. |
 | TV2 | [T2-14, nhật ký AI của TV2](https://github.com/lttung-ai/TTSS_20261/blob/456d7fe/AI_USAGE.md), [ứng viên #75](https://github.com/lttung-ai/TTSS_20261/pull/75) | TV2 kiểm danh sách commit, log và nội dung bàn giao `v1.0`. Các nguồn này thuộc nhánh riêng của TV2. |
 | TV3 | [Khai báo AI](../../../AI_USAGE.md), [đóng góp](../../../CONTRIBUTIONS.md), [PR #73](https://github.com/lttung-ai/TTSS_20261/pull/73), [#74](https://github.com/lttung-ai/TTSS_20261/pull/74), [#76](https://github.com/lttung-ai/TTSS_20261/pull/76) | Đối chiếu vai trò tác giả, ngày thực hiện, nội dung công cụ hỗ trợ và bằng chứng từ mỗi phiên. |
 
-T3-17 đến T3-20 kiểm hồ sơ theo lịch sử commit thực tế. Việc tổng hợp hiện tại bổ sung dấu vết của các phiên đã thực hiện. Xác nhận đủ từng tuần cần đối chiếu khai báo và commit của cả ba thành viên.
+T3-17 đến T3-20 cần đối chiếu khai báo với commit của từng thành viên. Ba mục dùng Claude ngày 28–29/11 vẫn thiếu xác nhận người sử dụng, phần đã dùng và minh chứng kiểm chứng. TV1/TV2 còn các trường cần tự điền trong `CONTRIBUTIONS.md`. Xác nhận của TV1 về T3-15 còn chờ. [Khai báo AI](../../../AI_USAGE.md) · [Đóng góp](../../../CONTRIBUTIONS.md) · [T3-15](https://github.com/lttung-ai/TTSS_20261/issues/61)
 
 TV3 đã giữ các mục nhật ký từ `main` khi đồng bộ chuỗi PR. `main` tại `9c67da4` ghi lại hai lượt review của TV2. PR #74 yêu cầu kiểm log sanitizer và mã thoát. PR #76 yêu cầu kiểm nội dung log bàn giao, môi trường checkpoint và đủ ma trận trước khảo sát. Các sửa đổi tương ứng nằm trong hai PR. [Review #74](https://github.com/lttung-ai/TTSS_20261/pull/74#pullrequestreview-6376873386) · [Review #76](https://github.com/lttung-ai/TTSS_20261/pull/76#pullrequestreview-6396343975)

@@ -334,6 +334,12 @@
 - Codex đọc bảng thống kê đã kiểm, cập nhật PowerPoint hiện có, đối chiếu số liệu và nguồn trong ghi chú. Đã kiểm tra cấu trúc tệp, bố cục, 6 slide, 6 phần ghi chú và mã băm của tệp xuất.
 - Tham chiếu [PR #77](https://github.com/lttung-ai/TTSS_20261/pull/77) và [minh chứng kiểm tệp](docs/tv3/day4/evidence/official_slides.json).
 
+### 16 — TV3 rà review và chuẩn bị tổng duyệt
+- Ngày 20/12/2026. Trần Thanh Tùng dùng OpenAI Codex theo yêu cầu kiểm tra review PR #76 và #77, xử lý góp ý đã có và chuẩn bị phần tổng duyệt hai bài.
+- Codex đối chiếu ba luồng góp ý với bản sửa, so kết quả trên slide với CSV, soạn kịch bản trình bày và hỏi đáp, chạy lại hướng dẫn từ bản sao sạch rồi chạy thử demo hai tag.
+- Kiểm chứng: 29 unit test đạt; 12 checkpoint benchmark và 16 checkpoint khảo sát khớp môi trường. Bản sao sạch chạy đủ build, test và 65 lượt benchmark nhỏ. Demo tích vô hướng đạt `verify=PASS`, `BAACA` khớp hai lượt `cmp`, Q16 ghi offset vượt 2³² và SHA-256 khớp. Hai lượt họp của nhóm và review xác nhận còn chờ.
+- Tham chiếu [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) · [PR #77](https://github.com/lttung-ai/TTSS_20261/pull/77) · [Kịch bản tổng duyệt](docs/tv3/day4/REHEARSAL.md).
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
