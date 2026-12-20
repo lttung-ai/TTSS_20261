@@ -1,6 +1,6 @@
 # H09 — Bàn giao Huffman v1.0
 
-TV1 đã chốt tag `v1.0` tại `9c67da455f6444b19fccb49beb664cb3b803e25d` sau khi gộp PR #104. TV2 đã chạy lại Release, TSan + Archer và ASan + UBSan trên mã lấy từ đúng tag này. Hồ sơ bên dưới dùng để TV3 xác nhận nhận bàn giao và chạy benchmark T3-10. Nhật ký của ứng viên ngày 17/12/2026 được giữ ở các mục lịch sử để đối chiếu. [T2-10](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Tag v1.0](https://github.com/lttung-ai/TTSS_20261/tree/v1.0) · [PR #104](https://github.com/lttung-ai/TTSS_20261/pull/104)
+TV1 đã chốt tag `v1.0` tại `9c67da455f6444b19fccb49beb664cb3b803e25d` sau khi gộp PR #104. TV2 đã chạy lại Release, TSan + Archer và ASan + UBSan trên mã lấy từ đúng tag. TV3 đã nhận H09, xác minh ba log và công bố benchmark chính thức trên cùng SHA. Nhật ký của ứng viên ngày 17/12/2026 được giữ ở các mục lịch sử để đối chiếu. [Tag v1.0](https://github.com/lttung-ai/TTSS_20261/tree/v1.0) · [PR chốt tag #104](https://github.com/lttung-ai/TTSS_20261/pull/104) · [Xác nhận của TV3 ở PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76)
 
 ## Thành phần của ứng viên
 
@@ -49,7 +49,9 @@ Bảy dạng file sai định dạng của Q13 đều trả mã CLI `1` và gi�
 
 1. Tag `v1.0` trỏ tới `9c67da455f6444b19fccb49beb664cb3b803e25d`. TV1 xác nhận bảng tra `DecodeTable` cho đường song song và baseline `CanonDecoder` cho đường tuần tự trong H09 đã gộp vào tag. [PR #104](https://github.com/lttung-ai/TTSS_20261/pull/104)
 2. TV2 bàn giao ba log trên cùng SHA. [Hồ sơ máy đọc được cho T3-10](../../docs/tv3/day3/evidence/release_acceptance.json) ghi SHA phát hành, PR duyệt và SHA-256 của từng log để công cụ ngày 3 xác minh. Git giữ UTF-8 với cuối dòng LF cho ba log để mã băm khớp cả sau khi checkout trên Windows.
-3. TV3 xác nhận nhận H09, đối chiếu `git_commit` và `git_tag_exact` trong `env.json`, rồi đo trên checkout sạch với `--require-tag v1.0`. Trạng thái nhận bàn giao hiện chờ TV3 xác nhận. [T3-10](https://github.com/lttung-ai/TTSS_20261/issues/56) · [Môi trường thực nghiệm](04_environment.md)
+3. TV3 đã nhận H09 từ PR #105 và xác minh nội dung cùng SHA-256 của ba log. Bộ benchmark T3-10 đã đo trên checkout sạch với `--require-tag v1.0`. Hồ sơ ghi trạng thái `PASS` cho 12 tệp và PR #76 công bố 720 lượt đo. [Hồ sơ TV3 xác minh](https://github.com/lttung-ai/TTSS_20261/blob/adbc790f9800f7b029dc30256c244125af00e428/docs/tv3/day3/evidence/release_acceptance.json) · [Minh chứng T3-10](https://github.com/lttung-ai/TTSS_20261/blob/adbc790f9800f7b029dc30256c244125af00e428/docs/tv3/day3/evidence/official.json) · [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76)
+
+PR #105 ghi kết quả kiểm thử và bàn giao của TV2 để TV1 duyệt trước khi đóng T2-10. [PR #105](https://github.com/lttung-ai/TTSS_20261/pull/105) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40)
 
 ## Chạy lại kiểm thử
 
