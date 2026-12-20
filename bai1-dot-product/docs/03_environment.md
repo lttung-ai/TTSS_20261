@@ -5,24 +5,24 @@
 
 | Mục | Giá trị |
 |---|---|
-| Máy (tên/loại, laptop hay máy chủ) | [điền] |
-| CPU (hãng, model) | [điền] |
-| Số lõi vật lý / số luồng logic (SMT bật?) | [điền] |
-| Xung nhịp cơ bản / turbo, CPU governor / chế độ nguồn | [điền] |
-| Cache L1/L2/L3 | [điền] |
-| RAM (dung lượng, loại, số kênh, tốc độ) | [điền] |
-| Băng thông bộ nhớ lý thuyết (nếu biết) / đo được (ví dụ STREAM) | [điền] |
+| Máy (tên/loại, laptop hay máy chủ) | Laptop Mac15,6 (Apple M3 Pro) chạy Docker; máy cố định do TV3 chọn ngày 16/12/2026 để chạy cả hai bài |
+| CPU (hãng, model) | Apple M3 Pro (kiến trúc ARM64; lõi hỗn hợp) |
+| Số lõi vật lý / số luồng logic (SMT bật?) | 11 lõi vật lý / 11 luồng logic; VM Docker thấy 11 vCPU |
+| Xung nhịp cơ bản / turbo, CPU governor / chế độ nguồn | Chưa đo xung, nhiệt độ, governor và chế độ nguồn của host |
+| Cache L1/L2/L3 | Theo `sysctl` của host: L1I 128 KiB, L1D 64 KiB, L2 4 MiB, cache line 128 byte (chưa phải tổng cache của mọi cụm lõi) |
+| RAM (dung lượng, loại, số kênh, tốc độ) | Host 18 GiB; VM Docker thấy khoảng 7,75 GiB; chưa ghi loại, số kênh và tốc độ |
+| Băng thông bộ nhớ lý thuyết (nếu biết) / đo được (ví dụ STREAM) | Chưa ghi băng thông lý thuyết và chưa chạy STREAM trên máy này |
 | GPU | Không dùng |
-| Hệ điều hành + kernel | [điền] |
-| Compiler + phiên bản | [điền] |
-| CMake + phiên bản | [điền] |
-| Cờ biên dịch (đúng như `build/CMakeCache.txt`) | [điền] |
-| Thư viện OpenMP + phiên bản | [điền] |
-| Python + numpy/pandas/matplotlib (cho script) | [điền] |
-| Biến môi trường OpenMP (`OMP_PROC_BIND`, `OMP_PLACES`, `OMP_NUM_THREADS`) | [điền] |
-| Tiến trình nền đã tắt / chế độ hiệu năng | [điền] |
+| Hệ điều hành + kernel | Host macOS; VM Docker Debian 12, Linux 7.0.14-linuxkit (aarch64) |
+| Compiler + phiên bản | GCC 12.2.0 (Debian 12.2.0-14+deb12u1) |
+| CMake + phiên bản | CMake 3.25.1 (Unix Makefiles) |
+| Cờ biên dịch (đúng như `build/CMakeCache.txt`) | `-O3 -Wall -Wextra -Wpedantic -fopenmp -std=c++17`, không `-march=native`, không `-ffast-math` |
+| Thư viện OpenMP + phiên bản | libgomp đi kèm GCC 12.2.0 |
+| Python + numpy/pandas/matplotlib (cho script) | Python 3.11.2; NumPy 1.24.2, pandas 1.5.3, Matplotlib 3.6.3 |
+| Biến môi trường OpenMP (`OMP_PROC_BIND`, `OMP_PLACES`, `OMP_NUM_THREADS`) | `OMP_DYNAMIC=FALSE`, `OMP_PROC_BIND=close`, `OMP_PLACES=cores`; `OMP_THREAD_LIMIT` không đặt; số luồng truyền bằng `--threads` (1, 2, 4, 8, 11) |
+| Tiến trình nền đã tắt / chế độ hiệu năng | Không chạy đồng thời test/sanitizer và benchmark; ứng dụng nền của macOS không được tự động đóng |
 | Commit/tag của mã khi đo | `bai1-v1.0` (xem mốc bàn giao bên dưới) |
-| Ngày đo | [điền] |
+| Ngày đo | [điền khi chạy benchmark chính thức trên `bai1-v1.0` ở máy cố định] |
 
 ## Mốc bàn giao P1-10
 
@@ -55,4 +55,27 @@ Bản Release build với `-Werror`. Clang báo hai vòng `omp simd` không đư
 Sáu lượt `scripts/run_tests.sh` đều thoát với mã `0`, và các lượt sanitizer không phát hiện lỗi. Một số lần chạy lặp `block_simd` khác nhau ở bit cuối do thứ tự cộng. Các kết quả vẫn đạt dung sai của bộ test. [Log kiểm thử P1-10](../results/p1_10_bai1_v1_0_checks.log)
 
 ## Giới hạn đã biết
-- [điền: ví dụ laptop giảm xung khi nóng, số lõi ít, ...]
+- Mac M3 Pro có lõi hỗn hợp và chạy qua Docker nên 11 vCPU không tương đương 11 lõi có hiệu năng bằng nhau; chưa đo xung, nhiệt độ và governor của host.
+- Bài toán bị giới hạn bởi băng thông bộ nhớ (cường độ số học khoảng 1/8 phép toán trên byte), nên speedup tối đa phụ thuộc băng thông của máy hơn là số lõi.
+
+## Máy đo bổ sung của TV1 (máy ảo 2 vCPU)
+
+Số liệu hiệu năng trong báo cáo LaTeX và slide của TV1 được đo trên một máy ảo khác với máy cố định ở trên, trên đúng tag đóng băng. Giữ riêng để không lẫn với máy cố định.
+
+| Mục | Giá trị |
+|---|---|
+| Máy | Máy ảo đám mây (KVM) chạy trong phiên làm việc Claude Code |
+| CPU | Intel Xeon (`Intel(R) Xeon(R) Processor @ 2.30GHz`), 1 socket, 2 lõi, 1 luồng mỗi lõi (2 luồng logic) |
+| Cache | L2 4 MiB (2 instance), L3 504 MiB (1 instance) theo `lscpu`; chưa ghi L1 |
+| RAM | 7,8 GiB (`MemTotal` 8.216.068 kB) |
+| Hệ điều hành | Ubuntu 24.04, kernel 6.18.44-fc-v3140, glibc 2.39 |
+| Compiler, CMake | g++ 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1), CMake 3.28.3 |
+| Cờ biên dịch | `CMAKE_BUILD_TYPE=Release`, `CMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG` |
+| OpenMP | libgomp (Ubuntu), `_OPENMP` = 201511 |
+| Python | 3.13.18; numpy 2.5.3, pandas 3.0.5, matplotlib 3.11.2 |
+| Biến OpenMP | không đặt `OMP_PROC_BIND`, `OMP_PLACES`, `OMP_NUM_THREADS`, `OMP_SCHEDULE` |
+| Cache file | chạy nóng, script không xóa page cache |
+| Thẻ mã đo | Tag `bai1-v1.0`, commit `6cf2ac06bf2a8df48480d7023b6f5d71342d6d43`, cây làm việc sạch |
+| Ngày đo | 20/12/2026 (bắt đầu lúc 04:17, giờ UTC+7) |
+
+Giới hạn: máy chỉ có 2 luồng logic nên chỉ kết quả 1 và 2 luồng phản ánh khả năng mở rộng (4 và 8 luồng chạy quá số luồng phần cứng); máy ảo dùng chung máy chủ vật lý nên có dao động giữa các lần chạy; ở `n = 10^8` thời gian bản tuần tự trải từ 104 ms đến 145 ms giữa các lần chạy; dữ liệu Huffman là dữ liệu tổng hợp do `scripts/gen_data.py` sinh (seed 1). Máy ảo không cho đọc turbo, governor, loại RAM.
