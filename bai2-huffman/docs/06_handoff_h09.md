@@ -1,6 +1,6 @@
-# H09 — Ứng viên Huffman v1.0
+# H09 — Bàn giao Huffman v1.0
 
-Ngày 17/12/2026, TV2 chuẩn bị ứng viên `5ffc4fcadfbae572726493fce01d1e84f964bffe` để TV1 review. Ngày 19/12/2026, TV1 đã đưa toàn bộ chuỗi PR của TV2 vào `main` và kiểm lại; mã nguồn phát hành là `main` tại `143513f` kèm bản sửa #103 (xem mục "Kiểm tra của TV1 trên main"). TV2 vẫn cần chạy TSan + Archer trên đúng SHA phát hành, và TV3 xác nhận nhận bàn giao sau khi chốt phiên bản. [T2-10](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Review T1-10](https://github.com/lttung-ai/TTSS_20261/issues/23) · [Dòng H09 trong bảng theo dõi](../../Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx)
+TV1 đã chốt tag `v1.0` tại `9c67da455f6444b19fccb49beb664cb3b803e25d` sau khi gộp PR #104. TV2 đã chạy lại Release, TSan + Archer và ASan + UBSan trên mã lấy từ đúng tag này. Hồ sơ bên dưới dùng để TV3 xác nhận nhận bàn giao và chạy benchmark T3-10. Nhật ký của ứng viên ngày 17/12/2026 được giữ ở các mục lịch sử để đối chiếu. [T2-10](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Tag v1.0](https://github.com/lttung-ai/TTSS_20261/tree/v1.0) · [PR #104](https://github.com/lttung-ai/TTSS_20261/pull/104)
 
 ## Thành phần của ứng viên
 
@@ -33,11 +33,23 @@ Các PR #83–#99 và #75, #81, #102, #103 đã vào `main`. Trong lúc đó, m�
 
 Mã nguồn `src/` của `main` giống nhánh T2-16 của TV2, ngoại trừ bảng tra của TV1 (T1-17) và bản sửa #103. Các giá trị trong bảng "Kiểm tra trên SHA ứng viên" bên trên là của SHA `5ffc4fc`, không phải SHA phát hành.
 
+## Kiểm chứng của TV2 trên tag v1.0 (20/12/2026)
+
+TV2 đối chiếu commit của tag trên GitHub với bản checkout sạch. Các bản dựng lấy cùng một gói mã từ `git archive v1.0 bai2-huffman`. Máy ảo Debian đối chiếu SHA-256 của gói trước khi giải nén và build.
+
+| Lượt chạy | Môi trường | Kết quả |
+|---|---|---|
+| Release | Windows, MinGW GCC 14.2, OpenMP 4.5, `-Werror` | 4/4 CTest, 219/219 CLI với `--big`, 21/21 lượt Q13, cả hai lượt Q16 600 MiB. [Log Release](../logs/t2_10_v1_0_release.log) |
+| TSan + Archer | Debian 12, Clang 16, LLVM OpenMP, `-Werror` | 4/4 CTest, 217/217 CLI, 21/21 lượt Q13. Log xác nhận Archer nhận ứng dụng OpenMP, CTest và CLI trả mã 0, không ghi nhận chẩn đoán runtime. [Log TSan](../logs/t2_10_v1_0_tsan.log) |
+| ASan + UBSan | Debian 12, Clang 16, LLVM OpenMP, `-Werror` | 4/4 CTest, 217/217 CLI, 21/21 lượt Q13. Có bật kiểm rò rỉ; CTest và CLI trả mã 0, không ghi nhận chẩn đoán runtime. [Log ASan](../logs/t2_10_v1_0_asan.log) |
+
+Bảy dạng file sai định dạng của Q13 đều trả mã CLI `1` và giữ nguyên đầu ra cũ ở `seq`, `par static` và `par dynamic`. Hai ca hồi quy bit đệm khác 0 và file rỗng còn payload đều đạt. Q16 Release kiểm round-trip SHA-256 trên file 600 MiB ở cả `seq` và `par`. [Bản sửa Q13](https://github.com/lttung-ai/TTSS_20261/pull/103)
+
 ## Chốt SHA và bàn giao
 
-1. TV1 đã review T2-05, T2-06, T2-16 (đọc mã, chạy test, fuzz) và xác nhận: bảng tra là `DecodeTable` của T1-17, baseline tuần tự là `CanonDecoder` (đã sửa ở #103), commit phát hành là `main` sau khi gộp mục này.
-2. TV2 kiểm lại Q01–Q13 và Q16–Q18, gồm Release, TSan + Archer và ASan + UBSan trên đúng SHA phát hành. Dùng checkout sạch để xác minh tag `v1.0` và ghi SHA cùng log cuối vào H09. Với bản sửa đúng/sai sau đóng băng, tăng tag `v1.0.x` và báo TV3 các cấu hình cần chạy lại. [Quy ước tag](../../CONTRIBUTING.md#3-tag-và-đóng-băng-mã)
-3. TV3 xác nhận H09 trong 24 giờ sau khi nhận, ghi SHA vào [môi trường thực nghiệm](04_environment.md) và đối chiếu trường `git_commit`, `git_tag_exact` trong `env.json` trước khi đo với `--require-tag v1.0`. Q14–Q15 của kết quả chính thức thuộc lượt đo trên máy đã thống nhất. [T3-10](https://github.com/lttung-ai/TTSS_20261/issues/56)
+1. Tag `v1.0` trỏ tới `9c67da455f6444b19fccb49beb664cb3b803e25d`. TV1 xác nhận bảng tra `DecodeTable` cho đường song song và baseline `CanonDecoder` cho đường tuần tự trong H09 đã gộp vào tag. [PR #104](https://github.com/lttung-ai/TTSS_20261/pull/104)
+2. TV2 bàn giao ba log trên cùng SHA. [Hồ sơ máy đọc được cho T3-10](../../docs/tv3/day3/evidence/release_acceptance.json) ghi SHA phát hành, PR duyệt và SHA-256 của từng log để công cụ ngày 3 xác minh.
+3. TV3 xác nhận nhận H09, đối chiếu `git_commit` và `git_tag_exact` trong `env.json`, rồi đo trên checkout sạch với `--require-tag v1.0`. Trạng thái nhận bàn giao hiện chờ TV3 xác nhận. [T3-10](https://github.com/lttung-ai/TTSS_20261/issues/56) · [Môi trường thực nghiệm](04_environment.md)
 
 ## Chạy lại kiểm thử
 

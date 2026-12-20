@@ -185,6 +185,15 @@
 - Kiểm chứng: Build Release bằng GCC 14.2 và OpenMP với `-Werror`. Bốn bài CTest đạt qua năm lượt lặp và một lượt với `OMP_THREAD_LIMIT=3`. `scripts/run_tests.sh build/t207-review --big` đạt 203/203, gồm 24 lượt so từng byte của file nén tuần tự và song song, cùng lượt nén và giải nén file 600 MiB ở cả hai chế độ. Kiểm thêm offset, bảng thời gian CLI, kích thước chunk từ header khi giải nén và 9 bộ tham số sai.
 - Issue liên quan: #37.
 
+### T2-10 — Kiểm thử và bàn giao Huffman v1.0
+
+- Thời gian: 20/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ: TV2 chạy kiểm thử trên đúng tag `v1.0` và hoàn thiện H09 cho TV3.
+- Phần đã sử dụng: Dùng lại quy trình build và kiểm thử hiện có. Bổ sung ba log kết quả, SHA-256 của log và hồ sơ bàn giao tương thích công cụ benchmark ngày 3 của TV3. [H09](bai2-huffman/docs/06_handoff_h09.md).
+- Kiểm chứng: Release đạt 4/4 CTest và 219/219 CLI có hai lượt Q16. TSan + Archer và ASan + UBSan đều đạt 4/4 CTest và 217/217 CLI, mỗi lượt có đủ 21 ca Q13 và 0 chẩn đoán runtime. Đối chiếu SHA của tag với PR #104, kiểm lại nội dung và SHA-256 của log bằng điều kiện bàn giao của TV3.
+- Tham chiếu: [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [TV1 gộp H09 cho bản phát hành](https://github.com/lttung-ai/TTSS_20261/pull/104).
+
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
 ### P1-01
