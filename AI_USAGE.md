@@ -185,18 +185,60 @@
 - Kiểm chứng: Build Release bằng GCC 14.2 và OpenMP với `-Werror`. Bốn bài CTest đạt qua năm lượt lặp và một lượt với `OMP_THREAD_LIMIT=3`. `scripts/run_tests.sh build/t207-review --big` đạt 203/203, gồm 24 lượt so từng byte của file nén tuần tự và song song, cùng lượt nén và giải nén file 600 MiB ở cả hai chế độ. Kiểm thêm offset, bảng thời gian CLI, kích thước chunk từ header khi giải nén và 9 bộ tham số sai.
 - Issue liên quan: #37.
 
-### Claude Code — rà soát PR, benchmark và báo cáo (TV1)
+### Claude Code — sửa lỗi Q13 ở giải nén tuần tự
 
-- Thời gian: 19–20/12/2026
+- Thời gian: 19/12/2026
 - Người sử dụng: TV1 (Lê Thanh Tùng)
 - Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
-- Mục đích: rà soát pull request của TV2 và TV3, gộp PR vào `main`, chạy benchmark trên tag đóng băng, dựng slide và báo cáo LaTeX, điền các mục còn trống trong tài liệu của kho
-- Prompt hoặc tóm tắt prompt: Yêu cầu rà soát PR #86, #87, #99 và hướng dẫn gộp các PR chồng nhau; viết nhận xét gửi TV2 và TV3; đọc báo cáo mẫu của nhóm khóa trước rồi dựng slide và báo cáo theo cấu trúc đó; chạy benchmark thật rồi điền số liệu; điền các mục còn trống trong kho
-- Kết quả: nhận xét review; số đo Huffman trên `v1.0` (150/150 lần giải nén khớp SHA-256) và bài 1 trên `bai1-v1.0` (máy ảo 2 vCPU, xem `bai2-huffman/docs/04_environment.md`); bộ slide và báo cáo LaTeX; nội dung điền vào `CONTRIBUTIONS.md`, `THIRD_PARTY.md`, hai tệp môi trường và README bài 2
-- Phần đã sử dụng: số đo và bảng trong slide, báo cáo; phần văn bản của slide và báo cáo; các nội dung điền trong kho
-- Chỉnh sửa của nhóm: [TV1 ghi những gì đã sửa hoặc bỏ sau khi đọc]
-- Kiểm chứng: số liệu là đầu ra của chương trình trên đúng tag `v1.0` và `bai1-v1.0`, được tổng hợp lại bằng script từ các tệp CSV; số vụn trong văn bản được đối chiếu với bảng; nội dung đóng góp lấy từ lịch sử Git và danh sách PR trên GitHub; ThreadSanitizer + Archer chưa chạy lại trên `v1.0`
-- Commit/issue liên quan: PR #86, #87, #99 (review), PR #77 và #104 (nhận xét), PR điền các mục còn trống
+- Mục đích: `--mode seq` chấp nhận hai file nén sai mà `par` từ chối (bit đệm cuối chunk khác 0; file rỗng còn payload thừa)
+- Phần đã sử dụng: mã sửa trong `bai2-huffman/src/seq/seq_codec.cpp` (từ chối bit đệm cuối chunk khác 0 và payload thừa của file rỗng), commit `3efb99e`
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã đọc, sửa hoặc bỏ]
+- Kiểm chứng: `scripts/run_tests.sh` từ PASS=215 FAIL=2 trên `main` lên PASS=217 FAIL=0; `ctest` 4/4; sau khi gộp, Release 219/219 có `--big`, ASan + UBSan 217/217
+- Commit/issue liên quan: PR #103
+
+### Claude Code — rà soát mã PR của TV2 và kiểm tra trên main
+
+- Thời gian: 19/12/2026
+- Người sử dụng: TV1 (Lê Thanh Tùng)
+- Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
+- Mục đích: rà soát mã song song của TV2 (PR #86 mã hóa theo chunk, #87 giải nén song song, #99 tối ưu giải mã), hướng dẫn gộp các PR chồng nhau vào `main` và kiểm tra bản `main` trước khi gắn tag
+- Phần đã sử dụng: nhận xét review và thứ tự gộp PR; các lượt kiểm tra trên `main`: fuzz 2.700 file nén bị làm hỏng (không có lỗi bộ nhớ), ASan + UBSan, bài 1 1.241/1.241; kết quả ghi vào `bai2-huffman/docs/06_handoff_h09.md`
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã đọc, sửa hoặc bỏ]
+- Kiểm chứng: TV1 đọc lại các điểm bị nêu trong PR; các lượt kiểm tra có log; TSan + Archer chưa chạy lại trên `v1.0` ở lượt này (TV2 chạy ở PR #105)
+- Commit/issue liên quan: PR #86, #87, #99 (review), PR #104
+
+### Claude Code — chương trình đo hiệu năng và số liệu cho slide, báo cáo
+
+- Thời gian: 20/12/2026
+- Người sử dụng: TV1 (Lê Thanh Tùng)
+- Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
+- Mục đích: chạy benchmark trên tag đóng băng và tổng hợp số liệu cho slide và báo cáo LaTeX
+- Phần đã sử dụng: script tổng hợp CSV thành bảng LaTeX và một chương trình C++ nhỏ so histogram atomic với bộ đếm riêng (đo ở mục 2.6.7 của báo cáo); các script này nằm ngoài kho, trong thư mục làm việc của phiên
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã đọc, sửa hoặc bỏ]
+- Kiểm chứng: số đo chạy trên đúng tag `v1.0` (150/150 lần giải nén khớp SHA-256) và `bai1-v1.0` trên máy ảo 2 vCPU (`bai2-huffman/docs/04_environment.md`, mục máy đo bổ sung); mỗi số trong slide và báo cáo được đối chiếu với bảng tổng hợp
+- Commit/issue liên quan: không có commit trong kho (số liệu ở slide và báo cáo)
+
+### Claude Code — soạn slide và báo cáo LaTeX
+
+- Thời gian: 20/12/2026
+- Người sử dụng: TV1 (Lê Thanh Tùng)
+- Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
+- Mục đích: dựng slide Beamer và báo cáo LaTeX theo cấu trúc báo cáo mẫu của nhóm khóa trước
+- Phần đã sử dụng: văn bản, bố cục và bảng của slide (27 trang) và báo cáo (32 trang)
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã đọc, sửa hoặc bỏ]
+- Kiểm chứng: biên dịch sạch bằng XeLaTeX từ gói zip; số liệu đối chiếu với kết quả đo và log kiểm thử; các hạn chế (máy 2 luồng, dữ liệu tổng hợp, TSan chưa chạy lại trên `v1.0`) ghi trong báo cáo
+- Commit/issue liên quan: không có commit trong kho
+
+### Claude Code — điền các mục còn trống trong tài liệu
+
+- Thời gian: 20/12/2026
+- Người sử dụng: TV1 (Lê Thanh Tùng)
+- Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
+- Mục đích: điền `CONTRIBUTIONS.md`, `THIRD_PARTY.md`, hai tệp môi trường và README bài 2 từ lịch sử Git, danh sách PR và thông tin máy
+- Phần đã sử dụng: toàn bộ nội dung điền trong PR #107
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã đọc, sửa hoặc bỏ]
+- Kiểm chứng: số commit và PR đối chiếu với `git shortlog` và danh sách PR trên GitHub; thông tin máy lấy từ `env.json` của lần đo và từ hồ sơ máy của TV3
+- Commit/issue liên quan: PR #107
 
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 

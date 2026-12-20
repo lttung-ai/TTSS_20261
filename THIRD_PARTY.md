@@ -5,11 +5,11 @@
 
 | Thành phần | Dùng để | Phiên bản | Giấy phép | Nguồn |
 |---|---|---|---|---|
-| Trình biên dịch C++ + runtime OpenMP (g++/libgomp hoặc clang/libomp) | build, song song OpenMP | g++ 13.3.0 và libgomp (Ubuntu 24.04, máy đo của báo cáo); GCC 14.2 (MinGW, Windows) và Clang 16.0.6 / 19.1.7 với LLVM OpenMP ở máy kiểm thử của TV2 | GPL-3.0-or-later kèm GCC Runtime Library Exception (g++/libgomp); Apache-2.0 với LLVM Exception (Clang/LLVM OpenMP) | https://gcc.gnu.org · https://llvm.org |
-| CMake | build | 3.28.3 (máy đo); 3.25.1 (Debian 12, máy kiểm thử sanitizer) | BSD-3-Clause | https://cmake.org |
-| NumPy | scripts/gen_data.py | 2.5.3 | BSD-3-Clause | https://numpy.org |
-| pandas | scripts/plot.py | 3.0.5 | BSD-3-Clause | https://pandas.pydata.org |
-| Matplotlib | scripts/plot.py | 3.11.2 | Matplotlib License | https://matplotlib.org |
+| Trình biên dịch C++ + runtime OpenMP (g++/libgomp hoặc clang/libomp) | build, song song OpenMP | GCC 12.2.0/libgomp (Debian 12, Docker trên Mac M3 Pro, máy cố định); g++ 13.3.0 và libgomp (Ubuntu 24.04, máy ảo đo bổ sung của TV1); GCC 14.2 (MinGW, Windows) và Clang 16.0.6 / 19.1.7 với LLVM OpenMP ở máy kiểm thử của TV2 | GPL-3.0-or-later kèm GCC Runtime Library Exception (g++/libgomp); Apache-2.0 với LLVM Exception (Clang/LLVM OpenMP) | https://gcc.gnu.org · https://llvm.org |
+| CMake | build | 3.25.1 (Debian 12, máy cố định và máy sanitizer); 3.28.3 (máy ảo của TV1) | BSD-3-Clause | https://cmake.org |
+| NumPy | scripts/gen_data.py | 1.24.2 (máy cố định); 2.5.3 (máy ảo của TV1) | BSD-3-Clause | https://numpy.org |
+| pandas | scripts/plot.py | 1.5.3 (máy cố định); 3.0.5 (máy ảo của TV1) | BSD-3-Clause | https://pandas.pydata.org |
+| Matplotlib | scripts/plot.py | 3.6.3 (máy cố định); 3.11.2 (máy ảo của TV1) | Matplotlib License | https://matplotlib.org |
 | GitHub CLI (`gh`) | scripts/setup_github.py (tùy chọn) | 2.89.0 | MIT | https://cli.github.com |
 | Bộ dữ liệu công khai | dữ liệu benchmark | Không dùng: dữ liệu benchmark do `scripts/gen_data.py` sinh (seed cố định) | — | — |
 | splitmix64 (hàm băm 64-bit) | bộ sinh vector tất định của bài 1 (`random_generator.cpp`) | hằng số và các phép dịch theo bản tham khảo của S. Vigna | Public domain (CC0); nhóm viết lại hàm, không chép nguyên tệp | https://prng.di.unimi.it/splitmix64.c |
