@@ -564,6 +564,13 @@ Các mục dưới đây giữ nguyên nội dung khai báo do TV2 tự ghi tron
 - Kiểm chứng: 144 trung vị, 120 dòng scaling, 30 giá trị tổng hợp và 24 ô Amdahl khớp CSV. Ba log H09 và chỉ mục khớp từng byte. [Đối chiếu T3-10 và T3-13](docs/tv3/day3/AUDIT.md) · [Đối chiếu T1-16](docs/tv3/day4/REHEARSAL.md#kiểm-lịch-sử-git-cho-t1-16)
 - Tham chiếu: [PR #105](https://github.com/lttung-ai/TTSS_20261/pull/105), [PR #108](https://github.com/lttung-ai/TTSS_20261/pull/108), [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76).
 
+### TV3 kiểm lại ví dụ README, 21/12/2026
+
+- Người sử dụng và công cụ: Trần Thanh Tùng, OpenAI Codex.
+- Yêu cầu: chốt hướng dẫn tái lập hai bài theo các tag đã phát hành.
+- Phần sử dụng: cập nhật đường dẫn số liệu Bài 1, sửa ví dụ Huffman để tự sinh mẫu trong `build/` và đo trên checkout sạch.
+- Kiểm chứng: chạy nguyên hai khối lệnh của README trong Docker tại `v1.0`. Cả hai tệp giải nén khớp đầu vào. Benchmark ghi 30 dòng đo, 6 dòng thống kê và 7 hình. Checkout vẫn sạch. [PR #77](https://github.com/lttung-ai/TTSS_20261/pull/77)
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.

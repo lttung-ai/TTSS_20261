@@ -1,12 +1,11 @@
 # Bài 1 — Tích vô hướng của 2 vector (bài chung)
 
-C++17 + OpenMP. Các biến thể: tuần tự (`seq`), `omp` (reduction), `simd`, `block_simd` (+ tùy chọn `comp`).
+C++17 + OpenMP. Bốn biến thể đã kiểm và đo là `seq`, `omp` (reduction), `simd` và `block_simd`.
 Mọi lệnh dưới đây chạy **trong thư mục `bai1-dot-product/`**: `cd bai1-dot-product`.
 
 Để tái lập từ gốc kho bằng Docker trên tag `bai1-v1.0`, xem [hướng dẫn TV3](../docs/tv3/day4/README.md#chạy-nhanh-từ-checkout-sạch).
 
-> Trạng thái: đã chuyển mã tích vô hướng vào thư viện. CLI chạy được với `seq`, `omp`, `simd` và `block_simd`. Biến thể tùy chọn `comp` đang chờ nhóm quyết định.
-> Số liệu/biểu đồ/log chỉ có sau khi nhóm **tự chạy thật**. Không có kết quả nào trong kho này được tạo hộ.
+> Ma trận chính trên `bai1-v1.0` có 240 lượt đo. Cấu hình, kết quả và giới hạn phép đo được ghi trong [báo cáo thực nghiệm](deliverables/report/04_results.md).
 
 Tài liệu: [docs/00_scope.md](docs/00_scope.md) · [docs/01_pcam.md](docs/01_pcam.md) ·
 [docs/02_variants_accuracy.md](docs/02_variants_accuracy.md) · [docs/03_environment.md](docs/03_environment.md) · [tests/README.md](tests/README.md)
@@ -28,7 +27,7 @@ build/dotprod --variant omp --in-a data/sample/uniform_1000_a.txt --in-b data/sa
 ```
 | Tham số | Ý nghĩa | Mặc định |
 |---|---|---|
-| `--variant seq\|omp\|simd\|block_simd\|comp` | biến thể | `seq` |
+| `--variant seq\|omp\|simd\|block_simd` | biến thể | `seq` |
 | `--n N` | số phần tử mỗi vector (vector sinh tất định) | bắt buộc nếu không có `--in-a/--in-b` |
 | `--in-a F --in-b F` | đọc vector từ file (mỗi dòng một số) | — |
 | `--threads T` | số thread OpenMP (`seq` luôn 1) | số lõi logic |
@@ -55,8 +54,10 @@ python3 scripts/run_bench.py --bin build/dotprod --sizes 1000000,10000000,100000
     --reps 5 --require-tag bai1-v1.0 --out results/bench_raw.csv --summary results/bench_summary.csv --env results/env.json
 python3 scripts/plot.py --summary results/bench_summary.csv --out results/figures
 ```
-`n = 10⁸` cần ~1,6 GB RAM cho hai vector: đổi kích thước lớn nhất cho vừa RAM máy đo (nhưng vẫn phải "đủ lớn", vượt xa cache).
+`n = 10⁸` cần khoảng 1,6 GB RAM cho hai vector. Khi đo trên máy khác, chọn cỡ lớn vượt xa cache và vừa RAM.
 Mỗi cấu hình chạy ≥ 5 lần; báo median, min–max, IQR, độ lệch chuẩn; thêm GFLOPS và băng thông hiệu dụng.
+
+Kết quả đã bàn giao gồm [CSV thô, thống kê và hình](results/day2/) cùng [60 lượt kiểm độ ổn định](results/day2/stability_recheck/) ở hai cỡ nhỏ. Hai nhóm số liệu có `env.json` theo cỡ đầu vào. [Môi trường đo](docs/03_environment.md)
 
 ## Cấu trúc
 ```

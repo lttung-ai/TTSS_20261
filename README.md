@@ -41,7 +41,8 @@ python3 scripts/gen_vectors.py && bash scripts/run_tests.sh build
 # Bài 2
 cd ../bai2-huffman
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
-python3 scripts/gen_data.py --samples && bash scripts/run_tests.sh build
+python3 scripts/gen_data.py --type random --size 256KB --seed 1 --out build/demo/random_256KiB.bin
+bash scripts/run_tests.sh build
 ```
 
 ## Cấu trúc kho
