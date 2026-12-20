@@ -29,9 +29,22 @@ Lượt kiểm ngày 19/12 dùng clone mới của `9014bf8`. Bài 1 đạt 35 l
 
 Ngày 20/12, TV3 lặp lại từ bản sao sạch của `f1f2f41`. Cả hai bài vẫn đạt, xuất đủ 17 hình và khớp SHA-256 cả 15 lượt giải nén trên Huffman. Hồ sơ mới giữ nguyên manifest, CSV, môi trường và log. Danh sách hình và mã băm nằm trong manifest; bộ hình của lượt ngày 19/12 đã được lưu riêng ở trên. [Manifest và log mới](evidence/rehearsal/) · [Đối chiếu với số liệu chính thức](evidence/rehearsal/handoff-checks.log)
 
-## Ma trận đầy đủ
+## Kiểm lại số liệu đã công bố
+
+Từ gốc kho, kiểm lại hiện vật đã commit. Lệnh này đọc dữ liệu sẵn có và trả lỗi nếu có tệp thiếu hoặc khác mã băm đã ghi.
+
+```bash
+(cd bai1-dot-product/results/day2 && shasum -a 256 -c SHA256SUMS)
+(cd bai2-huffman/results/day3/official_report && shasum -a 256 -c SHA256SUMS)
+```
+
+Có thể dùng `sha256sum -c SHA256SUMS` trong từng thư mục trên Linux. Để tính lại bảng và dựng thử hình Huffman từ CSV đã lưu, chạy `bash scripts/tv3/docker.sh day3 official_report` từ gốc kho. Runner đối chiếu lại 28 đợt đo và so đầu ra mới với báo cáo hiện có.
+
+## Đo lại ma trận đầy đủ trên máy đã chốt
 
 Máy đo của nhóm hiện là Mac M3 Pro với Docker Debian 12 aarch64, 11 vCPU. Xem cờ biên dịch, cấu hình OpenMP và giới hạn máy ảo trong [hồ sơ môi trường](../day2/ENVIRONMENT.md). Các lệnh dưới đây dùng thêm dung lượng đĩa cho bộ dữ liệu và các tệp tạm. Bước `prepare` cần tối thiểu 10 GiB đĩa trống và truy cập nguồn dữ liệu công khai nếu chưa có bản cục bộ.
+
+Chạy phần này trong một clone riêng, ví dụ `TTSS_20261-remeasure`. Lệnh `day2 bai1` ghi trực tiếp CSV và hình vào `bai1-dot-product/results/day2/` của clone đang chạy. Giữ số liệu mới dưới dạng một đợt đo riêng khi bàn giao.
 
 ```bash
 bash scripts/tv3/docker.sh prepare
@@ -48,7 +61,7 @@ bash scripts/tv3/docker.sh day3 params
 bash scripts/tv3/docker.sh day3 official_report
 ```
 
-`official_report` xuất `bench_raw.csv`, `bench_summary.csv`, `params.csv`, bảng speedup và hình từ CSV đã xác minh. Chạy `sha256sum -c SHA256SUMS` tại thư mục `bai2-huffman/results/day3/official_report/` sau khi có đầu ra. Trên macOS có thể dùng `shasum -a 256 -c SHA256SUMS`.
+Huffman tiếp tục từ checkpoint nếu SHA nguồn, đầu vào, binary, affinity và OpenMP khớp. Để thực hiện phép đo mới trong clone riêng, chuyển `official/`, `params/` và `official_report/` trong `bai2-huffman/results/day3/` sang thư mục lưu dưới `build/` trước khi chạy các bước trên. `official_report` ghi CSV, bảng speedup, hình và `SHA256SUMS` cho đợt mới. Giữ riêng số liệu cũ để đối chiếu.
 
 ## Bàn giao báo cáo
 

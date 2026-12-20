@@ -340,6 +340,11 @@
 - Kiểm chứng: 29 unit test đạt; 12 checkpoint benchmark và 16 checkpoint khảo sát khớp môi trường. Bản sao sạch chạy đủ build, test và 65 lượt benchmark nhỏ. Demo tích vô hướng đạt `verify=PASS`, `BAACA` khớp hai lượt `cmp`, Q16 ghi offset vượt 2³² và SHA-256 khớp. Hai lượt họp của nhóm và review xác nhận còn chờ.
 - Tham chiếu [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) · [PR #77](https://github.com/lttung-ai/TTSS_20261/pull/77) · [Kịch bản tổng duyệt](docs/tv3/day4/REHEARSAL.md).
 
+### 17 — TV3 tự rà soát hai PR sau tổng hợp ngày 4
+- Ngày 20/12/2026. Trần Thanh Tùng dùng OpenAI Codex để tự rà soát PR #76 và #77 trong lúc TV2 bận.
+- Kiểm lại log bàn giao, checkpoint, CSV, mã băm, số liệu trên slide và các lựa chọn chunk. Đã sửa README gốc và tách hướng dẫn kiểm số liệu sẵn có khỏi các bước đo lại trong clone riêng.
+- Kiểm chứng bằng 29 unit test và đối chiếu 28 đợt đo cùng 520 lượt giải nén đã xác minh. [Biên bản tự rà soát](docs/tv3/day4/REVIEW.md#tự-rà-soát-của-tv3-ngày-20122026)
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
