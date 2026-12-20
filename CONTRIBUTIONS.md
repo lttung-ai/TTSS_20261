@@ -38,6 +38,7 @@
 - Tiếp tục ngày3 (18/12): tái hiện hai lỗi seq Q13 mới của TV2, giữ log215PASS/2FAIL, bổ sung kiểm đúng trước đo, đối chiếu52 ô số T2-12 và cập nhật bản thảo. [Hồ sơ cập nhật](docs/tv3/day3/updates/2026-12-18/README.md). Chưa có v1.0 hoặc số liệu chính thức Huffman.
 - Chuẩn bị ngày 4: bản thảo 6 slide, hướng dẫn tái lập từ checkout sạch, minh chứng benchmark nhỏ hai bài và kịch bản hỏi đáp. TV1/TV2 còn xác nhận phần khai báo và đóng góp của mình. [Hồ sơ ngày 4](docs/tv3/day4/README.md)
 - Kiểm tái lập trên `bai1-v1.0` và Huffman `v1.0` từ clone sạch. Cập nhật slide kiểm thử theo tag phát hành và sửa luồng kiểm log, checkpoint theo góp ý của TV2. [PR #74](https://github.com/lttung-ai/TTSS_20261/pull/74) · [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) · [PR #77](https://github.com/lttung-ai/TTSS_20261/pull/77)
+- Ngày 20/12: xác minh H09 của TV2 và đo Huffman `v1.0` trên Mac/Docker. Tổng hợp 720 lượt benchmark, 320 lượt khảo sát, 20 lượt đo riêng histogram, 35 biểu đồ và cập nhật báo cáo cùng slide. [Minh chứng ngày 3](docs/tv3/day3/AUDIT.md) · [Slide để review](https://github.com/lttung-ai/TTSS_20261/pull/77)
 - Phần chịu trách nhiệm giải thích khi bảo vệ: nguồn dữ liệu/seed, SHA-256, kiểm đúng và dung sai bài 1, timer theo pha, thống kê median/IQR/độ lệch chuẩn, quy trình chọn tag và giới hạn môi trường Docker. Việc đã hiểu toàn bộ mã cần được kiểm qua hỏi đáp chéo, chưa tự xác nhận.
 
 ## Phần làm chung

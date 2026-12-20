@@ -329,6 +329,11 @@
 - Kiểm chứng: Đối chiếu SHA của commit và SHA-256 của gói mã. Chạy Release, ASan + UBSan, TSan + Archer trên Debian 12 với cả hai lịch OpenMP. Sáu lượt đạt 1.241/1.241 test đơn vị và 64/64 cấu hình CLI mỗi lượt. Ghi kết quả và điều kiện build trong [tài liệu môi trường Bài 1](bai1-dot-product/docs/03_environment.md#mốc-bàn-giao-p1-10).
 - Issue liên quan: #10.
 
+### 15 — TV3 cập nhật slide bằng số liệu Huffman v1.0
+- Ngày 20/12/2026. Trần Thanh Tùng dùng OpenAI Codex để hoàn thiện slide thực nghiệm sau khi có số đo chính thức và cập nhật các liên kết bàn giao.
+- Codex đọc bảng thống kê đã kiểm, cập nhật PowerPoint hiện có, đối chiếu số liệu và nguồn trong ghi chú. Đã kiểm tra cấu trúc tệp, bố cục, 6 slide, 6 phần ghi chú và mã băm của tệp xuất.
+- Tham chiếu [PR #77](https://github.com/lttung-ai/TTSS_20261/pull/77) và [minh chứng kiểm tệp](docs/tv3/day4/evidence/official_slides.json).
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
