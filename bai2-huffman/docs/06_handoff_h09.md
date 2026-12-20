@@ -48,7 +48,7 @@ Bảy dạng file sai định dạng của Q13 đều trả mã CLI `1` và gi�
 ## Chốt SHA và bàn giao
 
 1. Tag `v1.0` trỏ tới `9c67da455f6444b19fccb49beb664cb3b803e25d`. TV1 xác nhận bảng tra `DecodeTable` cho đường song song và baseline `CanonDecoder` cho đường tuần tự trong H09 đã gộp vào tag. [PR #104](https://github.com/lttung-ai/TTSS_20261/pull/104)
-2. TV2 bàn giao ba log trên cùng SHA. [Hồ sơ máy đọc được cho T3-10](../../docs/tv3/day3/evidence/release_acceptance.json) ghi SHA phát hành, PR duyệt và SHA-256 của từng log để công cụ ngày 3 xác minh.
+2. TV2 bàn giao ba log trên cùng SHA. [Hồ sơ máy đọc được cho T3-10](../../docs/tv3/day3/evidence/release_acceptance.json) ghi SHA phát hành, PR duyệt và SHA-256 của từng log để công cụ ngày 3 xác minh. Git giữ UTF-8 với cuối dòng LF cho ba log để mã băm khớp cả sau khi checkout trên Windows.
 3. TV3 xác nhận nhận H09, đối chiếu `git_commit` và `git_tag_exact` trong `env.json`, rồi đo trên checkout sạch với `--require-tag v1.0`. Trạng thái nhận bàn giao hiện chờ TV3 xác nhận. [T3-10](https://github.com/lttung-ai/TTSS_20261/issues/56) · [Môi trường thực nghiệm](04_environment.md)
 
 ## Chạy lại kiểm thử
