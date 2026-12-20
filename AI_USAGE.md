@@ -10,40 +10,40 @@
 
 ### 1
 - Thời gian: 28/11/2026
-- Người sử dụng: [điền — TV nào]
+- Người sử dụng: TV1 (Lê Thanh Tùng)
 - Công cụ/mô hình: Claude (Anthropic), giao diện claude.ai
 - Mục đích: Rà soát bản kế hoạch (Progress_Tracker) so với đề; sửa lịch và bổ sung task/test/bàn giao
 - Prompt hoặc tóm tắt prompt: Đưa file đề và file Progress_Tracker, yêu cầu bỏ qua bài tích vô hướng, tập trung chủ đề 11 và kiểm tra kế hoạch có phù hợp không; sau đó yêu cầu sửa file kế hoạch
 - Kết quả: Danh sách vấn đề (benchmark chạy trước khi đóng băng mã, task test song song trước khi có giải nén, thiếu offset 64-bit và giới hạn độ dài mã, AI_USAGE dồn cuối kỳ, lệch tải tuần 3) và file Progress_Tracker_Huffman_Nhom_3TV_v2.xlsx
-- Phần đã sử dụng: [điền — ví dụ: toàn bộ lịch mới, 3 test Q16–Q18, task T1-17/T2-16/T3-17..20]
-- Chỉnh sửa của nhóm: [điền — nhóm đã đổi/bỏ gì]
-- Kiểm chứng: [điền — ví dụ: cả nhóm đối chiếu từng thay đổi với đề (mục B, B.1, B.2) và với sheet Thay_doi_v2]
-- Commit/issue liên quan: [điền]
+- Phần đã sử dụng: lịch mới và các mục bổ sung: ba ca kiểm thử Q16–Q18 (`bai2-huffman/tests/README.md`), các task T1-17, T2-16, T3-17…T3-20 trong danh sách issue; bản kế hoạch được lưu thành `Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx`
+- Chỉnh sửa của nhóm: file kế hoạch được tiếp tục chỉnh thành bản v3 sau bản v2 do AI sửa; lịch và nhiệm vụ cuối cùng nằm trong v3 và trong danh sách issue GitHub
+- Kiểm chứng: các mục bổ sung đều có issue tương ứng (T1-17, T2-16, T3-17…T3-20) và có chủ ghi trong kế hoạch; ba ca Q16–Q18 đã được cài vào `scripts/run_tests.sh` và chạy đạt trên tag `v1.0`
+- Commit/issue liên quan: commit `44b754d` (đưa `Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx` vào kho), danh sách `scripts/issues.csv`
 
 ### 2
 - Thời gian: 28/11/2026
-- Người sử dụng: [điền]
+- Người sử dụng: TV1 (Lê Thanh Tùng)
 - Công cụ/mô hình: Claude (Anthropic), giao diện claude.ai
 - Mục đích: Dựng khung kho GitHub: README, tài liệu mẫu (định dạng file nén, PCAM nháp), CMake, mã khung C++ (chưa có thuật toán), script sinh dữ liệu / chạy test / benchmark / vẽ biểu đồ, script tạo issue-milestone-label
 - Prompt hoặc tóm tắt prompt: Yêu cầu prompt hướng dẫn tạo kho GitHub đủ các mục theo đề, sau đó yêu cầu viết luôn các tệp
 - Kết quả: Toàn bộ cây thư mục và tệp khung trong kho này
-- Phần đã sử dụng: [điền — liệt kê tệp giữ nguyên / tệp sửa / tệp bỏ]
-- Chỉnh sửa của nhóm: [điền]
-- Kiểm chứng: [điền — ví dụ: tự build bằng CMake, chạy scripts/run_tests.sh, chạy thử gen_data.py và run_bench.py trên dữ liệu mẫu; rà từng script trước khi dùng]
-- Commit/issue liên quan: [điền]
+- Phần đã sử dụng: toàn bộ khung 87 tệp trong commit `f4adf95`. Đến `v1.0`, cả 87 tệp vẫn còn trên `main`, trong đó 42 tệp đã được sửa lại và 37 tệp mới được thêm vào; không có tệp khung nào bị bỏ
+- Chỉnh sửa của nhóm: các hàm lõi còn là `TODO` được nhóm viết thật (mã chuẩn tắc, nén và giải nén tuần tự, bảng tra, song song OpenMP, định dạng file nén có CRC-32); tài liệu mẫu (PCAM, đặc tả định dạng) được chốt lại; README, script và bộ test được sửa theo thực tế
+- Kiểm chứng: build bằng CMake, chạy `scripts/run_tests.sh` (219/219 ca trên `v1.0`, có `--big`), `ctest` 4/4, chạy `gen_data.py` và `run_bench.py` trên tag `v1.0` (150/150 lần giải nén khớp SHA-256); `run_bench.py` từ chối chạy khi mã không đúng tag
+- Commit/issue liên quan: commit `f4adf95` (khung kho ban đầu)
 
 ### 3
 - Thời gian: 29/11/2026
-- Người sử dụng: [điền]
+- Người sử dụng: TV1 (Lê Thanh Tùng)
 - Công cụ/mô hình: Claude (Anthropic), giao diện claude.ai (có kết nối Google Drive)
 - Mục đích: Mở rộng khung kho thành 2 phần (bài 1 tích vô hướng + bài 2 Huffman): mã khung C++, test, script, tài liệu, danh sách issue bài 1
 - Prompt hoặc tóm tắt prompt: Yêu cầu bộ khung kho gồm phần 1 (tích vô hướng 2 vector, tài liệu trong thư mục TTSS_20261 trên Drive) và phần 2 (chủ đề 11), phần 1 dù đã có mã vẫn phải có khung như phần 2
 - Kết quả: Thư mục `bai1-dot-product/` (CMake, CLI `dotprod`, thư viện sinh vector tất định và đáp án tham chiếu, test đơn vị, gen_vectors/run_tests/run_bench/plot, docs), cập nhật README gốc, CONTRIBUTING, setup_github
 - Lưu ý về dữ liệu đưa cho AI: AI đã ĐỌC tệp `test_dot_product.cpp` (mã của nhóm) từ Drive để lấy tên hàm/cách đo; không có dữ liệu cá nhân hay khóa truy cập. [nhóm xác nhận lại]
-- Phần đã sử dụng: [điền]
-- Chỉnh sửa của nhóm: [điền]
-- Kiểm chứng: [điền — ví dụ: tự build, chạy `scripts/run_tests.sh`, đối chiếu với mã đã có; kiểm tra các biến thể với TSan/ASan]
-- Commit/issue liên quan: [điền]
+- Phần đã sử dụng: thư mục `bai1-dot-product/` dạng khung (CMake, CLI `dotprod`, bộ sinh vector tất định, đáp án tham chiếu, test đơn vị, script, docs), README gốc, `CONTRIBUTING.md`, `scripts/setup_github.py`
+- Chỉnh sửa của nhóm: mã tích vô hướng thật được TV2 tích hợp vào khung (PR #78, P1-01); các biến thể được rà soát và khảo sát thêm (PR #79, #80); TV2 bổ sung minh chứng sanitizer và đóng băng `bai1-v1.0` (PR #81, #82)
+- Kiểm chứng: trên tag `bai1-v1.0` bộ test đạt 1.241/1.241 ca và 64/64 cấu hình CLI ở bản Release, ASan + UBSan và TSan + Archer (log `bai1-dot-product/results/p1_07_*.log`, `p1_10_bai1_v1_0_checks.log`); TV1 chạy lại bộ test trên Linux
+- Commit/issue liên quan: commit `f4adf95`; PR #78–#82
 
 ### T2-12 — Phân tích hiệu năng Huffman
 
@@ -111,6 +111,24 @@
 - Tham chiếu: [Ánh xạ Q13](bai2-huffman/tests/README.md#hồi-quy-q13-cho-t2-10) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40).
 - Kiểm chứng: Checkout sạch của commit `5ffc4fc` đạt 7/7 CTest, 213/213 ca CLI Release có Q16 và 37/37 ca tuần tự. TSan + Archer và ASan + UBSan đều đạt 7/7 CTest, 211/211 ca CLI và 0 chẩn đoán runtime. Đối chiếu SHA-256 file nén 600 MiB với minh chứng Q16 của TV3 trên `v0.2`. Chạy thử kiểm thống kê, `env.json` và điều kiện tag của benchmark. [H09](https://github.com/lttung-ai/TTSS_20261/blob/fee1c9efc78d61fcb93ee93c0076a427df9af509/bai2-huffman/docs/06_handoff_h09.md).
 - Tham chiếu: [Commit ứng viên](https://github.com/lttung-ai/TTSS_20261/commit/5ffc4fcadfbae572726493fce01d1e84f964bffe) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Nhật ký gốc và commit fee1c9e](https://github.com/lttung-ai/TTSS_20261/commit/fee1c9efc78d61fcb93ee93c0076a427df9af509).
+
+### T2-10 — Kiểm thử và bàn giao Huffman v1.0
+
+- Thời gian: 20/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ: TV2 chạy kiểm thử trên đúng tag `v1.0` và hoàn thiện H09 cho TV3.
+- Phần đã sử dụng: Dùng lại quy trình build và kiểm thử hiện có. Bổ sung ba log kết quả, SHA-256 của log và hồ sơ bàn giao tương thích công cụ benchmark ngày 3 của TV3. [H09](bai2-huffman/docs/06_handoff_h09.md).
+- Kiểm chứng: Release đạt 4/4 CTest và 219/219 CLI có hai lượt Q16. TSan + Archer và ASan + UBSan đều đạt 4/4 CTest và 217/217 CLI, mỗi lượt có đủ 21 ca Q13 và 0 chẩn đoán runtime. Đối chiếu SHA của tag với PR #104, kiểm lại nội dung và SHA-256 của log bằng điều kiện bàn giao của TV3.
+- Tham chiếu: [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [TV1 gộp H09 cho bản phát hành](https://github.com/lttung-ai/TTSS_20261/pull/104).
+
+### T2-10 — Xác nhận TV3 đã nhận bàn giao H09
+
+- Thời gian: 20/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ: Đồng bộ PR #105 với `main`, ghi nhận TV3 đã nhận H09 và hoàn thiện hồ sơ để TV1 duyệt.
+- Phần đã sử dụng: Cập nhật [H09](bai2-huffman/docs/06_handoff_h09.md) từ xác nhận của TV3. Hợp nhất nhật ký kiểm thử của TV2 với các mục trên `main`.
+- Kiểm chứng: Đối chiếu manifest của TV3 với manifest PR #105 và xác minh SHA-256 của cả ba log. Hồ sơ benchmark chính thức ghi `PASS` trên cùng SHA phát hành và có 12 tệp.
+- Tham chiếu: [PR #105](https://github.com/lttung-ai/TTSS_20261/pull/105) · [Xác nhận bàn giao ở PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40).
 
 ### Review PR #76 — Ứng viên và quy trình benchmark của TV3
 
@@ -185,14 +203,60 @@
 - Kiểm chứng: Build Release bằng GCC 14.2 và OpenMP với `-Werror`. Bốn bài CTest đạt qua năm lượt lặp và một lượt với `OMP_THREAD_LIMIT=3`. `scripts/run_tests.sh build/t207-review --big` đạt 203/203, gồm 24 lượt so từng byte của file nén tuần tự và song song, cùng lượt nén và giải nén file 600 MiB ở cả hai chế độ. Kiểm thêm offset, bảng thời gian CLI, kích thước chunk từ header khi giải nén và 9 bộ tham số sai.
 - Issue liên quan: #37.
 
-### T2-10 — Kiểm thử và bàn giao Huffman v1.0
+### Claude Code — sửa lỗi Q13 ở giải nén tuần tự
+
+- Thời gian: 19/12/2026
+- Người sử dụng: TV1 (Lê Thanh Tùng)
+- Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
+- Mục đích: `--mode seq` chấp nhận hai file nén sai mà `par` từ chối (bit đệm cuối chunk khác 0; file rỗng còn payload thừa)
+- Phần đã sử dụng: mã sửa trong `bai2-huffman/src/seq/seq_codec.cpp` (từ chối bit đệm cuối chunk khác 0 và payload thừa của file rỗng), commit `3efb99e`
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã đọc, sửa hoặc bỏ]
+- Kiểm chứng: `scripts/run_tests.sh` từ PASS=215 FAIL=2 trên `main` lên PASS=217 FAIL=0; `ctest` 4/4; sau khi gộp, Release 219/219 có `--big`, ASan + UBSan 217/217
+- Commit/issue liên quan: PR #103
+
+### Claude Code — rà soát mã PR của TV2 và kiểm tra trên main
+
+- Thời gian: 19/12/2026
+- Người sử dụng: TV1 (Lê Thanh Tùng)
+- Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
+- Mục đích: rà soát mã song song của TV2 (PR #86 mã hóa theo chunk, #87 giải nén song song, #99 tối ưu giải mã), hướng dẫn gộp các PR chồng nhau vào `main` và kiểm tra bản `main` trước khi gắn tag
+- Phần đã sử dụng: nhận xét review và thứ tự gộp PR; các lượt kiểm tra trên `main`: fuzz 2.700 file nén bị làm hỏng (không có lỗi bộ nhớ), ASan + UBSan, bài 1 1.241/1.241; kết quả ghi vào `bai2-huffman/docs/06_handoff_h09.md`
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã đọc, sửa hoặc bỏ]
+- Kiểm chứng: TV1 đọc lại các điểm bị nêu trong PR; các lượt kiểm tra có log; TSan + Archer chưa chạy lại trên `v1.0` ở lượt này (TV2 chạy ở PR #105)
+- Commit/issue liên quan: PR #86, #87, #99 (review), PR #104
+
+### Claude Code — chương trình đo hiệu năng và số liệu cho slide, báo cáo
 
 - Thời gian: 20/12/2026
-- Công cụ/mô hình: OpenAI Codex
-- Nhiệm vụ: TV2 chạy kiểm thử trên đúng tag `v1.0` và hoàn thiện H09 cho TV3.
-- Phần đã sử dụng: Dùng lại quy trình build và kiểm thử hiện có. Bổ sung ba log kết quả, SHA-256 của log và hồ sơ bàn giao tương thích công cụ benchmark ngày 3 của TV3. [H09](bai2-huffman/docs/06_handoff_h09.md).
-- Kiểm chứng: Release đạt 4/4 CTest và 219/219 CLI có hai lượt Q16. TSan + Archer và ASan + UBSan đều đạt 4/4 CTest và 217/217 CLI, mỗi lượt có đủ 21 ca Q13 và 0 chẩn đoán runtime. Đối chiếu SHA của tag với PR #104, kiểm lại nội dung và SHA-256 của log bằng điều kiện bàn giao của TV3.
-- Tham chiếu: [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [TV1 gộp H09 cho bản phát hành](https://github.com/lttung-ai/TTSS_20261/pull/104).
+- Người sử dụng: TV1 (Lê Thanh Tùng)
+- Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
+- Mục đích: chạy benchmark trên tag đóng băng và tổng hợp số liệu cho slide và báo cáo LaTeX
+- Phần đã sử dụng: script tổng hợp CSV thành bảng LaTeX và một chương trình C++ nhỏ so histogram atomic với bộ đếm riêng (đo ở mục 2.6.7 của báo cáo); các script này nằm ngoài kho, trong thư mục làm việc của phiên
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã đọc, sửa hoặc bỏ]
+- Kiểm chứng: số đo chạy trên đúng tag `v1.0` (150/150 lần giải nén khớp SHA-256) và `bai1-v1.0` trên máy ảo 2 vCPU (`bai2-huffman/docs/04_environment.md`, mục máy đo bổ sung); mỗi số trong slide và báo cáo được đối chiếu với bảng tổng hợp
+- Commit/issue liên quan: không có commit trong kho (số liệu ở slide và báo cáo)
+
+### Claude Code — soạn slide và báo cáo LaTeX
+
+- Thời gian: 20/12/2026
+- Người sử dụng: TV1 (Lê Thanh Tùng)
+- Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
+- Mục đích: dựng slide Beamer và báo cáo LaTeX theo cấu trúc báo cáo mẫu của nhóm khóa trước
+- Phần đã sử dụng: văn bản, bố cục và bảng của slide (27 trang) và báo cáo (32 trang)
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã đọc, sửa hoặc bỏ]
+- Kiểm chứng: biên dịch sạch bằng XeLaTeX từ gói zip; số liệu đối chiếu với kết quả đo và log kiểm thử; các hạn chế (máy 2 luồng, dữ liệu tổng hợp, TSan chưa chạy lại trên `v1.0`) ghi trong báo cáo
+- Commit/issue liên quan: không có commit trong kho
+
+### Claude Code — điền các mục còn trống trong tài liệu
+
+- Thời gian: 20/12/2026
+- Người sử dụng: TV1 (Lê Thanh Tùng)
+- Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
+- Mục đích: điền `CONTRIBUTIONS.md`, `THIRD_PARTY.md`, hai tệp môi trường và README bài 2 từ lịch sử Git, danh sách PR và thông tin máy
+- Phần đã sử dụng: toàn bộ nội dung điền trong PR #107
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã đọc, sửa hoặc bỏ]
+- Kiểm chứng: số commit và PR đối chiếu với `git shortlog` và danh sách PR trên GitHub; thông tin máy lấy từ `env.json` của lần đo và từ hồ sơ máy của TV3
+- Commit/issue liên quan: PR #107
 
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
