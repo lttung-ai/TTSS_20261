@@ -10,40 +10,40 @@
 
 ### 1
 - Thời gian: 28/11/2026
-- Người sử dụng: [điền — TV nào]
+- Người sử dụng: TV1 (Lê Thanh Tùng)
 - Công cụ/mô hình: Claude (Anthropic), giao diện claude.ai
 - Mục đích: Rà soát bản kế hoạch (Progress_Tracker) so với đề; sửa lịch và bổ sung task/test/bàn giao
 - Prompt hoặc tóm tắt prompt: Đưa file đề và file Progress_Tracker, yêu cầu bỏ qua bài tích vô hướng, tập trung chủ đề 11 và kiểm tra kế hoạch có phù hợp không; sau đó yêu cầu sửa file kế hoạch
 - Kết quả: Danh sách vấn đề (benchmark chạy trước khi đóng băng mã, task test song song trước khi có giải nén, thiếu offset 64-bit và giới hạn độ dài mã, AI_USAGE dồn cuối kỳ, lệch tải tuần 3) và file Progress_Tracker_Huffman_Nhom_3TV_v2.xlsx
-- Phần đã sử dụng: [điền — ví dụ: toàn bộ lịch mới, 3 test Q16–Q18, task T1-17/T2-16/T3-17..20]
-- Chỉnh sửa của nhóm: [điền — nhóm đã đổi/bỏ gì]
-- Kiểm chứng: [điền — ví dụ: cả nhóm đối chiếu từng thay đổi với đề (mục B, B.1, B.2) và với sheet Thay_doi_v2]
-- Commit/issue liên quan: [điền]
+- Phần đã sử dụng: lịch mới và các mục bổ sung: ba ca kiểm thử Q16–Q18 (`bai2-huffman/tests/README.md`), các task T1-17, T2-16, T3-17…T3-20 trong danh sách issue; bản kế hoạch được lưu thành `Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx`
+- Chỉnh sửa của nhóm: file kế hoạch được tiếp tục chỉnh thành bản v3 sau bản v2 do AI sửa; lịch và nhiệm vụ cuối cùng nằm trong v3 và trong danh sách issue GitHub
+- Kiểm chứng: các mục bổ sung đều có issue tương ứng (T1-17, T2-16, T3-17…T3-20) và có chủ ghi trong kế hoạch; ba ca Q16–Q18 đã được cài vào `scripts/run_tests.sh` và chạy đạt trên tag `v1.0`
+- Commit/issue liên quan: commit `44b754d` (đưa `Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx` vào kho), danh sách `scripts/issues.csv`
 
 ### 2
 - Thời gian: 28/11/2026
-- Người sử dụng: [điền]
+- Người sử dụng: TV1 (Lê Thanh Tùng)
 - Công cụ/mô hình: Claude (Anthropic), giao diện claude.ai
 - Mục đích: Dựng khung kho GitHub: README, tài liệu mẫu (định dạng file nén, PCAM nháp), CMake, mã khung C++ (chưa có thuật toán), script sinh dữ liệu / chạy test / benchmark / vẽ biểu đồ, script tạo issue-milestone-label
 - Prompt hoặc tóm tắt prompt: Yêu cầu prompt hướng dẫn tạo kho GitHub đủ các mục theo đề, sau đó yêu cầu viết luôn các tệp
 - Kết quả: Toàn bộ cây thư mục và tệp khung trong kho này
-- Phần đã sử dụng: [điền — liệt kê tệp giữ nguyên / tệp sửa / tệp bỏ]
-- Chỉnh sửa của nhóm: [điền]
-- Kiểm chứng: [điền — ví dụ: tự build bằng CMake, chạy scripts/run_tests.sh, chạy thử gen_data.py và run_bench.py trên dữ liệu mẫu; rà từng script trước khi dùng]
-- Commit/issue liên quan: [điền]
+- Phần đã sử dụng: toàn bộ khung 87 tệp trong commit `f4adf95`. Đến `v1.0`, cả 87 tệp vẫn còn trên `main`, trong đó 42 tệp đã được sửa lại và 37 tệp mới được thêm vào; không có tệp khung nào bị bỏ
+- Chỉnh sửa của nhóm: các hàm lõi còn là `TODO` được nhóm viết thật (mã chuẩn tắc, nén và giải nén tuần tự, bảng tra, song song OpenMP, định dạng file nén có CRC-32); tài liệu mẫu (PCAM, đặc tả định dạng) được chốt lại; README, script và bộ test được sửa theo thực tế
+- Kiểm chứng: build bằng CMake, chạy `scripts/run_tests.sh` (219/219 ca trên `v1.0`, có `--big`), `ctest` 4/4, chạy `gen_data.py` và `run_bench.py` trên tag `v1.0` (150/150 lần giải nén khớp SHA-256); `run_bench.py` từ chối chạy khi mã không đúng tag
+- Commit/issue liên quan: commit `f4adf95` (khung kho ban đầu)
 
 ### 3
 - Thời gian: 29/11/2026
-- Người sử dụng: [điền]
+- Người sử dụng: TV1 (Lê Thanh Tùng)
 - Công cụ/mô hình: Claude (Anthropic), giao diện claude.ai (có kết nối Google Drive)
 - Mục đích: Mở rộng khung kho thành 2 phần (bài 1 tích vô hướng + bài 2 Huffman): mã khung C++, test, script, tài liệu, danh sách issue bài 1
 - Prompt hoặc tóm tắt prompt: Yêu cầu bộ khung kho gồm phần 1 (tích vô hướng 2 vector, tài liệu trong thư mục TTSS_20261 trên Drive) và phần 2 (chủ đề 11), phần 1 dù đã có mã vẫn phải có khung như phần 2
 - Kết quả: Thư mục `bai1-dot-product/` (CMake, CLI `dotprod`, thư viện sinh vector tất định và đáp án tham chiếu, test đơn vị, gen_vectors/run_tests/run_bench/plot, docs), cập nhật README gốc, CONTRIBUTING, setup_github
 - Lưu ý về dữ liệu đưa cho AI: AI đã ĐỌC tệp `test_dot_product.cpp` (mã của nhóm) từ Drive để lấy tên hàm/cách đo; không có dữ liệu cá nhân hay khóa truy cập. [nhóm xác nhận lại]
-- Phần đã sử dụng: [điền]
-- Chỉnh sửa của nhóm: [điền]
-- Kiểm chứng: [điền — ví dụ: tự build, chạy `scripts/run_tests.sh`, đối chiếu với mã đã có; kiểm tra các biến thể với TSan/ASan]
-- Commit/issue liên quan: [điền]
+- Phần đã sử dụng: thư mục `bai1-dot-product/` dạng khung (CMake, CLI `dotprod`, bộ sinh vector tất định, đáp án tham chiếu, test đơn vị, script, docs), README gốc, `CONTRIBUTING.md`, `scripts/setup_github.py`
+- Chỉnh sửa của nhóm: mã tích vô hướng thật được TV2 tích hợp vào khung (PR #78, P1-01); các biến thể được rà soát và khảo sát thêm (PR #79, #80); TV2 bổ sung minh chứng sanitizer và đóng băng `bai1-v1.0` (PR #81, #82)
+- Kiểm chứng: trên tag `bai1-v1.0` bộ test đạt 1.241/1.241 ca và 64/64 cấu hình CLI ở bản Release, ASan + UBSan và TSan + Archer (log `bai1-dot-product/results/p1_07_*.log`, `p1_10_bai1_v1_0_checks.log`); TV1 chạy lại bộ test trên Linux
+- Commit/issue liên quan: commit `f4adf95`; PR #78–#82
 
 ### T2-12 — Phân tích hiệu năng Huffman
 
@@ -184,6 +184,19 @@
 - Phần đã sử dụng: Nối các bước nén song song theo định dạng `pad`, kiểm tra tham số CLI và áp dụng lịch `static` hoặc `dynamic` cho các vòng lặp theo chunk.
 - Kiểm chứng: Build Release bằng GCC 14.2 và OpenMP với `-Werror`. Bốn bài CTest đạt qua năm lượt lặp và một lượt với `OMP_THREAD_LIMIT=3`. `scripts/run_tests.sh build/t207-review --big` đạt 203/203, gồm 24 lượt so từng byte của file nén tuần tự và song song, cùng lượt nén và giải nén file 600 MiB ở cả hai chế độ. Kiểm thêm offset, bảng thời gian CLI, kích thước chunk từ header khi giải nén và 9 bộ tham số sai.
 - Issue liên quan: #37.
+
+### Claude Code — rà soát PR, benchmark và báo cáo (TV1)
+
+- Thời gian: 19–20/12/2026
+- Người sử dụng: TV1 (Lê Thanh Tùng)
+- Công cụ/mô hình: Claude (Anthropic), Claude Code (mô hình Sonnet 5.5)
+- Mục đích: rà soát pull request của TV2 và TV3, gộp PR vào `main`, chạy benchmark trên tag đóng băng, dựng slide và báo cáo LaTeX, điền các mục còn trống trong tài liệu của kho
+- Prompt hoặc tóm tắt prompt: Yêu cầu rà soát PR #86, #87, #99 và hướng dẫn gộp các PR chồng nhau; viết nhận xét gửi TV2 và TV3; đọc báo cáo mẫu của nhóm khóa trước rồi dựng slide và báo cáo theo cấu trúc đó; chạy benchmark thật rồi điền số liệu; điền các mục còn trống trong kho
+- Kết quả: nhận xét review; số đo Huffman trên `v1.0` (150/150 lần giải nén khớp SHA-256) và bài 1 trên `bai1-v1.0` (máy ảo 2 vCPU, xem `bai2-huffman/docs/04_environment.md`); bộ slide và báo cáo LaTeX; nội dung điền vào `CONTRIBUTIONS.md`, `THIRD_PARTY.md`, hai tệp môi trường và README bài 2
+- Phần đã sử dụng: số đo và bảng trong slide, báo cáo; phần văn bản của slide và báo cáo; các nội dung điền trong kho
+- Chỉnh sửa của nhóm: [TV1 ghi những gì đã sửa hoặc bỏ sau khi đọc]
+- Kiểm chứng: số liệu là đầu ra của chương trình trên đúng tag `v1.0` và `bai1-v1.0`, được tổng hợp lại bằng script từ các tệp CSV; số vụn trong văn bản được đối chiếu với bảng; nội dung đóng góp lấy từ lịch sử Git và danh sách PR trên GitHub; ThreadSanitizer + Archer chưa chạy lại trên `v1.0`
+- Commit/issue liên quan: PR #86, #87, #99 (review), PR #77 và #104 (nhận xét), PR điền các mục còn trống
 
 <!-- Sao chép khối "### N" ở trên cho mỗi lần dùng AI tiếp theo. -->
 
