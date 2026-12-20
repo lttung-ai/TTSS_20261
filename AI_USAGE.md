@@ -552,8 +552,8 @@ Các mục dưới đây giữ nguyên nội dung khai báo do TV2 tự ghi tron
 
 - Người sử dụng và công cụ: Trần Thanh Tùng, OpenAI Codex.
 - Yêu cầu: “hoàn thành tất cả các công việc còn dang dở” theo các issue và mục nghiệm thu của Thành viên 3.
-- Phần sử dụng: đồng bộ chuỗi nhánh với `main`, xử lý xung đột tài liệu, điền dữ liệu môi trường Bài 1 từ CSV và `env.json`, đối chiếu nhật ký và đóng góp với lịch sử Git.
-- Kiểm chứng: rà diff từng nhánh và kiểm 29/29 unit test công cụ TV3. Các nhận xét review của TV1/TV2 và biên bản tổng duyệt vẫn do người thực hiện xác nhận.
+- Phần sử dụng: đồng bộ chuỗi nhánh với `main`, xử lý xung đột tài liệu, điền dữ liệu môi trường Bài 1 từ CSV và `env.json`, đối chiếu nhật ký và đóng góp với lịch sử Git, cập nhật tracker theo minh chứng.
+- Kiểm chứng: rà diff từng nhánh, kiểm 29/29 unit test công cụ TV3, mở lại tracker và chạy tái lập từ clone sạch trên hai tag. [Log tái lập](docs/tv3/day4/evidence/synced-2026-12-20/manifest.json).
 - Tham chiếu: [PR #73](https://github.com/lttung-ai/TTSS_20261/pull/73), [#74](https://github.com/lttung-ai/TTSS_20261/pull/74), [#76](https://github.com/lttung-ai/TTSS_20261/pull/76), [#77](https://github.com/lttung-ai/TTSS_20261/pull/77).
 
 ## Tuyên bố
