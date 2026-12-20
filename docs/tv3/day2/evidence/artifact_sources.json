@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-16T16:21:25+07:00",
+  "files": {
+    "scripts/tv3/day2.py": "afea53044973a183a234682f87b6439cda30faa9cb54e040e7e64eeedac85732",
+    "scripts/tv3/validation.py": "e0da759d9276c9c14a66e7a36b765511f0162475542ff9b1f3cd6bd76f3e061f",
+    "scripts/tv3/reporting_day2.py": "46fb93167fc6a9d5c4ee9065eda8b1b5379b9bc3fd5faa1228137f2745fa93a6",
+    "scripts/tv3/docker.sh": "4f256bc14fb497a497073592d63fa8ac50d304fd3a39716dfd153b183a1e1a34",
+    "tests/tv3/test_day2_validation.py": "41ad795ff94bba8e506d0ad2500df03563a24b7a5acc089e1637f0fc1eb7cbca",
+    "bai2-huffman/scripts/plot.py": "73a420552fa38a30f9275b06e45198b084cf5cbb05771964dcba2c385388e503"
+  }
+}
