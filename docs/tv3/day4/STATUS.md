@@ -5,7 +5,8 @@ Ngày 20/12/2026, TV3 đã cập nhật phần Huffman trong bộ slide theo 720
 | Việc | Sản phẩm và minh chứng | Người review | Trạng thái |
 |---|---|---|---|
 | T3-14: README và slide thực nghiệm | [Lệnh từ checkout sạch](README.md) · [PowerPoint 6 slide](../../../bai2-huffman/deliverables/slides/04_experiments_TV3_draft.pptx) · [Đối chiếu với CSV](evidence/rehearsal/handoff-checks.log) | TV2 | TV3 đã tự rà soát và sửa hướng dẫn tái lập trên PR #77 |
-| T3-15: đóng góp và AI_USAGE | [Bản đối chiếu](REVIEW.md) · [AI_USAGE](../../../AI_USAGE.md) · [CONTRIBUTIONS](../../../CONTRIBUTIONS.md) | TV1 | Phần TV3 đã cập nhật. TV1/TV2 còn xác nhận phần của mình |
+| T3-15: đóng góp và AI_USAGE | [Bản đối chiếu](REVIEW.md) · [AI_USAGE](../../../AI_USAGE.md) · [CONTRIBUTIONS](../../../CONTRIBUTIONS.md) | TV1 | Phần TV3 đã cập nhật, khôi phục 12 mục cũ của TV2. TV1/TV2 còn xác nhận phần của mình |
+| T3-17 đến T3-20: kiểm nhật ký theo tuần | [Bảng rà theo ngày và lịch sử Git](REVIEW.md#rà-nhật-ký-cuối-tuần-t3-17-đến-t3-20) | TV1 | Đã đối chiếu chứng cứ; cần xác nhận của từng thành viên để nghiệm thu |
 | T3-16: tái lập | [Manifest chạy mới từ clone sạch](evidence/rehearsal/manifest.json) · [Log Bài 1](evidence/rehearsal/bai1/test.log) · [Log Huffman](evidence/rehearsal/bai2/test.log) | TV1 | Build, test, benchmark nhỏ và vẽ hình đã đạt trên hai tag phát hành |
 | Tổng duyệt | [Kịch bản 6 phút và hỏi đáp](REHEARSAL.md) · [Log thử demo](evidence/rehearsal/rehearsal-demo.log) | TV1 điều phối | Đã thử kỹ thuật; hai lượt của nhóm còn chờ |
 | Kết quả Huffman ngày 3 | [Đối chiếu góp ý](REVIEW.md#review-pr-76-và-77) · [Minh chứng kết quả](../day3/AUDIT.md) | TV1 / TV2 | Các bản sửa đã kiểm lại. PR #76 chưa có review lại trên SHA mới |

@@ -28,6 +28,17 @@ Kiểm trên GitHub ngày 20/12/2026. PR #76 ở `055f80f` còn `CHANGES_REQUEST
 | TV2 | [T2-14, nhật ký AI của TV2](https://github.com/lttung-ai/TTSS_20261/blob/456d7fe/AI_USAGE.md), [ứng viên #75](https://github.com/lttung-ai/TTSS_20261/pull/75) | TV2 kiểm danh sách commit, log và nội dung bàn giao `v1.0`. Các nguồn này thuộc nhánh riêng của TV2. |
 | TV3 | [Khai báo AI](../../../AI_USAGE.md), [đóng góp](../../../CONTRIBUTIONS.md), [PR #73](https://github.com/lttung-ai/TTSS_20261/pull/73), [#74](https://github.com/lttung-ai/TTSS_20261/pull/74), [#76](https://github.com/lttung-ai/TTSS_20261/pull/76) | Đối chiếu vai trò tác giả, ngày thực hiện, nội dung công cụ hỗ trợ và bằng chứng từ mỗi phiên. |
 
-T3-17 đến T3-20 cần đối chiếu khai báo với commit của từng thành viên. Ba mục dùng Claude ngày 28–29/11 vẫn thiếu xác nhận người sử dụng, phần đã dùng và minh chứng kiểm chứng. TV1/TV2 còn các trường cần tự điền trong `CONTRIBUTIONS.md`. Xác nhận của TV1 về T3-15 còn chờ. [Khai báo AI](../../../AI_USAGE.md) · [Đóng góp](../../../CONTRIBUTIONS.md) · [T3-15](https://github.com/lttung-ai/TTSS_20261/issues/61)
+## Rà nhật ký cuối tuần T3-17 đến T3-20
+
+Các issue ghi ngày tương đối của kế hoạch. Bảng dùng **29/11/2026 làm ngày 1 để đối chiếu**, theo ngày của commit khởi tạo kho. Phân biệt ngày ghi trong mục khai báo và ngày tác giả commit. [Commit khởi tạo](https://github.com/lttung-ai/TTSS_20261/commit/f4adf95) · [Nhật ký AI](../../../AI_USAGE.md)
+
+| Hạng mục | Dấu vết đã đối chiếu | Điểm cần xác nhận |
+|---|---|---|
+| [T3-17](https://github.com/lttung-ai/TTSS_20261/issues/63), 29/11–05/12 | TV2 có các mục T2-01 đến T2-04 trong commit 04–05/12 và mục P1-01. Ba mục mở đầu mang ngày 28–29/11 nhưng chưa ghi người dùng. | Xác nhận người dùng, phần sử dụng và minh chứng của ba mục mở đầu. Chưa tìm thấy khai báo định danh riêng của TV3 trong khoảng này. |
+| [T3-18](https://github.com/lttung-ai/TTSS_20261/issues/64), 06–12/12 | TV2 có các mục P1-04, P1-05, P1-07, P1-10 và T2-05 đến T2-09, T2-11. Các mục Huffman còn thiếu trong bản tổng hợp đã được khôi phục từ commit gốc. | Chưa có đủ khai báo có tác giả xác định của cả ba thành viên. |
+| [T3-19](https://github.com/lttung-ai/TTSS_20261/issues/65), 13–19/12 | Có nhật ký TV2 về review T1-17, T2-13, T2-14, T2-15 và H09. TV3 ghi phiên từ 15/12, commit đầu có thay đổi nhật ký ngày 16/12. | Bình luận ngày 19/12 của TV1 có ghi Claude Code. TV1 cần xác nhận phạm vi sử dụng và khai báo phần của mình. [Bình luận](https://github.com/lttung-ai/TTSS_20261/pull/77#issuecomment-7866147842) |
+| [T3-20](https://github.com/lttung-ai/TTSS_20261/issues/66), 20–26/12 | Từ 20/12 đã có các mục TV3 về benchmark, slide, tổng duyệt, tự rà soát và rà lịch sử. | Tính đến 20/12, kỳ kiểm tra còn đang diễn ra. TV1/TV2 cần xác nhận các phiên của mình cuối kỳ. |
+
+Đã khôi phục 12 mục do TV2 tự commit, giữ nguyên nội dung và gắn link từng commit nguồn. Việc tổng hợp giúp truy vết phần đã ghi. Kết luận đầy đủ từng tuần cần xác nhận của các thành viên. TV1/TV2 còn các trường cần xác nhận trong `CONTRIBUTIONS.md`. [Mục đã khôi phục](../../../AI_USAGE.md#nhật-ký-tv2-khôi-phục-từ-lịch-sử-git) · [Đóng góp](../../../CONTRIBUTIONS.md) · [T3-15](https://github.com/lttung-ai/TTSS_20261/issues/61)
 
 TV3 đã giữ các mục nhật ký từ `main` khi đồng bộ chuỗi PR. `main` tại `9c67da4` ghi lại hai lượt review của TV2. PR #74 yêu cầu kiểm log sanitizer và mã thoát. PR #76 yêu cầu kiểm nội dung log bàn giao, môi trường checkpoint và đủ ma trận trước khảo sát. Các sửa đổi tương ứng nằm trong hai PR. [Review #74](https://github.com/lttung-ai/TTSS_20261/pull/74#pullrequestreview-6376873386) · [Review #76](https://github.com/lttung-ai/TTSS_20261/pull/76#pullrequestreview-6396343975)
