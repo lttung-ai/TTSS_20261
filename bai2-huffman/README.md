@@ -13,9 +13,9 @@ Cài đặt C++17 gồm bản **tuần tự** và bản **song song OpenMP**, k�
 
 | Vai trò | Thành viên | GitHub | Phụ trách chính |
 |---|---|---|---|
-| TV1 (trưởng nhóm) | [điền] | [điền] | Lõi thuật toán, bản tuần tự, kho Git, báo cáo |
-| TV2 | [điền] | [điền] | Song song hóa OpenMP: histogram, mã hóa, giải nén |
-| TV3 | [điền] | [điền] | Kiểm thử, benchmark, biểu đồ, README, AI_USAGE |
+| TV1 (trưởng nhóm) | Lê Thanh Tùng (20227162) | [@lttung-ai](https://github.com/lttung-ai) | Lõi thuật toán, bản tuần tự, kho Git, báo cáo |
+| TV2 | Dương Thế Tùng (20227034) | [@TungDT256](https://github.com/TungDT256) | Song song hóa OpenMP: histogram, mã hóa, giải nén |
+| TV3 | Trần Thanh Tùng (20227165) | [@TrTung208](https://github.com/TrTung208) | Kiểm thử, benchmark, biểu đồ, README, AI_USAGE |
 
 Chi tiết đóng góp: [../CONTRIBUTIONS.md](../CONTRIBUTIONS.md). Khai báo dùng AI: [../AI_USAGE.md](../AI_USAGE.md).
 Nguồn/giấy phép bên ngoài: [../THIRD_PARTY.md](../THIRD_PARTY.md). Quy ước làm việc: [../CONTRIBUTING.md](../CONTRIBUTING.md).

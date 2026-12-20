@@ -21,7 +21,7 @@ Nén/giải nén dữ liệu bằng mã Huffman (đề chủ đề 11). Bài chu
 | D7 | Độ dài mã tối đa | 15 bit (xem 02_format_spec) | | | Bảng tra 2^15 phần tử |
 | D8 | Chunk mặc định | 1 MiB | | | Khảo sát lại ở T3-11 |
 | D9 | Xử lý byte biên chunk | Mặc định `pad`; `or` là phương án so sánh | | | Xem R02 |
-| D10 | Máy benchmark chính thức | [điền] | | | Xem R03 |
+| D10 | Máy benchmark chính thức | Mac15,6 (Apple M3 Pro, 11 lõi) chạy Docker Debian 12 aarch64, GCC 12.2.0: xem [04_environment.md](04_environment.md) | 16/12 | TV3, nhóm xác nhận | Một máy cố định cho cả hai bài (R03). Máy ảo 2 vCPU của TV1 chỉ là máy đo bổ sung cho báo cáo |
 
 ## Môi trường
 Xem [04_environment.md](04_environment.md).
