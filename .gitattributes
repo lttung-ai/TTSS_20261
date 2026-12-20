@@ -10,3 +10,4 @@ docs/tv3/day2/evidence/** linguist-generated=true
 **/results/day3/** linguist-generated=true
 docs/tv3/day3/evidence/** linguist-generated=true
 docs/tv3/day3/updates/*/evidence/** linguist-generated=true
+bai2-huffman/logs/t2_10_v1_0_*.log text eol=lf

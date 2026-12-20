@@ -1,5 +1,9 @@
 # Công bố công việc ngày 3
 
+Ngày 20/12/2026, TV3 xác nhận nhận H09 của [PR #105](https://github.com/lttung-ai/TTSS_20261/pull/105) trên `v1.0`. Bản cập nhật chính thức của [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) gồm số liệu, biểu đồ, phần thực nghiệm, log và phương pháp tái lập. [Đối chiếu điều kiện hoàn thành](AUDIT.md) · [Bàn giao](HANDOFF.md)
+
+## Lịch sử ngày 17–18/12/2026
+
 Ngày 17/12/2026, TV3 đã đẩy nhánh codex/tv3-day3 và tạo [PR nháp #76](https://github.com/lttung-ai/TTSS_20261/pull/76), base codex/tv3-day2. PR nối tiếp [#74](https://github.com/lttung-ai/TTSS_20261/pull/74) còn chưa merge; đổi base sang main sau khi chuỗi PR trước được review và merge.
 
 - Công cụ và khai báo AI: commit f807f6e.

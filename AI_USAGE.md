@@ -122,6 +122,12 @@
 - Codex điều phối build Release, ASan/UBSan, TSan/Archer và kiểm SHA đầu vào. Release đạt 219/219 CLI gồm Q16, mỗi build sanitizer đạt 217/217 CLI. Hai ca Q13 và đối chứng đều đạt trong phép kiểm riêng. Cả 12 tệp dữ liệu đúng SHA-256.
 - Bổ sung cách xác minh review của TV1 qua PR H09 đã merge vào tag. Bước benchmark chính thức vẫn chờ log bàn giao TV2. [Log và kết quả](docs/tv3/day3/updates/2026-12-19/README.md).
 
+### 14 — TV3 đo chính thức Huffman v1.0
+- Ngày 20/12/2026. Trần Thanh Tùng dùng OpenAI Codex với yêu cầu cập nhật công việc ngày 3 theo GitHub, tiếp tục sau bàn giao Huffman `v1.0` và hoàn thành việc đã đủ điều kiện.
+- Đã dùng Codex để đối chiếu H09, tổ chức chạy nối tiếp trên Docker, tổng hợp CSV, sinh biểu đồ, viết phần thực nghiệm và cập nhật hồ sơ bàn giao. Đo trực tiếp hai hàm histogram của TV2 bằng chương trình nhỏ riêng, trên cùng SHA phát hành.
+- Kiểm chứng bằng ba SHA-256 log bàn giao, 29 unit test, 28 checkpoint, 520 phép đối chiếu SHA-256 giải nén và checksum của bộ biểu đồ. Mỗi lượt đo histogram đối chiếu 256 bộ đếm với mốc tuần tự. Review nhóm còn chờ.
+- Tham chiếu [H09](https://github.com/lttung-ai/TTSS_20261/pull/105), [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) và [hồ sơ kiểm chứng](docs/tv3/day3/AUDIT.md).
+
 ### T2-12 — Phân tích hiệu năng Huffman
 
 - Thời gian: 18/12/2026
