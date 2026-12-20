@@ -1,0 +1,108 @@
+{
+  "finalSha256": "53d5db205468f0f07ff6c7cf58b9b4c7a4bb8babf8f2ab62bb9650d2e01c3056",
+  "byteCount": 45309,
+  "packageIntegrity": {
+    "chart_count": 0,
+    "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+    "finding_count": 0,
+    "findings": [],
+    "notes_parts_skipped": 6,
+    "relationship_part_count": 24,
+    "slide_count": 6,
+    "status": "pass",
+    "exitCode": 0,
+    "findingCount": 0,
+    "warnings": []
+  },
+  "presentationLayout": {
+    "finding_count": 0,
+    "findings": [],
+    "font_policy": {
+      "chart_workbook_text_uses": {},
+      "checked_text_script_count": 120,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Arial"
+      ],
+      "observed_font_use_counts": {
+        "Arial": 120
+      },
+      "passed": true,
+      "performed": true,
+      "primary_font_families": [
+        "Arial"
+      ],
+      "size_grid": {
+        "increment_pt": 0.5,
+        "nonconforming_uses": 0,
+        "passed": true,
+        "preserved_source_uses": 0
+      }
+    },
+    "semantic_headings_checked_by_slide": {
+      "1": 2,
+      "2": 4,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2
+    },
+    "slide_count": 6,
+    "slide_size_in": [
+      13.3333,
+      7.5
+    ],
+    "speaker_notes_slides_checked": 6,
+    "subtitle_rules": {
+      "checked_slides": 6,
+      "matched_rules": [],
+      "passed": true,
+      "performed": true,
+      "template_sha256": null
+    },
+    "warning_count": 0,
+    "warnings": [],
+    "exitCode": 0,
+    "findingCount": 0,
+    "fontPolicy": {
+      "chart_workbook_text_uses": {},
+      "checked_text_script_count": 120,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Arial"
+      ],
+      "observed_font_use_counts": {
+        "Arial": 120
+      },
+      "passed": true,
+      "performed": true,
+      "primary_font_families": [
+        "Arial"
+      ],
+      "size_grid": {
+        "increment_pt": 0.5,
+        "nonconforming_uses": 0,
+        "passed": true,
+        "preserved_source_uses": 0
+      }
+    }
+  },
+  "firstPartyImport": {
+    "performed": true,
+    "passed": true,
+    "slideCount": 6,
+    "sha256": "53d5db205468f0f07ff6c7cf58b9b4c7a4bb8babf8f2ab62bb9650d2e01c3056",
+    "runtimeNodeModules": "/Users/tranthanhtung/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+    "nodeExecutable": "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
+  },
+  "artifact": "bai2-huffman/deliverables/slides/04_experiments_TV3_draft.pptx",
+  "source_commit": "055f80f3e501b28b3afad6ca865c98e81bc38f85",
+  "verified_slide_count": 6,
+  "verified_speaker_notes_count": 6,
+  "checked_csv_values": [
+    "9.94x peak sequential baseline",
+    "9.73x skewed 1 GiB decompression",
+    "520 verified decompressions",
+    "chunk selection by schedule"
+  ]
+}

@@ -1,6 +1,6 @@
 # Tái lập và bàn giao thực nghiệm
 
-Huffman `v1.0` đã được gắn tag tại `9c67da4`. Phần đo chính thức còn chờ TV2 bàn giao H09. Tài liệu ngày 4 dùng kết quả Bài 1, benchmark thử Huffman và kiểm đúng trên tag phát hành. [Tiến độ](STATUS.md) · [Hồ sơ kiểm v1.0](../day3/updates/2026-12-19/README.md)
+Huffman `v1.0` (`9c67da4`) đã hoàn tất benchmark và khảo sát chính thức trên Mac/Docker. Bộ slide dùng lần kiểm đúng trên tag và CSV chính thức của hai bài. [Tiến độ](STATUS.md) · [Kiểm chứng kết quả](../day3/AUDIT.md)
 
 ## Chạy nhanh từ checkout sạch
 
@@ -36,7 +36,7 @@ bash scripts/tv3/docker.sh prepare
 bash scripts/tv3/docker.sh day2 bai1
 ```
 
-Kiểm đầu vào Huffman theo manifest ngày 1. Sau khi TV1/TV2 bàn giao `v1.0`, đối chiếu tag, review và log trong [hướng dẫn tiếp tục ngày 3](../day3/README.md#tiếp-tục-khi-có-bản-đóng-băng), rồi chạy tuần tự:
+Kiểm đầu vào Huffman theo manifest ngày 1. Hồ sơ H09 đã ghi tag, review và log bàn giao để runner đối chiếu. Chạy tuần tự theo [hướng dẫn ngày 3](../day3/README.md#tiếp-tục-khi-có-bản-đóng-băng):
 
 ```bash
 git fetch origin --tags
@@ -51,7 +51,7 @@ bash scripts/tv3/docker.sh day3 official_report
 ## Bàn giao báo cáo
 
 - [Bài 1: bản thảo và hình chính thức](../../../bai1-dot-product/deliverables/report/04_results.md).
-- [Huffman: bản thảo và giới hạn của số liệu thử](../../../bai2-huffman/deliverables/report/04_results.md).
-- [Bản thảo PowerPoint 6 slide](../../../bai2-huffman/deliverables/slides/04_experiments_TV3_draft.pptx). Slide 3 dùng kết quả kiểm đúng `v1.0`. Slide 5 và 6 chờ số liệu hiệu năng chính thức.
+- [Huffman: kết quả chính thức và giới hạn phép đo](../../../bai2-huffman/deliverables/report/04_results.md).
+- [PowerPoint 6 slide để review](../../../bai2-huffman/deliverables/slides/04_experiments_TV3_draft.pptx). Slide 5 và 6 dùng số liệu benchmark và khảo sát trên `v1.0`. [Kiểm chứng tệp](evidence/official_slides.json).
 - [Kịch bản trình bày và hỏi đáp](REHEARSAL.md).
 - [Đối chiếu đóng góp và nhật ký AI](REVIEW.md).
