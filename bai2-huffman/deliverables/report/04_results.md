@@ -1,79 +1,59 @@
-# Huffman — thực nghiệm (bản thảo ngày 3)
+# Huffman — kết quả thực nghiệm
 
-**Cập nhật 19/12/2026.** Tag `v1.0` trỏ tới `9c67da4`. Trên đúng tag, TV3 đã kiểm lại hai ca Q13, round-trip 600 MiB, ASan/UBSan và TSan/Archer. Phần số liệu hiệu năng chính thức còn chờ TV2 xác nhận H09. [Hồ sơ kiểm tra](../../../docs/tv3/day3/updates/2026-12-19/README.md)
+Benchmark chính thức dùng tag `v1.0`, commit `9c67da455f6444b19fccb49beb664cb3b803e25d`, trên Mac M3 Pro với Docker Debian 12 aarch64, 11 vCPU, GCC 12.2 và GNU OpenMP. TV1 xác nhận SHA phát hành ở PR #104. TV3 nhận H09 và kiểm cả nội dung lẫn SHA-256 của ba log kiểm thử do TV2 bàn giao ở PR #105. [Môi trường thực nghiệm](../../docs/04_environment.md) · [H09](https://github.com/lttung-ai/TTSS_20261/blob/ddd0f7e13a9b0ceb47da4e6c60ad481508ffa506/bai2-huffman/docs/06_handoff_h09.md) · [Hồ sơ xác minh](../../../docs/tv3/day3/evidence/release_acceptance.json)
 
-> **Cập nhật 18/12/2026 — lỗi đúng/sai Q13 đã tái hiện.** Bộ CLI mới trên nhánh hồi quy TV2 đạt 215 PASS, 2 FAIL. Hai ca seq chấp nhận bit đệm cuối khác 0 hoặc payload thừa cho dữ liệu rỗng và ghi đè đầu ra cũ; par static/dynamic từ chối đúng. Kết quả 211/211 bên dưới thuộc bộ test cũ ngày 17/12, không chứng minh hai ca mới đã đạt. Chưa đủ điều kiện đóng băng hoặc đo chính thức. [Hồ sơ cập nhật](../../../docs/tv3/day3/updates/2026-12-18/README.md), [log/ca tái hiện](../../../docs/tv3/day3/updates/2026-12-18/evidence/regression.json).
+## Dữ liệu và phương pháp đo
 
-## Phiên bản và trạng thái hiện tại
+Ma trận chính gồm bốn loại dữ liệu tổng hợp (`text`, `random`, `skewed`, `binary`), mỗi loại có ba kích thước 10 MiB, 100 MiB và 1 GiB. Mỗi tệp được đo ở chế độ `seq` và `par` 1, 2, 4, 8, 11 luồng, với chunk 1 MiB, `static`, boundary `pad`. Dữ liệu công khai *Alice’s Adventures in Wonderland* được lưu và truy vết riêng; ma trận tốc độ dùng 12 tệp đã định trước. Khảo sát thay đổi chunk (64, 256, 1.024, 4.096 KiB) và lịch `static`/`dynamic` trên `random` và `skewed` 100 MiB, so `seq` với `par` 11 luồng. Mỗi cấu hình nén và giải nén có 5 lần đo. [Manifest dữ liệu và seed](../../../docs/tv3/day1/evidence/data_manifest.json) · [Lệnh tái lập](../../../docs/tv3/day3/README.md)
 
-Kiểm GitHub lúc 2026-12-17T14:14:22+07:00: [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75) là ứng viên mới, head `fee1c9efc78d61fcb93ee93c0076a427df9af509`, chưa phải tag đóng băng. Trạng thái chính thức **BLOCKED_NO_V1_0**; chưa có bộ số liệu chính thức v1.0, chưa hoàn tất T3-10/T3-11/T3-13. [Snapshot](../../../docs/tv3/day3/evidence/github_snapshot.json), [tag remote](../../../docs/tv3/day3/evidence/release.json), [H09 ứng viên](../../../docs/tv3/day3/evidence/upstream/H09_candidate.md).
+Thời gian trong báo cáo là trung vị của `t_total` cho từng thao tác, gồm I/O. CSV còn ghi min–max, IQR và độ lệch chuẩn mẫu. Speedup `S = T_seq / T_par` so cùng tệp, thao tác, chunk và lịch. Hiệu suất `E = S/p` với `p` là số luồng song song. Dùng thêm `G = T_par1 / T_par` ở ma trận chính để mô tả mở rộng số luồng trên cùng đường cài đặt. Giải nén tuần tự dùng `CanonDecoder`; phiên bản song song dùng `DecodeTable`. Do đó, `S` của giải nén bao gồm chênh lệch do đường giải mã. Throughput bằng số byte đầu vào gốc chia trung vị tổng thời gian và tính theo MB/s thập phân. Tỷ lệ nén bằng byte nén chia byte gốc. [Bảng định dạng và pha đo](../../results/day3/official_report/04_results_v1.0.md)
 
-Môi trường Mac M3 Pro/Docker đã chọn như [hồ sơ ngày 2](../../../docs/tv3/day2/ENVIRONMENT.md), cùng affinity/compiler/Release, không chạy các phép đo đồng thời. Dữ liệu sinh seed 1 với SHA-256 từ ngày 1, gồm text/random/skewed/binary ở 10 MiB/100 MiB/1 GiB. Không tự chuyển số đo v0.2 hoặc ứng viên thành số liệu v1.0.
+Luồng OpenMP ghim vào vCPU với `OMP_PROC_BIND=close`, `OMP_PLACES=cores` và `OMP_DYNAMIC=FALSE`. Runner đọc trước dữ liệu để kiểm SHA-256, ghi đầu ra tạm trong container, không xóa cache giữa các lượt và không đồng bộ ghi bằng `fsync`. Kết quả phản ánh điều kiện cache và đường I/O của Docker trên máy này. Các cụm lõi hỗn hợp, cách macOS lập lịch và số chunk có thể ảnh hưởng scaling. [Môi trường và giới hạn](../../docs/04_environment.md)
 
-## Kiểm thử và thử công cụ trên ứng viên mới
+## Kiểm thử và toàn vẹn dữ liệu đo
 
-TV3 chạy lại Release CTest 7/7 và CLI 211/211 trên head ứng viên; không chạy lại Q16 600 MiB hoặc sanitizer ngày 3. Log Q16/sanitizer của TV2 được lưu riêng, tested SHA `5ffc4fcadfbae572726493fce01d1e84f964bffe`; mã nguồn, CMake, test và script của head ứng viên được so Git diff và không thay đổi so với SHA TV2 đã kiểm. Đây là đối chiếu nguồn, không phải khai báo đã kiểm sanitizer trên commit head. [Log TV3](../../../docs/tv3/day3/evidence/candidate/), [manifest](../../../docs/tv3/day3/evidence/candidate.json).
+TV2 báo Release đạt 4/4 CTest và 219/219 CLI, gồm round-trip 600 MiB ở cả `seq` và `par`. ASan + UBSan và TSan + Archer đều đạt 4/4 CTest, 217/217 CLI và 21/21 lượt kiểm Q13 trong mỗi bản dựng; TSan xác nhận đã nạp Archer. TV3 chạy lại kiểm thử trên đúng tag, gồm hai hồi quy Q13 của PR #103. Ở lượt đọc header ngày 2 trên `v0.2`, TV3 đo offset cuối 5.024.776.192 bit cho file 600 MiB, vượt 2³². [Log TV2](../../../docs/tv3/day3/evidence/release_acceptance.json) · [Header Q16 trên v0.2](../../../docs/tv3/day2/evidence/verification.json) · [Kiểm thử độc lập của TV3](../../../docs/tv3/day3/updates/2026-12-19/README.md)
 
-Runner với `--require-tag v1.0` đã từ chối ứng viên trước khi ghi CSV/env. Pilot mới chỉ dùng static, chunk1MiB, seq/par1/par11, text10MiB/random100MiB, 5 lần/cấu hình: 60 lượt và 12 nhóm. Mọi lượt giải nén khớp SHA-256. Đo tổng thời gian riêng cho nén/giải nén:
+Mỗi lượt giải nén được so SHA-256 với đầu vào gốc. Runner dùng tệp nén cuối để lặp năm lượt giải nén. Trình kiểm tra độc lập đối chiếu kích thước, nguồn, cấu hình, số lượt, cờ xác minh và các thống kê CSV, rồi kiểm `git_commit`, `git_tag_exact`, trạng thái sạch, SHA-256 của binary và môi trường OpenMP ở từng checkpoint. [Minh chứng benchmark](../../../docs/tv3/day3/evidence/official.json) · [Minh chứng khảo sát](../../../docs/tv3/day3/evidence/params.json)
 
-| File | Thao tác | Par thread | Seq median total (s) | Par median total (s) | S |
-|---|---|---|---|---|---|
-| random_100MiB.bin | compress | 1 | 0.275139 | 0.232981 | 1.181 |
-| random_100MiB.bin | compress | 11 | 0.275139 | 0.103800 | 2.651 |
-| random_100MiB.bin | decompress | 1 | 0.561472 | 0.389724 | 1.441 |
-| random_100MiB.bin | decompress | 11 | 0.561472 | 0.102356 | 5.485 |
-| text_10MiB.bin | compress | 1 | 0.041311 | 0.041497 | 0.996 |
-| text_10MiB.bin | compress | 11 | 0.041311 | 0.014360 | 2.877 |
-| text_10MiB.bin | decompress | 1 | 0.068779 | 0.050875 | 1.352 |
-| text_10MiB.bin | decompress | 11 | 0.068779 | 0.012966 | 5.305 |
+## Kết quả benchmark chính thức
 
-[CSV/env/biểu đồ ứng viên](../../results/day3/candidate_pilot/). Thay đổi T2-16 nằm ở bộ đệm bit của đường giải mã par; baseline seq vẫn dùng CanonDecoder. Số đo này khác ngày 2 về phiên bản và thời điểm; không suy ra mức cải thiện nhân quả bằng cách chia hai đợt đo. TV2 có [phép đo cặp trước/sau trên Windows](https://github.com/lttung-ai/TTSS_20261/blob/feature/tv2-t2-16/bai2-huffman/docs/07_t2_16_decode_optimization.md); không trộn số liệu đó với máy Mac.
+Ma trận gồm 720 lượt đo, 144 cấu hình và 360/360 lượt giải nén khớp SHA-256. Bảng dưới lấy cấu hình song song có trung vị thấp nhất cho từng tệp 1 GiB và từng thao tác. Tỷ lệ là kích thước nén chia kích thước gốc, hiển thị theo phần trăm. [CSV thô](../../results/day3/official_report/bench_raw.csv) · [Thống kê đầy đủ](../../results/day3/official_report/bench_summary.csv) · [Tăng tốc và thời gian theo pha](../../results/day3/official_report/scaling.csv)
 
-## Đối chiếu phân tích TV2, cập nhật 18/12
+| Tệp 1 GiB | Nén: luồng / median (s) | Nén: S / E | Nén (MB/s) | Giải nén: luồng / median (s) | Giải nén: S / E | Giải nén (MB/s) | Tỷ lệ nén |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `binary` | 8 / 1,763 | 2,43× / 30,4% | 609 | 8 / 1,444 | 5,37× / 67,1% | 744 | 88,521% |
+| `random` | 11 / 2,038 | 1,74× / 15,8% | 527 | 11 / 1,494 | 4,35× / 39,5% | 719 | 100,0008% |
+| `skewed` | 11 / 0,982 | 4,86× / 44,2% | 1.093 | 11 / 0,933 | 9,73× / 88,5% | 1.150 | 27,818% |
+| `text` | 8 / 1,333 | 3,29× / 41,1% | 805 | 8 / 1,301 | 5,21× / 65,1% | 825 | 49,401% |
 
-TV3 đã tính lại 52 ô số trong báo cáo T2-12 từ CSV pilot gốc; tất cả khớp ở độ làm tròn công bố. Bảng bổ sung giữ nguyên pilot ứng viên, không phải số liệu chính thức. G(11)=T_par1/T_par11 giúp xem scaling trên cùng đường par, còn S(11)=T_seq/T_par11 gồm cả khác biệt decoder.
+- **Dữ liệu và kích thước.** `skewed` nén còn khoảng 27,8% ở cả ba kích thước; `text` còn khoảng 49,4%, `binary` còn khoảng 88,5%. `random` nén xong lớn hơn nguồn một phần nhỏ, phù hợp với chi phí metadata trong định dạng. Với `random`, mức tăng tốc nén tốt nhất ở 100 MiB là 2,91×, giảm còn 1,74× ở 1 GiB. Tỷ trọng đọc + ghi ở hai cấu hình tương ứng là 52,2% và 66,5%. [Tỷ lệ nén](../../results/day3/official_report/figures/compression_ratio.png) · [Speedup nén random](../../results/day3/official_report/figures/speedup_random_compress.png)
+- **Giải nén và baseline.** Mức tăng tốc cao nhất trong ma trận là 9,94× với `skewed` 100 MiB ở 11 luồng, đạt 1.198 MB/s. Cùng cấu hình tăng 5,79× so với `par1`. Ngay khi dùng 1 luồng, giải nén `par` đã nhanh 1,18–1,72× so với `seq` qua 12 tệp, nên không thể quy toàn bộ chênh lệch giữa hai đường cho số luồng. [Bảng tăng tốc](../../results/day3/official_report/scaling.csv)
+- **Lợi ích khi thêm luồng.** Trong 24 cặp tệp–thao tác, 19 cặp đạt trung vị thấp nhất ở 11 luồng và 5 cặp ở 8 luồng. Ở `text` 1 GiB, tăng từ 8 lên 11 làm trung vị nén tăng từ 1,333 lên 1,511 s, giải nén tăng từ 1,301 lên 1,478 s. Trên `binary` 1 GiB, khoảng Q1–Q3 ở 8 và 11 luồng chồng nhau trong cả hai thao tác. Riêng giải nén 11 luồng có IQR bằng 39,0% trung vị, nên xếp hạng 8/11 ở cấu hình này có độ bất định rõ. [CSV theo cấu hình](../../results/day3/official_report/bench_summary.csv)
+- **I/O và giới hạn.** Khi nén ở 11 luồng, tỷ trọng I/O trung vị nằm trong khoảng 32,2–66,5% giữa các tệp. Với `random` 1 GiB ở 11 luồng, tỷ trọng I/O là 66,5% khi nén và 59,8% khi giải nén. Thời gian còn lại và cách ghim lên vCPU giới hạn mức tăng có thể thấy trong thời gian tổng. Dữ liệu hiện tại không tách được ảnh hưởng của băng thông bộ nhớ, cache và lập lịch host. [Thống kê theo pha](../../results/day3/official_report/scaling.csv)
 
-| File | Thao tác | S(11) | E(11) | G(11) | I/O ở par11 | A(11) minh họa |
-|---|---|---|---|---|---|---|
-| text_10MiB.bin | compress | 2.877 | 26.2% | 2.890 | 39.6% | 4.484 |
-| text_10MiB.bin | decompress | 5.305 | 48.2% | 3.924 | 42.9% | 6.387 |
-| random_100MiB.bin | compress | 2.651 | 24.1% | 2.245 | 56.1% | 3.286 |
-| random_100MiB.bin | decompress | 5.485 | 49.9% | 3.808 | 45.7% | 5.238 |
+Bộ 25 hình chính gồm speedup, efficiency, throughput theo loại dữ liệu và thao tác, cùng một hình tỷ lệ nén. Dải sai số của speedup dùng min–max thời gian `par` và giữ trung vị `seq` làm mốc. [Biểu đồ chính thức](../../results/day3/official_report/figures/)
 
-I/O là median của (t_io_read+t_io_write)/t_total tính từng lượt, không phải tỷ số hai median. Mô hình Amdahl dùng f=median((t_io_read+t_tree+t_io_write)/t_total) ở par1 và A(p)=1/(f+(1−f)/p). Đây là mô hình minh họa khi giả định phần còn lại chia đều, không phải phép đo giới hạn phần cứng. Đường seq đo khởi tạo CanonDecoder trong t_decode, còn par đo dựng bảng ở t_tree; không so t_tree=0 của seq như chi phí dựng bảng bằng 0.
+## Khảo sát chunk và schedule
 
-Ở par11, I/O chiếm khoảng 39,6–56,1% tổng thời gian, còn t_tree chỉ khoảng 0,006–0,051%; tối ưu dựng mã riêng có ít dư địa trong pilot này. G(11) giải nén khoảng 3,8–3,9 lần, thấp hơn S(11) vì par1 đã nhanh hơn seq. Chỉ có par1 và par11 nên chưa xác định điểm bão hòa hoặc phân định chi phí OpenMP/bộ nhớ/lõi hỗn hợp. [Đối chiếu số liệu](../../../docs/tv3/day3/updates/2026-12-18/evidence/analysis_audit.json), [CSV dẫn xuất](../../../docs/tv3/day3/updates/2026-12-18/evidence/pilot_scaling_audit.csv), [báo cáo TV2](https://github.com/lttung-ai/TTSS_20261/blob/58fb2369b9d2c043dd6e4ddc670e0f4098179f30/bai2-huffman/deliverables/report/04a_t2_12_speedup.md).
+Khảo sát chính thức gồm 320 lượt, 64 cấu hình và 160/160 lượt giải nén khớp SHA-256. Bảng chọn chunk có trung vị nhỏ nhất ở mỗi lịch cho `par` 11 luồng trên tệp 100 MiB. [CSV khảo sát](../../results/day3/official_report/params.csv) · [CSV thô](../../results/day3/official_report/params_raw.csv) · [10 biểu đồ khảo sát](../../results/day3/official_report/params_figures/)
 
-## Chạy thử khảo sát tham số, v0.2
+| Tệp | Thao tác | Static: chunk (KiB) / median (ms) | Dynamic: chunk (KiB) / median (ms) |
+|---|---|---:|---:|
+| `random` | Nén | 64 / 100,19 | 4.096 / 96,80 |
+| `random` | Giải nén | 64 / 93,68 | 4.096 / 95,74 |
+| `skewed` | Nén | 1.024 / 105,02 | 256 / 105,14 |
+| `skewed` | Giải nén | 1.024 / 86,07 | 1.024 / 87,93 |
 
-Vì chưa có v1.0, ma trận khảo sát được chạy để kiểm quy trình trên v0.2: random/skewed100MiB × chunk64/256/1024/4096KiB × static/dynamic × seq/par11 × compress/decompress ×5 = 320 lượt/64 nhóm. Đây là **REHEARSAL_V0_2_NOT_OFFICIAL**, phải đo lại trên bản đóng băng sau T3-10. Không thay kết quả khảo sát v1.0 bằng bảng dưới.
+Nén `random` chênh 1,48× giữa cấu hình có trung vị cao nhất và thấp nhất. Hai lựa chọn đứng đầu là `dynamic` 4 MiB và 1 MiB, chỉ cách 1,08% và có Q1–Q3 chồng nhau. Với nén `skewed`, `static` 1 MiB và `dynamic` 256 KiB cách 0,11%, nhỏ hơn mức phân tán trong mỗi cấu hình. Với giải nén `skewed`, cả hai lịch đạt trung vị thấp nhất ở 1 MiB, và median của `dynamic` cao hơn 2,17% so với `static`. Kết quả ủng hộ việc chọn theo loại tệp và thao tác. Phạm vi khảo sát là hai đầu vào 100 MiB, 11 luồng và năm lần đo mỗi cấu hình. [Tăng tốc, I/O và Q1–Q3 trong khảo sát](../../results/day3/official_report/params_scaling.csv)
 
-| File | Thao tác | Schedule | Chunk nhanh nhất trong khảo sát (KiB) | Median total (s) | IQR/median |
-|---|---|---|---|---|---|
-| random_100MiB.bin | compress | static | 1024 | 0.098119 | 4.0% |
-| random_100MiB.bin | compress | dynamic | 64 | 0.093627 | 2.6% |
-| random_100MiB.bin | decompress | static | 1024 | 0.107910 | 5.5% |
-| random_100MiB.bin | decompress | dynamic | 64 | 0.101333 | 6.7% |
-| skewed_100MiB.bin | compress | static | 256 | 0.103223 | 2.0% |
-| skewed_100MiB.bin | compress | dynamic | 64 | 0.097737 | 0.1% |
-| skewed_100MiB.bin | decompress | static | 64 | 0.132900 | 1.9% |
-| skewed_100MiB.bin | decompress | dynamic | 64 | 0.129083 | 5.1% |
+## Histogram atomic và cục bộ
 
-[CSV thô/tổng hợp](../../results/day3/params_rehearsal_v0_2/), [10 biểu đồ khảo sát thử](../../results/day3/params_rehearsal_v0_2/figures/). Mỗi chunk/schedule có baseline seq riêng, không ghép baseline trùng. Kết quả "nhanh nhất" chỉ là lựa chọn từ 4 chunk đã đo; cần xem IQR/min–max/std và không chọn một chunk tối ưu chung cho mọi loại dữ liệu dựa trên bảng này.
+TV3 đo riêng hai hàm histogram do TV2 triển khai ở cùng tag `v1.0`, với 11 luồng và dữ liệu 100 MiB đã nằm trong RAM. Sau một lượt khởi động cho mỗi hàm, phép đo luân phiên thứ tự atomic/cục bộ trong năm lần. Ở cả 20 lượt tính thời gian, toàn bộ 256 bộ đếm khớp đáp án tuần tự. Thời gian chỉ bao gồm đếm tần suất và cộng các bảng đếm cục bộ khi dùng phương án đó. [Mã của TV2](https://github.com/lttung-ai/TTSS_20261/pull/84) · [20 mẫu thô](../../results/day3/histogram/raw.csv) · [Môi trường và thống kê](../../results/day3/histogram/summary.json)
 
-## Phương pháp đo, công thức và giới hạn
+| Tệp | Atomic: median / IQR (ms) | Cục bộ: median / IQR (ms) | Tỷ số atomic/cục bộ |
+|---|---:|---:|---:|
+| `random` | 1.183,98 / 51,10 | 9,28 / 0,89 | 127,54× |
+| `skewed` | 2.634,60 / 122,28 | 18,04 / 2,77 | 146,04× |
 
-Mỗi cấu hình gồm 5 lần chạy tiến trình độc lập. Median, min–max, Q1/Q3 inclusive, IQR và độ lệch chuẩn mẫu được ghi trong summary và tính lại độc lập từ raw. S=T_seq_total/T_par_total theo cùng file/chunk/schedule/op; E=S/p. Throughput=byte dữ liệu gốc/T_total/10⁶ MB/s; ratio=byte nén/byte gốc. Throughput giải nén vẫn dùng kích thước gốc. Kích thước file/chunk ghi MiB/KiB, không nhầm với đơn vị thập phân của throughput.
-
-Mọi lượt giải nén được runner đối chiếu SHA-256. Runner nén 5 lần rồi giải nén 5 lần từ file nén cuối; không tuyên bố đã round-trip riêng từng file của 5 lượt nén. Ngày 2 có kiểm tất định độc lập trên v0.2; ứng viên có đối chiếu seq/par trong bộ CLI ngày 3. Đầu vào được đọc để hash trước đo; không xóa cache hoặc fsync. Input bind mount, output tạm trong container; I/O tổng không đại diện SSD thuần.
-
-Histogram production dùng local+reduction, có hàm atomic trong mã và unit test đối chiếu đúng nhưng chưa thấy CSV benchmark riêng của TV2 cho atomic/local. Vì CLI không chọn histogram, ma trận này không gắn nhãn atomic hoặc suy ra speedup atomic/local từ t_hist. CLI chỉ hỗ trợ boundary pad; pack/atomic OR không được đưa vào ma trận. Giới hạn này giữ nguyên trong khảo sát chính thức nếu chưa có bàn giao mới.
-
-Để giải thích bão hòa, đối chiếu t_io_read/t_hist/t_tree/t_encode/t_decode/t_io_write với t_total; không tự quy toàn bộ cho RAM. Pha nối tiếp, chi phí OpenMP, số chunk và lõi hỗn hợp đều có thể ảnh hưởng; chưa đo bộ đếm cache hoặc băng thông vật lý. Không dùng số liệu pilot làm kết luận hiệu năng cuối.
-
-## Cần bổ sung sau bàn giao
-
-1. Nhận v1.0, review TV1 và log TV2 trên đúng SHA; kiểm lại tag/clone sạch, ghi acceptance có link minh chứng.
-2. Chạy 12 file chính thức, mỗi file seq và par1/2/4/8/11, chunk1MiB, static, nén/giải nén, 5 lần: 720 lượt/144 nhóm. Có thể chia shard theo file, giữ log lỗi và chỉ chạy lại phần bị ảnh hưởng.
-3. Khi T3-10 hoàn tất, chạy ma trận tham số trên đúng v1.0 (320 lượt/64 nhóm) và nhận đo histogram riêng từ TV2 nếu có.
-4. Xuất biểu đồ chính thức speedup/efficiency/throughput/ratio, phân tích phiên bản cuối và đưa bảng/hình vào phần này. Review TV1/TV2 còn chờ; chưa tự nghiệm thu.
+Các cập nhật atomic tập trung cạnh tranh trên ít bộ đếm hơn ở `skewed`. Phương án cục bộ cho mỗi luồng bảng đếm riêng và chỉ gộp sau khi đếm. Các tỷ số trong bảng áp dụng cho pha histogram trên hai buffer này. Binary phát hành dùng histogram cục bộ và boundary `pad`; kết quả thời gian tổng chỉ phản ánh cấu hình phát hành. Phép đo riêng do TV3 thực hiện. Hai ma trận chính được kiểm lại từ CSV và chờ TV1/TV2 review. [Mã gọi histogram ở tag](https://github.com/lttung-ai/TTSS_20261/blob/v1.0/bai2-huffman/src/par/par_codec.cpp) · [Đối chiếu điều kiện hoàn thành](../../../docs/tv3/day3/AUDIT.md)
