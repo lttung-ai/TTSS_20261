@@ -67,7 +67,7 @@
       "iqr_over_median": 0.05115698196364763
     }
   ],
-  "official_huffman": "NOT_MEASURED",
+  "official_huffman": "AVAILABLE",
   "candidate_raw_rows": 60,
   "rehearsal_raw_rows": 320
 }

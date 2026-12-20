@@ -1,0 +1,244 @@
+{
+  "at": "2026-12-20T16:41:55+07:00",
+  "identity": {
+    "kind": "OFFICIAL_V1_0",
+    "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+    "input_sha256": "036ea2f284b4662d8cb0c7a1dbde562b5552390fc1a1c903e8be7387214a49ec",
+    "threads": [
+      1,
+      2,
+      4,
+      8,
+      11
+    ],
+    "chunk": 1048576,
+    "schedule": "static",
+    "reps": 5,
+    "required_tag": "v1.0",
+    "runtime": {
+      "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "openmp_env": {
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PLACES": "cores",
+        "OMP_PROC_BIND": "close"
+      },
+      "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+    }
+  },
+  "raw_rows": 60,
+  "summary_rows": 12,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "seq",
+        "1",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 4.76981088,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "seq",
+        "1",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 9.08580242,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "par",
+        "1",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 4.53782875,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "par",
+        "1",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 5.30223238,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "par",
+        "2",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 2.62073363,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "par",
+        "2",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 2.95008033,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "par",
+        "4",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 1.57885746,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "par",
+        "4",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 1.69477433,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "par",
+        "8",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 1.08814704,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "par",
+        "8",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 1.092301,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "par",
+        "11",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 0.982053,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_1GiB.bin",
+        "skewed",
+        "1073741824",
+        "par",
+        "11",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.933397042,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "c93667ce4da19db212a92c794cb11db68748da6c8d574d9303d0327a5c28bc2b",
+    "summary.csv": "7c852f6cc1ddc926d24fc1c2d2cc17246ea8391c2ff9ccb11e8bfa7dec319305",
+    "env.json": "95c66bbb29b1bc42b935b7de188bd6fef495dfd54c10629a84bb84f2efd76e76"
+  }
+}

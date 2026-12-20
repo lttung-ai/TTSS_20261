@@ -286,6 +286,8 @@ def accepted_source():
     changed=c.capture(["git","diff","--name-only",acceptance["reviewed_sha"],sha,"--",
                        "bai2-huffman/src","bai2-huffman/tests","bai2-huffman/scripts","bai2-huffman/CMakeLists.txt"])
     if changed:raise RuntimeError("Released code differs from the code approved by TV1")
+    release.update(status="HANDOFF_VERIFIED", source_sha=sha, h09_url=acceptance["h09_url"])
+    c.save(E/"release.json", release)
     return clone_at("official_"+sha[:12],sha)
 
 
@@ -323,9 +325,62 @@ def params():
     c.save(E/"params.json",{"at":c.now(),"status":"PASS","runs":records})
 
 
+def histogram():
+    """Measure TV2's two histogram implementations outside the release CLI."""
+    from official_report_day3 import experiment_specs, verified_matrix
+    from validation import describe, number, read
+
+    src = accepted_source()
+    sha = c.capture(["git", "rev-parse", "HEAD"], src)
+    _, param_specs = experiment_specs(ROOT)
+    runtime = measurement_runtime(src)
+    verified_matrix(ROOT, E, RESULTS, "params", param_specs, sha, runtime=runtime)
+    dest = RESULTS / "histogram"
+    if dest.exists():
+        raise RuntimeError("Existing histogram results must be preserved before rerunning")
+
+    kinds = ("random", "skewed")
+    files = {kind: inputs()[f"{kind}_100MiB.bin"] for kind in kinds}
+    manifest = {ROOT / row["path"]: row["sha256"] for row in
+                json.loads((c.EVIDENCE / "data_manifest.json").read_text())["files"]}
+    digests = {kind: c.sha256(path) for kind, path in files.items()}
+    if any(digests[kind] != manifest[path] for kind, path in files.items()):
+        raise RuntimeError("Histogram input differs from the data manifest")
+
+    scratch = WORK / "histogram"
+    scratch.mkdir(parents=True, exist_ok=True)
+    harness = ROOT / "scripts/tv3/histogram_release.cpp"
+    binary = scratch / "histogram_release"
+    raw = scratch / "raw.csv"
+    logs = E / "histogram" / c.now().replace(":", "-")
+    c.run(["g++", "-O3", "-Wall", "-Wextra", "-Wpedantic", "-std=c++17", "-fopenmp", "-Isrc",
+           harness, "src/par/histogram.cpp", "-o", binary], logs / "build.log", src)
+    threads = THREADS[-1]
+    c.run([binary, threads, *files.values(), raw], logs / "run.log", src)
+
+    rows = read(raw)
+    expected = {(kind, variant, str(threads), str(rep)) for kind in kinds
+                for variant in ("atomic", "local") for rep in range(1, 6)}
+    keys = {tuple(row[field] for field in ("input", "histogram", "threads", "rep")) for row in rows}
+    if len(rows) != len(expected) or keys != expected or measurement_runtime(src) != runtime:
+        raise RuntimeError("Unexpected histogram matrix or runtime change")
+    summary = []
+    for kind in kinds:
+        for variant in ("atomic", "local"):
+            times = [number(row["seconds"]) for row in rows if row["input"] == kind and row["histogram"] == variant]
+            if min(times) <= 0:
+                raise RuntimeError("Invalid histogram timing")
+            summary.append({"input": kind, "histogram": variant, **describe(times)})
+    dest.mkdir()
+    shutil.copyfile(raw, dest / "raw.csv")
+    c.save(dest / "summary.json", {"at": c.now(), "source_sha": sha, "tag": "v1.0", "threads": threads,
+        "runtime": runtime, "benchmark_binary_sha256": c.sha256(binary), "harness_sha256": c.sha256(harness),
+        "input_sha256": digests, "raw_sha256": c.sha256(raw), "log_directory": c.relative(logs), "results": summary})
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("stage",choices=("refresh","inventory","candidate","candidate_pilot","rehearsal","official","params","report","official_report"))
+    ap.add_argument("stage",choices=("refresh","inventory","candidate","candidate_pilot","rehearsal","official","params","report","official_report","histogram"))
     args=ap.parse_args();WORK.mkdir(parents=True,exist_ok=True);E.mkdir(parents=True,exist_ok=True)
     with (WORK.parent/"measurement.lock").open("w") as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

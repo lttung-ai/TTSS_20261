@@ -1,13 +1,17 @@
 {
-  "checked_at": "2026-12-17T14:14:25+07:00",
+  "checked_at": "2026-12-20T16:51:02+07:00",
   "remote_tags": {
     "refs/tags/bai1-v1.0": "c9203278ea7a1c05ff8e99deefd4dca2829b1021",
     "refs/tags/bai1-v1.0^{}": "6cf2ac06bf2a8df48480d7023b6f5d71342d6d43",
     "refs/tags/v0.1": "8268d63c875c46b837cd18fb1bc3eb0a156475aa",
     "refs/tags/v0.1^{}": "f3ace8211320d94328729b2d384896dd0fb76a41",
     "refs/tags/v0.2": "587a8de2a1fe7c0c3a86a7e391c3180c6ee22ff7",
-    "refs/tags/v0.2^{}": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad"
+    "refs/tags/v0.2^{}": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+    "refs/tags/v1.0": "6787b729b89e3074509b197fb8b458f247f9d9f8",
+    "refs/tags/v1.0^{}": "9c67da455f6444b19fccb49beb664cb3b803e25d"
   },
-  "status": "BLOCKED_NO_V1_0",
-  "official_benchmark_started": false
+  "status": "HANDOFF_VERIFIED",
+  "official_benchmark_started": true,
+  "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+  "h09_url": "https://github.com/lttung-ai/TTSS_20261/blob/v1.0/bai2-huffman/docs/06_handoff_h09.md"
 }

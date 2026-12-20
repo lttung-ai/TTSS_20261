@@ -1,0 +1,3 @@
+{"started_at": "2026-12-20T16:51:03+07:00", "cwd": "build/tv3/day3/checkouts/official_9c67da455f64/bai2-huffman", "argv": ["g++", "-O3", "-Wall", "-Wextra", "-Wpedantic", "-std=c++17", "-fopenmp", "-Isrc", "/work/scripts/tv3/histogram_release.cpp", "src/par/histogram.cpp", "-o", "/work/build/tv3/day3/histogram/histogram_release"]}
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.551827
