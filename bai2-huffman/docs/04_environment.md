@@ -25,15 +25,26 @@ TV3 dùng Mac M3 Pro và Docker Debian 12 cho cả hai bài. Ngày 20/12/2026, T
 
 Đối chiếu `git_commit`, `git_tag_exact`, trạng thái checkout và môi trường OpenMP trong `env.json` của mỗi đợt đo. Linux ghim luồng vào vCPU của Docker. Tốc độ của từng vCPU còn phụ thuộc cách macOS lập lịch trên các cụm lõi và chi phí I/O qua lớp ảo hóa. [Host](../../docs/tv3/day1/evidence/host_machine.json) · [VM](../../docs/tv3/day3/evidence/machine.json) · [Cờ và thư viện thực tế](../../docs/tv3/day3/evidence/official_9c67da455f64/build.json)
 
-## Cập nhật ngày 2 — máy cố định đã được TV3 chọn
+Các phép đo theo pha trong [hồ sơ ngày 1](../../docs/tv3/day1/evidence/verification.json) dùng để kiểm đầu ra telemetry của bản tuần tự trên `v0.2`. Sau đó TV3 chạy [pilot ngày 2](../results/day2/pilot/) trên Mac/Docker với cùng tag. Các tệp `env.json` đi cùng từng CSV ghi thông tin của đợt đo.
 
-TV3 chốt máy ngày 16/12/2026. Đợt chạy thử Huffman dùng `v0.2`. [Môi trường ngày 2](../../docs/tv3/day2/ENVIRONMENT.md) · [CSV chạy thử](../results/day2/)
+## Máy đo bổ sung của TV1 (máy ảo 2 vCPU)
 
-## Quan sát TV3 ngày 1 — môi trường kiểm chứng tuần tự
+Số liệu hiệu năng trong báo cáo LaTeX và slide của TV1 được đo trên một máy ảo khác với máy cố định ở trên, trên đúng tag đóng băng. Giữ riêng để không lẫn với máy cố định.
 
-Đã build tag `v0.2` trong Docker Debian 12 aarch64, GCC 12.2.0/libgomp, CMake 3.25.1,
-Release `-O3`; chạy bộ test **seq-only**. Host Apple M3 Pro có 11 lõi/11 luồng, RAM 18 GiB;
-VM Docker thấy 11 vCPU và khoảng 7,75 GiB RAM. `OMP_DYNAMIC=FALSE`, `OMP_PROC_BIND=close`, `OMP_PLACES=cores`.
-Chi tiết ở [machine.json](../../docs/tv3/day1/evidence/machine.json),
-[host_machine.json](../../docs/tv3/day1/evidence/host_machine.json) và
-[verification.json](../../docs/tv3/day1/evidence/verification.json).
+| Mục | Giá trị |
+|---|---|
+| Máy | Máy ảo đám mây (KVM) chạy trong phiên làm việc Claude Code |
+| CPU | Intel Xeon (`Intel(R) Xeon(R) Processor @ 2.30GHz`), 1 socket, 2 lõi, 1 luồng mỗi lõi (2 luồng logic) |
+| Cache | L2 4 MiB (2 instance), L3 504 MiB (1 instance) theo `lscpu`; chưa ghi L1 |
+| RAM | 7,8 GiB (`MemTotal` 8.216.068 kB) |
+| Hệ điều hành | Ubuntu 24.04, kernel 6.18.44-fc-v3140, glibc 2.39 |
+| Compiler, CMake | g++ 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1), CMake 3.28.3 |
+| Cờ biên dịch | `CMAKE_BUILD_TYPE=Release`, `CMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG` |
+| OpenMP | libgomp (Ubuntu), `_OPENMP` = 201511 |
+| Python | 3.13.18; numpy 2.5.3, pandas 3.0.5, matplotlib 3.11.2 |
+| Biến OpenMP | không đặt `OMP_PROC_BIND`, `OMP_PLACES`, `OMP_NUM_THREADS`, `OMP_SCHEDULE` |
+| Cache file | chạy nóng, script không xóa page cache |
+| Thẻ mã đo | Tag `v1.0`, commit `9c67da455f6444b19fccb49beb664cb3b803e25d`, cây làm việc sạch |
+| Ngày đo | 20/12/2026 (bắt đầu lúc 04:12, giờ UTC+7) |
+
+Giới hạn: máy chỉ có 2 luồng logic nên chỉ kết quả 1 và 2 luồng phản ánh khả năng mở rộng (4 và 8 luồng chạy quá số luồng phần cứng); máy ảo dùng chung máy chủ vật lý nên có dao động giữa các lần chạy; dữ liệu Huffman là dữ liệu tổng hợp do `scripts/gen_data.py` sinh (seed 1). Máy ảo không cho đọc turbo, governor, loại RAM.
