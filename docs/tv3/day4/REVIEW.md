@@ -1,5 +1,13 @@
 # Đối chiếu đóng góp và nhật ký AI
 
+## Tự rà soát của TV3 ngày 20/12/2026
+
+Phạm vi rà soát là PR #76 tại `055f80f` và PR #77 tại `dd10833`. TV3 kiểm lại ba log bàn giao trên đúng `v1.0` và 28 checkpoint cùng môi trường. Đối chiếu CSV công bố với 720 lượt benchmark, 320 lượt khảo sát và 520 lượt giải nén khớp SHA-256. Bộ unit test đạt 29/29. Mã băm của 27 hiện vật Bài 1, 42 hiện vật Huffman và 18 hiện vật tổng duyệt đều khớp. Kiểm tệp PowerPoint, 6 phần ghi chú, các số liệu chính trên slide và 8 lựa chọn chunk theo dữ liệu, thao tác và schedule. [Hồ sơ kiểm lại](evidence/rehearsal/)
+
+Phát hiện hai điểm trong tài liệu bàn giao. README gốc vẫn ghi Huffman chờ `v1.0`. Hướng dẫn ma trận đầy đủ chưa nói rõ lệnh `day2 bai1` ghi trực tiếp vào thư mục chứa số liệu đã công bố. Đã cập nhật trạng thái và tách cách kiểm từ CSV sẵn có khỏi cách đo lại trong một clone riêng. [README gốc](../../../README.md) · [Hướng dẫn ngày 4](README.md)
+
+Theo quy ước của nhóm, khi merge cần ít nhất một người khác review. [Quy ước nhánh và PR](../../../CONTRIBUTING.md#2-nhánh-và-pull-request)
+
 ## Review PR #76 và #77
 
 Kiểm trên GitHub ngày 20/12/2026. PR #76 ở `055f80f` còn `CHANGES_REQUESTED` của TV2 trên `19ec261`. Ba luồng góp ý vẫn mở; các sửa đổi đã có trong commit `e9b2a4c` trên nhánh ngày 3. PR #77 ở `f1f2f41` chưa có lượt review chính thức. Bình luận của TV1 yêu cầu sửa góp ý cũ, đồng bộ `main`, đưa các PR sang Ready for review và đo đúng tag sau H09. Các bước kỹ thuật đã kiểm lại; hai PR đang chờ đánh giá của người review. [Review của TV2](https://github.com/lttung-ai/TTSS_20261/pull/76#pullrequestreview-6396343975) · [Bình luận của TV1](https://github.com/lttung-ai/TTSS_20261/pull/77#issuecomment-7866147842)

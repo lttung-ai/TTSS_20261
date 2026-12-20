@@ -32,11 +32,10 @@ Benchmark, Huffman song song, sanitizer và Q16 để lại ngày 2; Huffman ch�
 benchmark thử Huffman và benchmark bài 1 trên tag đóng băng. Chạy bằng
 `bash scripts/tv3/docker.sh day2 all`; kết quả và điều kiện nhận `v1.0` được ghi riêng theo ngày.
 
-[Hồ sơ ngày 3](docs/tv3/day3/README.md) cập nhật theo GitHub/ứng viên mới,
-kiểm thử và chạy thử khảo sát tham số; kèm bản thảo thực nghiệm hai bài.
-Benchmark chính thức Huffman và hình cuối còn chờ tag/review/bàn giao `v1.0`.
+[Hồ sơ ngày 3](docs/tv3/day3/README.md) có minh chứng kiểm thử,
+benchmark chính thức Huffman trên `v1.0`, khảo sát tham số và phần thực nghiệm hai bài.
 
-[Hồ sơ chuẩn bị ngày 4](docs/tv3/day4/README.md) có lệnh tái lập cả hai bài từ checkout sạch, bản thảo slide và tài liệu tổng duyệt.
+[Hồ sơ ngày 4](docs/tv3/day4/README.md) có lệnh tái lập hai bài từ checkout sạch, slide dùng số liệu chính thức và tài liệu tổng duyệt.
 
 ## Bắt đầu nhanh
 ```bash
