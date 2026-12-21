@@ -33,6 +33,7 @@
 - Bài 1 (tích vô hướng): dữ liệu mẫu tái lập, kiểm thử song song, benchmark bài 1 và hồ sơ môi trường (PR #73, #74, #76; chưa merge tại thời điểm cập nhật).
 - Vai trò: kiểm thử, benchmark, biểu đồ, README, AI_USAGE
 - Nội dung đã làm (kèm commit/PR/issue): chuẩn bị dữ liệu và công cụ kiểm chứng ngày 1 (PR #73); kiểm thử song song, điều phối benchmark và pilot Huffman ngày 2 (PR #74); benchmark và khảo sát Huffman `v1.0` ngày 3 (PR #76); slide có số liệu `v1.0` và hướng dẫn tái lập (PR #77); tái hiện lỗi Q13 (commit `4f4daf4`).
+- Minh chứng ngày 1: mẫu tích vô hướng được sinh lại và đối chiếu với `math.fsum`. Bộ dữ liệu Huffman có manifest cho 12 tệp sinh và nguồn công khai. Xem [hồ sơ ngày 1](docs/tv3/day1/README.md).
 - Phần mã/tài liệu chịu trách nhiệm giải thích khi bảo vệ: `scripts/gen_data.py`, `scripts/run_tests.sh`, `scripts/run_bench.py`, `scripts/plot.py`, `tests/README.md`, README tái lập.
 
 ## Phần làm chung

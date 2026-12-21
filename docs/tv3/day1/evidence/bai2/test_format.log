@@ -1,0 +1,18 @@
+{"started_at": "2026-12-15T23:53:30+07:00", "cwd": "build/tv3/day1/checkouts/bai2/bai2-huffman", "argv": ["/work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/test_format"]}
+PASS  crc32('123456789') = 0xCBF43926
+PASS  kich thuoc header = 293 + 8*num_chunks + 4
+PASS  magic HUFP
+PASS  max_code_len o byte 36, code_len tu byte 37
+PASS  parse_header doc lai dung kich thuoc header
+PASS  cac truong doc lai dung
+PASS  offset doc lai dung
+PASS  sai magic bi tu choi
+PASS  sai version bi tu choi
+PASS  sua 1 byte header: CRC bi tu choi
+PASS  sua CRC bi tu choi
+PASS  header bi cat ngan bi tu choi
+PASS  file rong bi tu choi
+PASS  num_chunks qua lon bi tu choi (khong cap phat)
+== TAT CA PASS
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.002527

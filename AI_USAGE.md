@@ -45,6 +45,39 @@
 - Kiểm chứng: trên tag `bai1-v1.0` bộ test đạt 1.241/1.241 ca và 64/64 cấu hình CLI ở bản Release, ASan + UBSan và TSan + Archer (log `bai1-dot-product/results/p1_07_*.log`, `p1_10_bai1_v1_0_checks.log`); TV1 chạy lại bộ test trên Linux
 - Commit/issue liên quan: commit `f4adf95`; PR #78–#82
 
+### 4 — TV3: lập kế hoạch 4 ngày
+- Thời gian: 15/12/2026
+- Người sử dụng: Trần Thanh Tùng (TV3), GitHub `TrTung208`
+- Công cụ: OpenAI Codex, ứng dụng Codex desktop
+- Mục đích: Đọc kho GitHub, phân công và tài liệu bàn giao để lập kế hoạch 4 ngày cho TV3.
+- Prompt/tóm tắt: "Đọc các tài liệu trong https://github.com/lttung-ai/TTSS_20261 và tạo kế hoạch trong 4 ngày để hoàn thành nhiệm vụ của thành viên thứ 3."
+- Phần sử dụng: Lịch chuẩn bị dữ liệu, kiểm thử, benchmark, biểu đồ và hồ sơ báo cáo; phát hiện `main` chưa chứa các bản bàn giao, cần dùng tag/commit.
+- Kiểm chứng: Đối chiếu `scripts/issues.csv`, README, bảng Progress_Tracker, tag `bai1-v1.0`, `v0.2` và tài liệu H09. Kế hoạch phụ thuộc TV1/TV2 phát hành `v1.0`.
+- Chỉnh sửa của người dùng: Chỉ thực hiện ngày 1; ngày 2 làm trong phiên sau.
+- Truy vết: Nhánh công việc TV3 và hồ sơ `docs/tv3/day1/`.
+
+### 5 — TV3: thực hiện ngày 1
+- Thời gian: 15–16/12/2026 (phiên bắt đầu tối 15/12, hoàn thiện hồ sơ sau 00:00; manifest/log ghi giờ +07:00)
+- Người sử dụng: Trần Thanh Tùng (TV3), GitHub `TrTung208`
+- Công cụ: OpenAI Codex; Git, Docker, GCC/OpenMP, Python và thư viện theo `docs/tv3/day1/evidence/machine.json`.
+- Prompt/tóm tắt: "PLEASE IMPLEMENT THIS PLAN: Kế hoạch 4 ngày hoàn thành phần việc TV3"; sau đó "chỉ thực hiện công việc ngày 1 theo kế hoạch thôi nhé, ngày mai ta sẽ thực hiện ngày 2 sau". Người dùng cung cấp tài khoản GitHub và email để cấu hình tác giả commit.
+- Phần sử dụng: Dockerfile và lệnh điều phối ngày 1; kiểm tra telemetry/thống kê; sinh dữ liệu bằng script gốc của nhóm; manifest; hồ sơ môi trường, audit, trạng thái và bàn giao.
+- Chỉnh sửa/giới hạn: Chỉ chạy kiểm thử bài 1 và Huffman seq, không benchmark/par/sanitizer/Q16. Không sửa thuật toán TV1/TV2 hoặc tự phát hành `v1.0`. Khôi phục affinity tiến trình con sau khi import thư viện số.
+- Kiểm chứng tự động: Build trên các clone sạch của đúng tag; chạy bộ kiểm thử gốc; đối chiếu math.fsum, SHA-256 round-trip và telemetry; unit test thống kê. Log và mã băm thực được lưu trong `docs/tv3/day1/evidence/`.
+- Nguồn dữ liệu ngoài: Project Gutenberg eBook 11, URL/giấy phép/ngày tải/SHA-256 trong `evidence/public_source.json`. Không dùng AI tạo số liệu hoặc log.
+- Kiểm chứng bởi con người: Chưa có review PASS từ TV1/TV2; TV3 cần đọc, hiểu và giải thích được các thay đổi trước khi nghiệm thu.
+- Truy vết: Nhánh `codex/tv3-day1`; các commit liên quan xem phần TV3 trong CONTRIBUTIONS.md.
+
+### 6 — TV3: xác thực và công bố nhánh ngày 1
+- Thời gian: 16/12/2026
+- Người sử dụng: Trần Thanh Tùng (TV3), GitHub `TrTung208`
+- Công cụ: OpenAI Codex, GitHub CLI ARM64 2.107.0 và Git.
+- Prompt/tóm tắt: Hướng dẫn cấp quyền ghi GitHub; khắc phục lỗi cài GitHub CLI qua Homebrew; sau khi người dùng đăng nhập thành công, đẩy nhánh ngày 1 và tạo PR nháp.
+- Phần sử dụng: Kiểm tra quyền tài khoản/kết nối; tải binary GitHub CLI ARM64 chính thức, đối chiếu SHA-256; dùng đăng nhập do người dùng thực hiện; dựng lại hai commit chưa công bố với GitHub noreply để xử lý GH007 và giữ chế độ riêng tư email.
+- Kiểm chứng: Tài khoản CLI trả `TrTung208`, ID 199340318; phiên bản binary chạy được trên ARM64; tác giả commit giữ tên TV3 và email noreply gắn cùng tài khoản. Trạng thái push/PR được ghi trong `docs/tv3/day1/PUBLISH.md` sau khi xác minh.
+- Kết quả công bố: Đã push nhánh và tạo https://github.com/lttung-ai/TTSS_20261/pull/73 ; xác minh PR mở, là draft và từ `codex/tv3-day1` vào `main`, tác giả `TrTung208`.
+- Giới hạn: Chỉ công bố phần ngày 1; không thực hiện công việc ngày 2, không merge main, không thay đổi tag hoặc tắt bảo vệ email. Nhánh sao lưu lịch sử trước khi đổi email chỉ giữ cục bộ.
+
 ### T2-12 — Phân tích hiệu năng Huffman
 
 - Thời gian: 18/12/2026
