@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-20T17:03:34+07:00",
+  "files": {
+    "scripts/tv3/day3.py": "2981c1409266971a136e8f951e24a87db72c3e0af479f840e07fe45b0d0dd76d",
+    "scripts/tv3/reporting_day3.py": "81cf0330ac2d0da49d89f95b26352511c9aa7a629ceee8e925c2e2ee0a3c412f",
+    "scripts/tv3/docker.sh": "694c3452a03e2d2296e409e4ef164a52e82b85717a33de8eaaa6c8d7f3cba72b",
+    "scripts/tv3/validation.py": "e0da759d9276c9c14a66e7a36b765511f0162475542ff9b1f3cd6bd76f3e061f",
+    "tests/tv3/test_day3_release.py": "436e0a82575177c2d7e9d0329fe6b7aae1af7d660b6838cbbd9cdbdde09888f8",
+    "scripts/tv3/histogram_release.cpp": "f500acb9a58ffa351d25b0a3f33dc189edb4b16ddfc0b3ebc581b1d8a94a37dc",
+    "scripts/tv3/official_report_day3.py": "578e5eb31e2e7fc14087ad0f14a56c364e675d137539e13f6256729dd2071780"
+  }
+}

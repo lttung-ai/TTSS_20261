@@ -1,0 +1,1814 @@
+{
+  "at": "2026-12-20T16:49:43+07:00",
+  "status": "PASS",
+  "runs": [
+    {
+      "directory": "bai2-huffman/results/day3/params/static/random_100MiB/65536",
+      "at": "2026-12-20T16:47:49+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+        "threads": [
+          11
+        ],
+        "chunk": 65536,
+        "schedule": "static",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "65536",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.289453792,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "65536",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.584608209,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "65536",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.100189001,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "65536",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.093683791,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "3f164f1fcc063c4ade631710b9c00f3f77b88ab2e420f881309998180f4dca34",
+        "summary.csv": "a1bc8156e28f39e0ff25610434f8488ce8c5354ca04e6cc41f1d44a16abbee24",
+        "env.json": "7ae7b85d3172294895d748c3bcf46509a1aad3e3e2d9e77edea093bc5eabf6ab"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/static/random_100MiB/262144",
+      "at": "2026-12-20T16:47:56+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+        "threads": [
+          11
+        ],
+        "chunk": 262144,
+        "schedule": "static",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "262144",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.289511083,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "262144",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.584156417,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "262144",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.112691792,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "262144",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.112238709,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "3eb4c4efe85f2670fa23a9046d9c1d5012ce3e5d36d1b9fc9655b3822d7341c1",
+        "summary.csv": "408cc10b980967469da70ece38323fab8f17bde6c5b11c00d8867c2a659a29b1",
+        "env.json": "e48312d0cd02997c4e07deed73926e42ccef33c894ed44334195009681c2a94d"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/static/random_100MiB/1048576",
+      "at": "2026-12-20T16:48:03+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+        "threads": [
+          11
+        ],
+        "chunk": 1048576,
+        "schedule": "static",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.283808541,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.606562376,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.136101834,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.095129958,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "5025eb9af153b1644e9dfd97bda4c0497410622b54412ae2ce1a3a2746881954",
+        "summary.csv": "eee1ccacbfa1ea29e3bbb9f6a994ec2030ed2ba63de5255dce4a419aa5f6e716",
+        "env.json": "d15c15db672c78aecfc7b6d70c5a7c4a3ac13a12fc902c03faed4d5b105ba94c"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/static/random_100MiB/4194304",
+      "at": "2026-12-20T16:48:09+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+        "threads": [
+          11
+        ],
+        "chunk": 4194304,
+        "schedule": "static",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "4194304",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.322149,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "4194304",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.593581876,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "4194304",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.105080292,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "4194304",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.096452042,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "1124afa1bbf8f893cec13dfabd33cb66971fb452e1dd6354aedee423cf7ab36a",
+        "summary.csv": "f3d7bd0d294206d9234f066108e91dd521842e05d30b690a8c67f936bbfed217",
+        "env.json": "bda4ff8c56e0f691780188d6c40f5e3694a2ba625e61afab382d48ebf0ca0969"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/dynamic/random_100MiB/65536",
+      "at": "2026-12-20T16:48:17+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+        "threads": [
+          11
+        ],
+        "chunk": 65536,
+        "schedule": "dynamic",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "65536",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.282872542,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "65536",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.574261417,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "65536",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.134873083,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "65536",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.122966792,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "22b96ef8293ef178213d93dddeff4b43c72837e3562de9d21ff059395f099e01",
+        "summary.csv": "a713c1d0c8500de3e3617d36ca43e56ef5792ef19aa4f14d37dbe69dfbc8d3f4",
+        "env.json": "cebc6189adca3fecdab33fd428300831a188f13f1d08305aba4f2a5a3d3e61ee"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/dynamic/random_100MiB/262144",
+      "at": "2026-12-20T16:48:24+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+        "threads": [
+          11
+        ],
+        "chunk": 262144,
+        "schedule": "dynamic",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "262144",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.369181875,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "262144",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.620942584,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "262144",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.142772333,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "262144",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.097215709,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "31c0152b07f5ab77df1c53c31232f3fc6b9e3ddf83d63dc98ad980df3ecb04ca",
+        "summary.csv": "d28621c80f628144c09adcead662b4fee0e6670b01405116c2047edf30257639",
+        "env.json": "67ea8de2035bc43dcbe210d3314914ca562d9f6ed6af36a96348a7304f4a16f8"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/dynamic/random_100MiB/1048576",
+      "at": "2026-12-20T16:48:30+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+        "threads": [
+          11
+        ],
+        "chunk": 1048576,
+        "schedule": "dynamic",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.280574875,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.585949334,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.097838584,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.097647958,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "3755696dd3cb2b0640769b9724d5706f74e0f53033a826310990f2047dbd6cd3",
+        "summary.csv": "6c5ea0224de6c54e2ce41c8ae125e5770478a90ab0c5f4938f3bd0cacb6e90ab",
+        "env.json": "e7e4e03e19b0d1a7781a4e4974916c7cd308a42ffbbaf1eb92b04c792f7d1a99"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/dynamic/random_100MiB/4194304",
+      "at": "2026-12-20T16:48:36+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+        "threads": [
+          11
+        ],
+        "chunk": 4194304,
+        "schedule": "dynamic",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "4194304",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.272774708,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "seq",
+            "1",
+            "4194304",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.565073667,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "4194304",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.096797125,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "random_100MiB.bin",
+            "random",
+            "104857600",
+            "par",
+            "11",
+            "4194304",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.095742417,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "9ae58dd9c6c1d116e3ab255f6849f96ab6fd2e9897faad120aa50a216eef1c8e",
+        "summary.csv": "ddfee6f593969496d93376963f026cfc86e8f0b3879f407c1d267cf29834c6a6",
+        "env.json": "d0331010ea3e94b1cface411d404e5a0175b62377c88474b128e736982664288"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/static/skewed_100MiB/65536",
+      "at": "2026-12-20T16:48:44+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+        "threads": [
+          11
+        ],
+        "chunk": 65536,
+        "schedule": "static",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "65536",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.459939625,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "65536",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.906458167,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "65536",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.112530876,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "65536",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.0960135,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "6e788f54ad1fcdf2f0fdff601fc9863ccbcbcca0f72a4841144f96f1665ede69",
+        "summary.csv": "4b59057adb2ff5041b1f061dc195c3c714348bb03b31ba059d1f60aebac26709",
+        "env.json": "31164957aee3388022ca99f29490b92d7f8e91c340a687a54d67a441e232bf54"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/static/skewed_100MiB/262144",
+      "at": "2026-12-20T16:48:53+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+        "threads": [
+          11
+        ],
+        "chunk": 262144,
+        "schedule": "static",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "262144",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.467387,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "262144",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.872762792,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "262144",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.117431666,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "262144",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.092021209,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "7dc52846daa5ec0bdc4c221c19916bf042d5e932968ff0f6067226dd01777903",
+        "summary.csv": "19f36c25a9b34e348752f02c552fdd47ce824f2f233cbc4024e112b004bbb1c3",
+        "env.json": "4648d7cd10ee19c8508ae141e3fb0f8de2b7b77558353fc993922872c9044de8"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/static/skewed_100MiB/1048576",
+      "at": "2026-12-20T16:49:01+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+        "threads": [
+          11
+        ],
+        "chunk": 1048576,
+        "schedule": "static",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.448258125,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.866243417,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.105023334,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.08606625,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "1972ba0f862620bcb8e5242242faf570708a91d374ff885b235a9a9cebdc77ca",
+        "summary.csv": "94678666377e10a6f305aa1b95795f5beed9532ecb34d7784f946890e4d24e60",
+        "env.json": "3d8b8e53d68f2dee38289d55643d0bc3cf4af05b9edefcf33931066a450e22c2"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/static/skewed_100MiB/4194304",
+      "at": "2026-12-20T16:49:10+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+        "threads": [
+          11
+        ],
+        "chunk": 4194304,
+        "schedule": "static",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "4194304",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.455857125,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "4194304",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.94587425,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "4194304",
+            "static",
+            "pad",
+            "compress"
+          ],
+          "median": 0.125386416,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "4194304",
+            "static",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.105222083,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "4edbfa24b89afd8d77810542bba80ee9ccd65709044cce15892ff99361226bf8",
+        "summary.csv": "8835c0fbc9b726ab6399fb97ce9858e115b77f03a68299ea565f758109546d32",
+        "env.json": "312a9ab38d9fd83d830ca0b5598f410182c43af82aee1b01a0d5531a68f8b42d"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/dynamic/skewed_100MiB/65536",
+      "at": "2026-12-20T16:49:18+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+        "threads": [
+          11
+        ],
+        "chunk": 65536,
+        "schedule": "dynamic",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "65536",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.458442708,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "65536",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.875075626,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "65536",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.115681708,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "65536",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.089683916,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "33b3f87d9f70f2ef0c154ec693dcffedd1b1437e1f7c1e46b0595de3d5e86649",
+        "summary.csv": "f6549d802eb91b33631de056f8c4050ebb9ef462f3260a225c93b909f95b3552",
+        "env.json": "07399c609f1cdfe6300b12e01fc19f950aa8d091881750b98f0eccae492089e9"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/dynamic/skewed_100MiB/262144",
+      "at": "2026-12-20T16:49:27+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+        "threads": [
+          11
+        ],
+        "chunk": 262144,
+        "schedule": "dynamic",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "262144",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.458947375,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "262144",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.936038959,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "262144",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.105138041,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "262144",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.089159625,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "0f429051e9a1a2a0cdd2aa004681f2dae94c7d246a35b519062c590ea883cfea",
+        "summary.csv": "7655a3b456b984dd0c12e38c21e73b4aa58fa071a435e2ae160a7410d63ae8fe",
+        "env.json": "7f9e2e298f1ffbc222bc12d9f61ed30ac6cd91405ed840e027c2840ff971b643"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/dynamic/skewed_100MiB/1048576",
+      "at": "2026-12-20T16:49:35+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+        "threads": [
+          11
+        ],
+        "chunk": 1048576,
+        "schedule": "dynamic",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.454047,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.874064042,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.109710542,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "1048576",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.087930958,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "9a805cad599cd946cfcb661371374c8f498df7bf6f66c819d748e34f9576191c",
+        "summary.csv": "1cd38972402912aea7b3e2d51b10c5b603577ac55626261465b8344d5d285cbd",
+        "env.json": "f95c1295e64d8c9b5308bdaf08e0562922b02e7183c50865c5c89cbb7205e5f2"
+      }
+    },
+    {
+      "directory": "bai2-huffman/results/day3/params/dynamic/skewed_100MiB/4194304",
+      "at": "2026-12-20T16:49:43+07:00",
+      "identity": {
+        "kind": "PARAMS_V1_0",
+        "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+        "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+        "threads": [
+          11
+        ],
+        "chunk": 4194304,
+        "schedule": "dynamic",
+        "reps": 5,
+        "required_tag": "v1.0",
+        "runtime": {
+          "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+          "cpu_affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "openmp_env": {
+            "OMP_DYNAMIC": "FALSE",
+            "OMP_PLACES": "cores",
+            "OMP_PROC_BIND": "close"
+          },
+          "binary_sha256": "91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25"
+        }
+      },
+      "raw_rows": 20,
+      "summary_rows": 4,
+      "reps": 5,
+      "recomputed": [
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "4194304",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.458586042,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "seq",
+            "1",
+            "4194304",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.860173001,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "4194304",
+            "dynamic",
+            "pad",
+            "compress"
+          ],
+          "median": 0.11066625,
+          "sample_count": 5,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "skewed_100MiB.bin",
+            "skewed",
+            "104857600",
+            "par",
+            "11",
+            "4194304",
+            "dynamic",
+            "pad",
+            "decompress"
+          ],
+          "median": 0.097458,
+          "sample_count": 5,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+      "files": {
+        "raw.csv": "42fce65a3c2f797e3d1dcb0c16fb84c939a6ca51b1a5aaf214cb1721d71a8674",
+        "summary.csv": "9af1930870c90123de6cef019f3c5b48388306e2b2fe50ac0b739c5d77650e00",
+        "env.json": "d8bca7b60044c7cfdf88d0300288a81b9ac577a1fde7f633b09175b14a0e6913"
+      }
+    }
+  ]
+}

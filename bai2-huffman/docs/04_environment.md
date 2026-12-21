@@ -1,34 +1,29 @@
 # 04 — Môi trường thực nghiệm
 
-> Chủ sở hữu: TV3 (T3-07). **Chỉ điền giá trị thật đo từ máy benchmark chính thức.** Không điền theo trí nhớ/ước đoán.
-> `scripts/run_bench.py` tự ghi một phần vào `results/env.json`; đối chiếu và bổ sung ở đây.
-> Mọi lần đo chính thức dùng **một máy cố định** (rủi ro R03).
+TV3 dùng Mac M3 Pro và Docker Debian 12 cho cả hai bài. Ngày 20/12/2026, TV3 nhận H09 từ TV2 và xác minh SHA-256 của ba log Release, TSan + Archer và ASan + UBSan trên tag `v1.0`. [H09 của TV2](https://github.com/lttung-ai/TTSS_20261/pull/105) · [Hồ sơ xác minh](../../docs/tv3/day3/evidence/release_acceptance.json)
 
 | Mục | Giá trị |
 |---|---|
-| Máy (tên/loại, laptop hay máy chủ) | Laptop Mac15,6 (Apple M3 Pro) chạy Docker; máy cố định do TV3 chọn ngày 16/12/2026 để chạy cả hai bài |
-| CPU (hãng, model) | Apple M3 Pro (kiến trúc ARM64; lõi hỗn hợp) |
-| Số lõi vật lý / số luồng logic (SMT bật?) | 11 lõi vật lý / 11 luồng logic; VM Docker thấy 11 vCPU |
-| Xung nhịp cơ bản / turbo, CPU governor | Chưa đo xung, nhiệt độ và governor của host (macOS không cố định bằng lệnh) |
-| Cache L1/L2/L3 | Theo `sysctl` của host: L1I 128 KiB, L1D 64 KiB, L2 4 MiB, cache line 128 byte (chưa phải tổng cache của mọi cụm lõi) |
-| RAM (dung lượng, loại) | Host 18 GiB; VM Docker thấy khoảng 7,75 GiB (`MemTotal` 8.124.320 kB); chưa ghi loại RAM |
-| Ổ đĩa (loại SSD/HDD; file benchmark nằm ở đâu) | Đầu vào ở thư mục bind mount `/work` của Docker; file nén/giải nén tạm ở `/tmp` trong container |
+| Máy | MacBook Pro `Mac15,6` |
+| CPU | Apple M3 Pro |
+| Lõi vật lý / luồng logic | 11/11 trên host; Docker thấy 11 vCPU |
+| Xung nhịp, governor, chế độ nguồn | Không cố định xung hoặc governor; chưa ghi đo xung và nhiệt độ host |
+| Cache do `sysctl` báo | L1I 128 KiB, L1D 64 KiB, L2 4 MiB, cache line 128 B. Giá trị này không đại diện tổng dung lượng cache của mọi cụm lõi. |
+| RAM | Host 18 GiB; máy ảo Docker thấy 8.124.320 KiB (khoảng 7,75 GiB) |
+| Vị trí dữ liệu | Đầu vào `build/tv3/day1/data/` trên host, bind mount vào `/work`; tệp tạm trong `/tmp` của container |
 | GPU | Không dùng |
-| Hệ điều hành + phiên bản kernel | Host macOS; VM Docker Debian 12, Linux 7.0.14-linuxkit (aarch64) |
-| Compiler + phiên bản (`g++ --version`) | GCC 12.2.0 (Debian 12.2.0-14+deb12u1) |
-| CMake + phiên bản | CMake 3.25.1 (Unix Makefiles) |
-| Cờ biên dịch (đúng như trong `build/CMakeCache.txt`) | `-O3 -Wall -Wextra -Wpedantic -fopenmp -std=c++17`, không `-march=native`, không `-ffast-math` |
-| Thư viện OpenMP + phiên bản | libgomp đi kèm GCC 12.2.0 |
-| Python + phiên bản; numpy/pandas/matplotlib | Python 3.11.2; NumPy 1.24.2, pandas 1.5.3, Matplotlib 3.6.3 |
-| Biến môi trường OpenMP (`OMP_PROC_BIND`, `OMP_PLACES`, `OMP_NUM_THREADS`) | `OMP_DYNAMIC=FALSE`, `OMP_PROC_BIND=close`, `OMP_PLACES=cores`; `OMP_THREAD_LIMIT` không đặt; số luồng truyền bằng `--threads` (1, 2, 4, 8, 11) |
-| Cách xử lý cache file (chạy nóng hay xóa cache giữa các lần) | Chạy nóng: không fsync, không xóa cache; file đã được đọc một lần để kiểm SHA-256 trước khi đo |
-| Tiến trình nền đã tắt / chế độ nguồn | Không chạy đồng thời test/sanitizer và benchmark; ứng dụng nền của macOS không được tự động đóng |
-| Commit hash / tag của mã khi đo | [điền khi chạy benchmark chính thức trên `v1.0` ở máy cố định] |
-| Ngày đo | [điền khi chạy benchmark chính thức trên `v1.0` ở máy cố định] |
+| Hệ điều hành và kernel | Debian 12 aarch64, Linux `7.0.14-linuxkit` |
+| Compiler / CMake | GCC Debian `12.2.0-14+deb12u1`; CMake `3.25.1`, Unix Makefiles |
+| Cờ hiệu lực | Release, `-O3 -Wall -Wextra -Wpedantic -fopenmp -std=c++17` |
+| Thư viện OpenMP | GNU `libgomp.so.1` |
+| Python và thư viện vẽ | Python 3.11.2, NumPy 1.24.2, pandas 1.5.3, Matplotlib 3.6.3 |
+| Ghim luồng | `OMP_DYNAMIC=FALSE`, `OMP_PROC_BIND=close`, `OMP_PLACES=cores`. Runner dùng 1, 2, 4, 8 và 11 luồng; `seq` dùng 1 luồng. |
+| Cache tệp | Đọc trước để tính SHA-256. Runner không xóa cache hoặc gọi `fsync` giữa các lượt. |
+| Tải nền | Kiểm thử, benchmark chính và khảo sát của TV3 chạy nối tiếp; ứng dụng nền của host không bị tắt bằng lệnh. |
+| Tag / SHA | `v1.0` / `9c67da455f6444b19fccb49beb664cb3b803e25d` |
+| Ngày bắt đầu đo | 20/12/2026 |
 
-## Giới hạn đã biết
-- Mac M3 Pro có lõi hỗn hợp và chạy qua Docker nên 11 vCPU không tương đương 11 lõi có hiệu năng bằng nhau; chưa đo xung, nhiệt độ và governor của host.
-- Mã nguồn chỉ được coi là đo chính thức khi chạy đúng tag `v1.0` (`9c67da4`); số đo trên `v0.2` của TV3 chỉ là pilot.
+Đối chiếu `git_commit`, `git_tag_exact`, trạng thái checkout và môi trường OpenMP trong `env.json` của mỗi đợt đo. Linux ghim luồng vào vCPU của Docker. Tốc độ của từng vCPU còn phụ thuộc cách macOS lập lịch trên các cụm lõi và chi phí I/O qua lớp ảo hóa. [Host](../../docs/tv3/day1/evidence/host_machine.json) · [VM](../../docs/tv3/day3/evidence/machine.json) · [Cờ và thư viện thực tế](../../docs/tv3/day3/evidence/official_9c67da455f64/build.json)
 
 Các phép đo theo pha trong [hồ sơ ngày 1](../../docs/tv3/day1/evidence/verification.json) dùng để kiểm đầu ra telemetry của bản tuần tự trên `v0.2`. Sau đó TV3 chạy [pilot ngày 2](../results/day2/pilot/) trên Mac/Docker với cùng tag. Các tệp `env.json` đi cùng từng CSV ghi thông tin của đợt đo.
 

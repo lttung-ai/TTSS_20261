@@ -1,0 +1,123 @@
+{
+  "at": "2026-12-17T14:06:31+07:00",
+  "identity": {
+    "kind": "CANDIDATE_PILOT_NOT_OFFICIAL",
+    "source_sha": "fee1c9efc78d61fcb93ee93c0076a427df9af509",
+    "input_sha256": "1d4b0c02d96142077031239feda7d0b1316a291cb36011a074adb08bdfa5a2ea",
+    "threads": [
+      1,
+      11
+    ],
+    "chunk": 1048576,
+    "schedule": "static",
+    "reps": 5,
+    "required_tag": null
+  },
+  "raw_rows": 30,
+  "summary_rows": 6,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "text_10MiB.bin",
+        "text",
+        "10485760",
+        "seq",
+        "1",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 0.041311125,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "text_10MiB.bin",
+        "text",
+        "10485760",
+        "seq",
+        "1",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.068779208,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "text_10MiB.bin",
+        "text",
+        "10485760",
+        "par",
+        "1",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 0.041496833,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "text_10MiB.bin",
+        "text",
+        "10485760",
+        "par",
+        "1",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.050875291,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "text_10MiB.bin",
+        "text",
+        "10485760",
+        "par",
+        "11",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 0.01436,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "text_10MiB.bin",
+        "text",
+        "10485760",
+        "par",
+        "11",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.012965625,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "79adf3609edca1b5eac9deb8b02fe18e4d9cc7ab06934c53b7fd17b0ad7acb0b",
+    "summary.csv": "e3aa58fb432e7e0f94d72ea9141837acd1cacf6e1f3cd1b2688e5813fe7c4eb9",
+    "env.json": "505452fa0e2d4f4f5bc25392c01d964936550b6550b38f8036171b1feee261de"
+  }
+}

@@ -1,0 +1,3 @@
+{"started_at": "2026-12-20T16:51:04+07:00", "cwd": "build/tv3/day3/checkouts/official_9c67da455f64/bai2-huffman", "argv": ["/work/build/tv3/day3/histogram/histogram_release", "11", "/work/build/tv3/day1/data/random_100MiB.bin", "/work/build/tv3/day1/data/skewed_100MiB.bin", "/work/build/tv3/day3/histogram/raw.csv"]}
+
+EXIT_CODE=0 ELAPSED_SECONDS=23.416431

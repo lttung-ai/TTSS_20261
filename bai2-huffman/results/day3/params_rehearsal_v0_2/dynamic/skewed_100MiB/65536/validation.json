@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-17T14:08:11+07:00",
+  "identity": {
+    "kind": "REHEARSAL_V0_2_NOT_OFFICIAL",
+    "source_sha": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+    "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+    "threads": [
+      11
+    ],
+    "chunk": 65536,
+    "schedule": "dynamic",
+    "reps": 5,
+    "required_tag": "v0.2"
+  },
+  "raw_rows": 20,
+  "summary_rows": 4,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "seq",
+        "1",
+        "65536",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.449887542,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "seq",
+        "1",
+        "65536",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.8638005,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "par",
+        "11",
+        "65536",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.097737375,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "par",
+        "11",
+        "65536",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.129083084,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "e6748d123cefadd2294a7e2770e97e77d9d42340151fb26fc79990bdb413ef5a",
+    "summary.csv": "5c67342de704ee7856ed1f322cb66625fb6c6c7982291c52cef91d919deae5c5",
+    "env.json": "0a8cc6170affa2695dc67ac52d35c8c8acb211a3a8d5154a6ec8ace2816e8fec"
+  }
+}
