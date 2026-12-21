@@ -1,0 +1,34 @@
+test_bad_statistics_rejected (test_day2_validation.CSVValidation) ... ok
+test_duplicate_process_repetition_rejected (test_day2_validation.CSVValidation) ... ok
+test_duplicate_summary_rejected (test_day2_validation.CSVValidation) ... ok
+test_inclusive_quantile_even_sample (test_day2_validation.CSVValidation) ... ok
+test_low_repetition_count_rejected (test_day2_validation.CSVValidation) ... ok
+test_missing_configuration_rejected (test_day2_validation.CSVValidation) ... ok
+test_nonfinite_or_negative_rejected (test_day2_validation.CSVValidation) ... ok
+test_unverified_huffman_decompression_rejected (test_day2_validation.CSVValidation) ... ok
+test_valid_independent_fixture (test_day2_validation.CSVValidation) ... ok
+test_checkpoint_refuses_openmp_change (test_day3_release.ReleaseGate) ... ok
+test_h09_release_merge_requires_maintainer_and_exact_tag (test_day3_release.ReleaseGate) ... ok
+test_missing_final_sanitizer_rejected (test_day3_release.ReleaseGate) ... ok
+test_missing_handoff_or_code_comparison_rejected (test_day3_release.ReleaseGate) ... ok
+test_modified_log_rejected (test_day3_release.ReleaseGate) ... ok
+test_moved_release_sha_rejected (test_day3_release.ReleaseGate) ... ok
+test_no_release_tag_rejected (test_day3_release.ReleaseGate) ... ok
+test_nonapproved_review_rejected (test_day3_release.ReleaseGate) ... ok
+test_official_input_matrix_excludes_small_samples (test_day3_release.ReleaseGate) ... ok
+test_params_stops_on_empty_official_matrix (test_day3_release.ReleaseGate) ... ok
+test_previous_commit_logs_rejected (test_day3_release.ReleaseGate) ... ok
+test_review_on_different_code_rejected (test_day3_release.ReleaseGate) ... ok
+test_valid_digest_does_not_hide_wrong_sha_or_failure (test_day3_release.ReleaseGate) ... ok
+test_valid_metadata_and_checksums (test_day3_release.ReleaseGate) ... ok
+test_dotprod_summary_against_independent_statistics (test_measurement_contract.MeasurementContract) ... ok
+test_huffman_csv_columns_match_timer_header (test_measurement_contract.MeasurementContract) ... ok
+test_quartiles_for_both_runners (test_measurement_contract.MeasurementContract) ... ok
+test_timing_validator_rejects_bad_telemetry (test_measurement_contract.MeasurementContract) ... ok
+test_archer_needs_positive_activation (test_sanitizer_logs.SanitizerOutputTest) ... ok
+test_diagnostic_takes_precedence_over_q13_pass (test_sanitizer_logs.SanitizerOutputTest) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.058s
+
+OK

@@ -1,0 +1,6 @@
+Release/ASan/TSan accepted in clean clone for v1.0 at 9c67da455f6444b19fccb49beb664cb3b803e25d
+Same runtime across 12 official and 16 parameter shards: {'OMP_DYNAMIC': 'FALSE', 'OMP_PLACES': 'cores', 'OMP_PROC_BIND': 'close'}, affinity=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], binary=91d56621a1e8297969796c40b802b77c8d38615905b54cad2769343abd9b9e25
+720 + 320 rows verified, 520/520 SHA-256 decompressions, 144 + 64 groups
+bai2-huffman/results/day3/official_report: 42 artifact checksums match
+bai1-dot-product/results/day2: 27 artifact checksums match
+PPTX SHA-256, 6 notes, slide 4/5 speedups from CSV and verified decompression count match

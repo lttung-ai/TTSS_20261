@@ -1,0 +1,14 @@
+{"started_at": "2026-12-18T10:55:34+07:00", "cwd": "build/tv3/day4-smoke-8c6cblwq/bai1/source/bai1-dot-product", "argv": ["cmake", "--build", "build", "--parallel", "4"]}
+[ 37%] Building CXX object CMakeFiles/dotlib.dir/src/lib/random_generator.cpp.o
+[ 37%] Building CXX object CMakeFiles/dotlib.dir/src/lib/reference.cpp.o
+[ 37%] Building CXX object CMakeFiles/dotlib.dir/src/lib/dot_product.cpp.o
+[ 50%] Linking CXX static library libdotlib.a
+[ 50%] Built target dotlib
+[ 75%] Building CXX object CMakeFiles/test_dotprod.dir/tests/test_dotprod.cpp.o
+[ 75%] Building CXX object CMakeFiles/dotprod.dir/src/main.cpp.o
+[ 87%] Linking CXX executable dotprod
+[ 87%] Built target dotprod
+[100%] Linking CXX executable test_dotprod
+[100%] Built target test_dotprod
+
+EXIT_CODE=0 ELAPSED_SECONDS=1.166482

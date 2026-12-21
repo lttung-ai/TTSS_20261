@@ -1,0 +1,36 @@
+{"started_at": "2026-12-20T23:29:26+07:00", "cwd": "build/tv3/day4-smoke-bvrpugtu/bai2/source/bai2-huffman", "argv": ["cmake", "--build", "build", "--parallel", "4"]}
+[ 10%] Building CXX object CMakeFiles/test_offsets.dir/tests/unit_offsets.cpp.o
+[ 10%] Building CXX object CMakeFiles/test_histogram.dir/tests/unit_histogram.cpp.o
+[ 14%] Building CXX object CMakeFiles/huffman.dir/src/main.cpp.o
+[ 14%] Building CXX object CMakeFiles/test_encode.dir/tests/unit_encode.cpp.o
+[ 17%] Building CXX object CMakeFiles/test_histogram.dir/src/par/histogram.cpp.o
+[ 21%] Building CXX object CMakeFiles/test_offsets.dir/src/par/offsets.cpp.o
+[ 25%] Building CXX object CMakeFiles/test_encode.dir/src/par/encode.cpp.o
+[ 28%] Building CXX object CMakeFiles/test_histogram.dir/src/common/canonical.cpp.o
+[ 32%] Building CXX object CMakeFiles/huffman.dir/src/common/format.cpp.o
+[ 35%] Linking CXX executable test_offsets
+[ 39%] Building CXX object CMakeFiles/test_encode.dir/src/par/offsets.cpp.o
+[ 39%] Built target test_offsets
+[ 42%] Building CXX object CMakeFiles/test_decode.dir/tests/unit_decode.cpp.o
+[ 46%] Linking CXX executable test_histogram
+[ 50%] Building CXX object CMakeFiles/huffman.dir/src/common/canonical.cpp.o
+[ 50%] Built target test_histogram
+[ 53%] Building CXX object CMakeFiles/huffman.dir/src/common/decode_table.cpp.o
+[ 57%] Linking CXX executable test_encode
+[ 57%] Built target test_encode
+[ 60%] Building CXX object CMakeFiles/huffman.dir/src/seq/seq_codec.cpp.o
+[ 64%] Building CXX object CMakeFiles/huffman.dir/src/par/histogram.cpp.o
+[ 67%] Building CXX object CMakeFiles/huffman.dir/src/par/offsets.cpp.o
+[ 71%] Building CXX object CMakeFiles/huffman.dir/src/par/encode.cpp.o
+[ 75%] Building CXX object CMakeFiles/test_decode.dir/src/par/decode.cpp.o
+[ 78%] Building CXX object CMakeFiles/huffman.dir/src/par/decode.cpp.o
+[ 82%] Building CXX object CMakeFiles/test_decode.dir/src/common/decode_table.cpp.o
+[ 85%] Building CXX object CMakeFiles/huffman.dir/src/par/par_codec.cpp.o
+[ 89%] Building CXX object CMakeFiles/test_decode.dir/src/par/encode.cpp.o
+[ 92%] Building CXX object CMakeFiles/test_decode.dir/src/par/offsets.cpp.o
+[ 96%] Linking CXX executable huffman
+[100%] Linking CXX executable test_decode
+[100%] Built target test_decode
+[100%] Built target huffman
+
+EXIT_CODE=0 ELAPSED_SECONDS=1.634636

@@ -8,7 +8,7 @@ kết quả, tài liệu, báo cáo, slide) và có `README.md` riêng:
 | **Bài 1** (A1, bài chung) | [`bai1-dot-product/`](bai1-dot-product/) | Tích vô hướng của 2 vector | C++17 + OpenMP |
 | **Bài 2** (A2, đề riêng) | [`bai2-huffman/`](bai2-huffman/) | Chủ đề 11: nén dữ liệu bằng mã Huffman | C++17 + OpenMP |
 
-> Bài 1 đã có bốn biến thể tích vô hướng bắt buộc. Bài 2 đang trong giai đoạn cài đặt.
+> Hai mốc phát hành dùng để đo là `bai1-v1.0` cho tích vô hướng và `v1.0` cho Huffman.
 > Mọi số liệu, biểu đồ, log trong `results/` phải do nhóm **tự chạy thật** bằng script trong kho.
 
 ## Nhóm
@@ -21,37 +21,29 @@ kết quả, tài liệu, báo cáo, slide) và có `README.md` riêng:
 Chi tiết: [CONTRIBUTIONS.md](CONTRIBUTIONS.md) · Khai báo dùng AI: [AI_USAGE.md](AI_USAGE.md) ·
 Nguồn/giấy phép ngoài: [THIRD_PARTY.md](THIRD_PARTY.md) · Quy ước làm việc: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-## TV3 — hồ sơ ngày 1
+## Kết quả và tái lập
 
-[Hướng dẫn, dữ liệu và minh chứng ngày 1](docs/tv3/day1/README.md) có lệnh Docker tái lập riêng.
-Các kiểm chứng dùng đúng tag `bai1-v1.0` và `v0.2`, không dùng phần thân hàm khung trên `main`.
-Phạm vi ngày 1 gồm chuẩn bị dữ liệu, kiểm thử bài 1 và Huffman **tuần tự**, rà soát bộ đo.
-Benchmark, Huffman song song, sanitizer và Q16 để lại ngày 2; Huffman chính thức chờ `v1.0`.
-
-[Hồ sơ ngày 2](docs/tv3/day2/README.md) tiếp nối kiểm thử song song/Q16/sanitizer,
-benchmark thử Huffman và benchmark bài 1 trên tag đóng băng. Chạy bằng
-`bash scripts/tv3/docker.sh day2 all`; kết quả và điều kiện nhận `v1.0` được ghi riêng theo ngày.
-
-[Hồ sơ ngày 3](docs/tv3/day3/README.md) cập nhật theo GitHub/ứng viên mới,
-kiểm thử và chạy thử khảo sát tham số; kèm bản thảo thực nghiệm hai bài.
-Benchmark chính thức Huffman và hình cuối còn chờ tag/review/bàn giao `v1.0`.
+- [Hướng dẫn tái lập](docs/tv3/day4/README.md) có lệnh Docker để build, test, sinh dữ liệu, benchmark và vẽ hình từ checkout sạch.
+- [Tích vô hướng](bai1-dot-product/deliverables/report/04_results.md) và [Huffman](bai2-huffman/deliverables/report/04_results.md) có bảng kết quả chính thức, CSV, biểu đồ và giới hạn phép đo.
+- Xem [dữ liệu và kiểm thử ban đầu](docs/tv3/day1/README.md), [pilot và sanitizer](docs/tv3/day2/README.md), [hồ sơ số liệu Huffman](docs/tv3/day3/AUDIT.md) và [tình trạng bàn giao](docs/tv3/day4/STATUS.md).
 
 ## Bắt đầu nhanh
 ```bash
-git clone <url> && cd <tên-kho>
-pip install -r requirements.txt            
+git clone https://github.com/lttung-ai/TTSS_20261.git
+cd TTSS_20261
+python3 -m pip install -r requirements.txt
 
 # Bài 1
 cd bai1-dot-product
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
-python3 scripts/gen_vectors.py && scripts/run_tests.sh build
+python3 scripts/gen_vectors.py && bash scripts/run_tests.sh build
 
 # Bài 2
 cd ../bai2-huffman
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
-python3 scripts/gen_data.py --samples && scripts/run_tests.sh build
+python3 scripts/gen_data.py --type random --size 256KB --seed 1 --out build/demo/random_256KiB.bin
+bash scripts/run_tests.sh build
 ```
-(Bộ test Bài 2 cần các hàm nén và giải nén đã được cài đặt.)
 
 ## Cấu trúc kho
 ```

@@ -3,13 +3,13 @@
 > Điền dựa trên lịch sử Git và các issue/PR thật. Mỗi người tự viết phần của mình, người khác duyệt.
 > Có thể kiểm tra nhanh bằng: `git shortlog -sne --all` và `git log --author="<tên>" --oneline`.
 
-| Thành viên | Tài khoản GitHub | Số commit (cập nhật cuối kỳ) | Số PR đã review |
+| Thành viên | Tài khoản GitHub | Commit đã công bố, không tính merge | Review ghi nhận trên GitHub |
 |---|---|---|---|
-| TV1 — Lê Thanh Tùng (20227162) | @lttung-ai | 52 (`git shortlog -sne --all`, 20/12/2026) | Duyệt và merge 21 PR của TV2 (#75, #78, #81–#99); để lại nhận xét review trên PR #77, #79, #80 |
-| TV2 — Dương Thế Tùng (20227034) | @TungDT256 | 32 (cùng cách đếm) | 2 review chính thức trên GitHub (PR #74 và #76 của TV3) |
-| TV3 — Trần Thanh Tùng (20227165) | @TrTung208 | 14 (cùng cách đếm) | 0 ghi nhận trên GitHub tại thời điểm cập nhật |
+| TV1 — Lê Thanh Tùng (20227162) | @lttung-ai | 16 | Duyệt và merge 21 PR của TV2 (#75, #78, #81–#99), có nhận xét trên PR #77, #79, #80 |
+| TV2 — Dương Thế Tùng (20227034) | @TungDT256 | 34 | Hai lượt review chính thức đã nộp trên PR #74 và #76 |
+| TV3 — Trần Thanh Tùng (20227165) | @TrTung208 | 25 | Chưa thấy lượt review chính thức qua truy vấn `reviewed-by:TrTung208` |
 
-> Số commit lấy từ tất cả nhánh, gộp hai danh tính của TV1 (`Thanh Tùng` 46 và `lttung-ai` 6). Số PR review chỉ tính các review/nhận xét thấy được qua GitHub.
+> Mốc đối chiếu 20/12/2026 tại `main` `ec8870a` và nhánh ngày 4 `536f663`. Đếm commit duy nhất từ các nhánh `origin` đã tải bằng `git shortlog -sne --no-merges --remotes=origin`, gộp hai tên tác giả của TV1 dùng cùng email. Hai commit có tác giả Git là Claude được ghi riêng trong PR #107. TV1 và TV2 xác nhận phần của mình khi chốt hồ sơ.
 
 ## Phân công theo phần
 | Phần | TV1 | TV2 | TV3 |
@@ -32,11 +32,15 @@
 ## TV3 — Trần Thanh Tùng
 - Bài 1 (tích vô hướng): dữ liệu mẫu tái lập, kiểm thử song song, benchmark bài 1 và hồ sơ môi trường (PR #73, #74, #76; chưa merge tại thời điểm cập nhật).
 - Vai trò: kiểm thử, benchmark, biểu đồ, README, AI_USAGE
-- Nội dung đã làm (kèm commit/PR/issue): chuẩn bị dữ liệu và công cụ kiểm chứng ngày 1 (PR #73); kiểm thử song song, điều phối benchmark và pilot Huffman ngày 2 (PR #74); benchmark và khảo sát Huffman `v1.0` ngày 3 (PR #76); slide có số liệu `v1.0` và hướng dẫn tái lập (PR #77); tái hiện lỗi Q13 (commit `4f4daf4`).
-- Minh chứng ngày 1: mẫu tích vô hướng được sinh lại và đối chiếu với `math.fsum`. Bộ dữ liệu Huffman có manifest cho 12 tệp sinh và nguồn công khai. Xem [hồ sơ ngày 1](docs/tv3/day1/README.md).
-- Minh chứng ngày 2 gồm kiểm thử Huffman song song, Q16, log sanitizer, pilot Huffman và benchmark tích vô hướng trên tag đóng băng. [Hồ sơ ngày 2](docs/tv3/day2/README.md)
-- Ngày 3, TV3 kiểm log bàn giao theo đúng SHA phát hành, chạy ma trận chính và khảo sát Huffman trên `v1.0`, sau đó xuất bảng và biểu đồ. [Hồ sơ nghiệm thu thực nghiệm](docs/tv3/day3/AUDIT.md)
-- Khi bảo vệ, TV3 giải thích các script sinh dữ liệu, kiểm thử, benchmark và vẽ biểu đồ, tiêu chí dung sai và kiểm đúng, cách tính thống kê, chọn tag và giới hạn của môi trường Docker.
+- Nội dung ngày 1: công cụ `scripts/tv3/`, 12 tệp Huffman lớn có seed/manifest, bốn mẫu nhỏ, dữ liệu công khai có nguồn và SHA-256; kiểm thử Huffman seq trên `v0.2`; audit công cụ đo và khai báo AI. Minh chứng: [hồ sơ ngày 1](docs/tv3/day1/README.md).
+- Truy vết: nhánh `codex/tv3-day1`, [PR #73](https://github.com/lttung-ai/TTSS_20261/pull/73). Commit công cụ và minh chứng có trong [trạng thái ngày 1](docs/tv3/day1/STATUS.md).
+- Ngày 2: kiểm thử Huffman par, Q16, sanitizer, benchmark thử và benchmark Bài 1 trên tag đóng băng. [PR #74](https://github.com/lttung-ai/TTSS_20261/pull/74) · [Hồ sơ ngày 2](docs/tv3/day2/README.md)
+- Ngày 3: kiểm ứng viên và chạy thử khảo sát `v0.2`, chuẩn bị quy trình đo và thực nghiệm hai bài. Ngày 18/12, tái hiện hai lỗi seq Q13 của ứng viên, giữ log 215 PASS/2 FAIL, bổ sung bước kiểm đúng và đối chiếu 52 ô số T2-12. [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) · [Hồ sơ ngày 18/12](docs/tv3/day3/updates/2026-12-18/README.md)
+- Chuẩn bị ngày 4: bản thảo 6 slide, hướng dẫn tái lập từ checkout sạch, minh chứng benchmark nhỏ hai bài và kịch bản hỏi đáp. TV1/TV2 còn xác nhận phần khai báo và đóng góp của mình. [Hồ sơ ngày 4](docs/tv3/day4/README.md)
+- Kiểm tái lập trên `bai1-v1.0` và Huffman `v1.0` từ clone sạch. Cập nhật slide kiểm thử theo tag phát hành và sửa luồng kiểm log, checkpoint theo góp ý của TV2. [PR #74](https://github.com/lttung-ai/TTSS_20261/pull/74) · [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) · [PR #77](https://github.com/lttung-ai/TTSS_20261/pull/77)
+- Ngày 20/12: xác minh H09 của TV2 và đo Huffman `v1.0` trên Mac/Docker. Tổng hợp 720 lượt benchmark, 320 lượt khảo sát, 20 lượt đo riêng histogram, 35 biểu đồ và cập nhật báo cáo cùng slide. [Minh chứng ngày 3](docs/tv3/day3/AUDIT.md) · [Slide để review](https://github.com/lttung-ai/TTSS_20261/pull/77)
+- Tổng duyệt TV3: chuẩn bị lời dẫn 6 phút, hỏi đáp chéo, chạy thử block cuối, `BAACA` và kiểm offset Q16 trên đúng hai tag. [Kịch bản và log](docs/tv3/day4/REHEARSAL.md)
+- Phần chịu trách nhiệm giải thích khi bảo vệ: nguồn dữ liệu/seed, SHA-256, kiểm đúng và dung sai bài 1, timer theo pha, thống kê median/IQR/độ lệch chuẩn, quy trình chọn tag và giới hạn môi trường Docker. Việc đã hiểu toàn bộ mã cần được kiểm qua hỏi đáp chéo, chưa tự xác nhận.
 
 ## Phần làm chung
-- Họp/tổng duyệt/hỏi đáp chéo (ngày, nội dung): tài liệu tổng duyệt T2-15 của TV2 ở `bai2-huffman/deliverables/T2-15_tong_duyet.md` (PR #98, #106); ngày họp thực tế: [nhóm tự điền]
+- Tổng duyệt và hỏi đáp chéo dùng [kịch bản hai lượt của TV3](docs/tv3/day4/REHEARSAL.md) và tài liệu T2-15 của TV2 (PR #98, #106). Nhóm sẽ ghi ngày, người dự và kết quả từng lượt vào biên bản sau buổi tập.

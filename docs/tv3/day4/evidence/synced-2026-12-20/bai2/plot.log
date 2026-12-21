@@ -1,0 +1,10 @@
+{"started_at": "2026-12-20T23:29:30+07:00", "cwd": "build/tv3/day4-smoke-bvrpugtu/bai2/source/bai2-huffman", "argv": ["/usr/bin/python3", "/work/bai2-huffman/scripts/plot.py", "--summary", "/work/build/tv3/day4-smoke-bvrpugtu/bai2/summary.csv", "--out", "/work/build/tv3/day4-smoke-bvrpugtu/bai2/figures"]}
+/work/build/tv3/day4-smoke-bvrpugtu/bai2/figures/speedup_random_compress.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai2/figures/efficiency_random_compress.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai2/figures/throughput_random_compress.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai2/figures/speedup_random_decompress.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai2/figures/efficiency_random_decompress.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai2/figures/throughput_random_decompress.png
+/work/build/tv3/day4-smoke-bvrpugtu/bai2/figures/compression_ratio.png
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.636189

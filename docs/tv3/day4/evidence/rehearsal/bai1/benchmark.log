@@ -1,0 +1,12 @@
+{"started_at": "2026-12-20T17:11:08+07:00", "cwd": "build/tv3/day4-smoke-0cqhp087/bai1/source/bai1-dot-product", "argv": ["/usr/bin/python3", "scripts/run_bench.py", "--sizes", "1000000", "--blocks", "4096", "--threads", "1,2", "--reps", "5", "--require-tag", "bai1-v1.0", "--out", "/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai1/raw.csv", "--summary", "/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai1/summary.csv", "--env", "/work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai1/env.json"]}
+Cảnh báo: đề yêu cầu >= 3 kích thước dữ liệu (đang dùng 1).
+[5/35] seq n=1000000 threads=1 block=0
+[10/35] omp n=1000000 threads=1 block=0
+[15/35] omp n=1000000 threads=2 block=0
+[20/35] simd n=1000000 threads=1 block=0
+[25/35] simd n=1000000 threads=2 block=0
+[30/35] block_simd n=1000000 threads=1 block=4096
+[35/35] block_simd n=1000000 threads=2 block=4096
+Đã ghi /work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai1/raw.csv, /work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai1/summary.csv, /work/build/tv3/day4/rehearsal-check-f1f2f41/build/tv3/day4-smoke-0cqhp087/bai1/env.json
+
+EXIT_CODE=0 ELAPSED_SECONDS=2.695910
