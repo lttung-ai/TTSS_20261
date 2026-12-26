@@ -13,7 +13,7 @@
 - Người sử dụng: TV1 (Lê Thanh Tùng)
 - Công cụ/mô hình: Claude (Anthropic), giao diện claude.ai
 - Mục đích: Rà soát bản kế hoạch (Progress_Tracker) so với đề; sửa lịch và bổ sung task/test/bàn giao
-- Prompt hoặc tóm tắt prompt: Đưa file đề và file Progress_Tracker, yêu cầu bỏ qua bài tích vô hướng, tập trung chủ đề 11 và kiểm tra kế hoạch có phù hợp không; sau đó yêu cầu sửa file kế hoạch
+- Prompt hoặc tóm tắt prompt: Đưa file đề và file Progress_Tracker, kiểm tra kế hoạch có phù hợp không; sau đó yêu cầu sửa file kế hoạch
 - Kết quả: Danh sách vấn đề (benchmark chạy trước khi đóng băng mã, task test song song trước khi có giải nén, thiếu offset 64-bit và giới hạn độ dài mã, AI_USAGE dồn cuối kỳ, lệch tải tuần 3) và file Progress_Tracker_Huffman_Nhom_3TV_v2.xlsx
 - Phần đã sử dụng: lịch mới và các mục bổ sung: ba ca kiểm thử Q16–Q18 (`bai2-huffman/tests/README.md`), các task T1-17, T2-16, T3-17…T3-20 trong danh sách issue; bản kế hoạch được lưu thành `Progress_Tracker_Huffman_Nhom_3TV_v3.xlsx`
 - Chỉnh sửa của nhóm: file kế hoạch được tiếp tục chỉnh thành bản v3 sau bản v2 do AI sửa; lịch và nhiệm vụ cuối cùng nằm trong v3 và trong danh sách issue GitHub
@@ -25,7 +25,7 @@
 - Người sử dụng: TV1 (Lê Thanh Tùng)
 - Công cụ/mô hình: Claude (Anthropic), giao diện claude.ai
 - Mục đích: Dựng khung kho GitHub: README, tài liệu mẫu (định dạng file nén, PCAM nháp), CMake, mã khung C++ (chưa có thuật toán), script sinh dữ liệu / chạy test / benchmark / vẽ biểu đồ, script tạo issue-milestone-label
-- Prompt hoặc tóm tắt prompt: Yêu cầu prompt hướng dẫn tạo kho GitHub đủ các mục theo đề, sau đó yêu cầu viết luôn các tệp
+- Prompt hoặc tóm tắt prompt: Yêu cầu prompt hướng dẫn tạo kho GitHub đủ các mục theo đề
 - Kết quả: Toàn bộ cây thư mục và tệp khung trong kho này
 - Phần đã sử dụng: toàn bộ khung 87 tệp trong commit `f4adf95`. Đến `v1.0`, cả 87 tệp vẫn còn trên `main`, trong đó 42 tệp đã được sửa lại và 37 tệp mới được thêm vào; không có tệp khung nào bị bỏ
 - Chỉnh sửa của nhóm: các hàm lõi còn là `TODO` được nhóm viết thật (mã chuẩn tắc, nén và giải nén tuần tự, bảng tra, song song OpenMP, định dạng file nén có CRC-32); tài liệu mẫu (PCAM, đặc tả định dạng) được chốt lại; README, script và bộ test được sửa theo thực tế
@@ -37,7 +37,7 @@
 - Người sử dụng: TV1 (Lê Thanh Tùng)
 - Công cụ/mô hình: Claude (Anthropic), giao diện claude.ai (có kết nối Google Drive)
 - Mục đích: Mở rộng khung kho thành 2 phần (bài 1 tích vô hướng + bài 2 Huffman): mã khung C++, test, script, tài liệu, danh sách issue bài 1
-- Prompt hoặc tóm tắt prompt: Yêu cầu bộ khung kho gồm phần 1 (tích vô hướng 2 vector, tài liệu trong thư mục TTSS_20261 trên Drive) và phần 2 (chủ đề 11), phần 1 dù đã có mã vẫn phải có khung như phần 2
+- Prompt hoặc tóm tắt prompt: Yêu cầu bộ khung kho gồm phần 1 (tích vô hướng 2 vector) và phần 2 (chủ đề 11)
 - Kết quả: Thư mục `bai1-dot-product/` (CMake, CLI `dotprod`, thư viện sinh vector tất định và đáp án tham chiếu, test đơn vị, gen_vectors/run_tests/run_bench/plot, docs), cập nhật README gốc, CONTRIBUTING, setup_github
 - Lưu ý về dữ liệu đưa cho AI: AI đã ĐỌC tệp `test_dot_product.cpp` (mã của nhóm) từ Drive để lấy tên hàm/cách đo; không có dữ liệu cá nhân hay khóa truy cập. [nhóm xác nhận lại]
 - Phần đã sử dụng: thư mục `bai1-dot-product/` dạng khung (CMake, CLI `dotprod`, bộ sinh vector tất định, đáp án tham chiếu, test đơn vị, script, docs), README gốc, `CONTRIBUTING.md`, `scripts/setup_github.py`
