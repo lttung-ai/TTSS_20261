@@ -1,13 +1,60 @@
 # T2-15 – Hỏi đáp chéo và biên bản tổng duyệt của TV2
 
-TV2 đã chạy thử kỹ thuật ngày 13/12/2026. Hai buổi hỏi đáp chéo của nhóm và phần xác nhận của TV1 đang chờ thực hiện. Khi tổng duyệt, mở mã theo các khối dưới đây, chỉ từng biến mà các luồng chia sẻ hoặc giữ riêng, xác định ranh giới đọc/ghi và giải thích kết quả trên một đầu vào cụ thể. [T2-15](https://github.com/lttung-ai/TTSS_20261/issues/45) · [T1-16](https://github.com/lttung-ai/TTSS_20261/issues/29) · [Quy định hỏi đáp chéo](../../CONTRIBUTING.md#5-hỏi-đáp-chéo)
+Bản dùng cho hai buổi hỏi đáp chéo bên dưới đã được chạy thử kỹ thuật ngày 20/12/2026. Nhóm chưa tổ chức hai buổi tổng duyệt. TV1 điều phối, từng thành viên giải thích phần mình làm và trả lời câu hỏi chéo của hai bài. Khi trình bày, mở đúng mã nguồn theo tag, chỉ ra biến dùng chung, biến cục bộ, ranh giới đọc/ghi và dự đoán đầu ra trước khi chạy ví dụ. [T2-15](https://github.com/lttung-ai/TTSS_20261/issues/45) · [T1-16](https://github.com/lttung-ai/TTSS_20261/issues/29) · [Quy định hỏi đáp chéo](../../CONTRIBUTING.md#5-hỏi-đáp-chéo)
 
 | Bài | Phiên bản dùng khi hỏi đáp |
 |---|---|
 | Bài 1 – Tích vô hướng | `bai1-v1.0` tại `6cf2ac06bf2a8df48480d7023b6f5d71342d6d43`. [Mã nguồn Bài 1](https://github.com/lttung-ai/TTSS_20261/tree/bai1-v1.0/bai1-dot-product) |
-| Bài 2 – Huffman | `v0.2` tại `e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad`. [Mã nguồn Bài 2](https://github.com/lttung-ai/TTSS_20261/tree/v0.2/bai2-huffman) |
+| Bài 2 – Huffman | `v1.0` tại `9c67da455f6444b19fccb49beb664cb3b803e25d`. [Mã nguồn Bài 2](https://github.com/lttung-ai/TTSS_20261/tree/v1.0/bai2-huffman) |
+
+## Kịch bản hai buổi tổng duyệt
+
+Mỗi buổi dự kiến khoảng 20 phút cho phần của TV2. TV1 xác nhận lịch và ghi nhận các câu hỏi thực tế sau buổi họp.
+
+| Buổi | Phần TV2 trình bày | Câu hỏi gợi ý để đối chiếu với mã |
+|---|---|---|
+| 1 — Chia việc và biên chunk | Chạy Bài 1 với 13 phần tử, block 5 và 8 luồng yêu cầu. Bài 2 tính tay ví dụ `BAACA` với chunk 2 byte, rồi đối chiếu file thực. | Bài 1 có ba block dài 5, 5, 3. Luồng gộp tổng ở đâu? Bài 2 dùng offset 0, 8, 16 bit. Vì sao mỗi chunk ghi vùng byte riêng và mã cuối chunk đọc tối đa tới đâu? |
+| 2 — Lỗi, sai số và hiệu năng | Giải thích sai số chấm động và ngưỡng `--verify`. Mở hai kết quả Q13 trên `v1.0`, trình bày việc giữ đầu ra có sẵn, rồi đọc các cột thời gian của bản phân tích pilot. | Vì sao thay thứ tự cộng có thể đổi kết quả Bài 1? Hai lỗi Q13 được chặn ở phép kiểm nào? Khi nào dùng `T_seq/T_par(p)`, khi nào dùng `T_par(1)/T_par(p)`, và I/O ảnh hưởng thế nào đến hiệu suất? |
+
+[Mã tích vô hướng tại bai1-v1.0](https://github.com/lttung-ai/TTSS_20261/blob/bai1-v1.0/bai1-dot-product/src/lib/dot_product.cpp) · [Bộ giải mã theo chunk tại v1.0](https://github.com/lttung-ai/TTSS_20261/blob/v1.0/bai2-huffman/src/par/decode.cpp) · [Bản sửa Q13](https://github.com/lttung-ai/TTSS_20261/pull/103) · [Phân tích pilot T2-12](report/04a_t2_12_speedup.md)
+
+### Chạy ví dụ trong buổi họp
+
+Dùng Bash và bản build Release của từng tag. Ở thư mục `bai1-dot-product/` thuộc `bai1-v1.0`, chạy ví dụ block cuối.
+
+```bash
+OMP_DYNAMIC=FALSE OMP_SCHEDULE=dynamic,1 build/dotprod   --variant block_simd --n 13 --threads 8 --block 5 --seed 2026 --warmup 0 --verify
+```
+
+Trên bản chạy thử, CLI in `verify=PASS`. Khi thuyết trình, chỉ ba block `[0,5)`, `[5,10)`, `[10,13)`, vòng SIMD trong mỗi block và phép reduction gộp kết quả.
+
+Ở thư mục `bai2-huffman/` thuộc `v1.0`, đối chiếu ví dụ `BAACA`.
+
+```bash
+mkdir -p build/rehearsal-v1.0
+printf BAACA > build/rehearsal-v1.0/input.bin
+build/huffman compress --mode seq --chunk 2   --in build/rehearsal-v1.0/input.bin --out build/rehearsal-v1.0/seq.huf
+build/huffman compress --mode par --threads 4 --schedule dynamic --chunk 2   --in build/rehearsal-v1.0/input.bin --out build/rehearsal-v1.0/par.huf
+cmp build/rehearsal-v1.0/seq.huf build/rehearsal-v1.0/par.huf
+build/huffman decompress --mode par --threads 4 --schedule static   --in build/rehearsal-v1.0/par.huf --out build/rehearsal-v1.0/output.bin
+cmp build/rehearsal-v1.0/input.bin build/rehearsal-v1.0/output.bin
+od -An -t x1 -j 321 build/rehearsal-v1.0/par.huf
+```
+
+Hai lệnh `cmp` trả mã 0. Byte payload là `80 60 00` sau header 321 byte, với 7 bit hữu ích. Để trình bày hai ca Q13 đã sửa, chạy `bash scripts/run_tests.sh build` và tìm `nonzero_tail_padding` cùng `empty_with_payload` trong log. Kết quả mong đợi là mã lỗi `1` và giữ nguyên tệp đầu ra có sẵn ở cả ba chế độ. [Cách đọc Q13](../tests/README.md#hồi-quy-q13-cho-t2-10)
+
+### Kết quả chạy thử ngày 20/12/2026
+
+| Bài | Kết quả kiểm chứng trên Windows, MinGW GCC 14.2 và OpenMP 4.5 |
+|---|---|
+| Tích vô hướng tại `bai1-v1.0` | 1.241 kiểm thử đơn vị và 64/64 ca CLI mẫu đạt. Ví dụ 13 phần tử chạy với `dynamic,1` đạt `verify=PASS`. |
+| Huffman tại `v1.0` | 4/4 CTest và 56/56 lượt nén–giải nén đạt (7 đầu vào × 2 lịch × 4 mức luồng yêu cầu). File nén khớp từng byte với `seq`. SHA-256 của dữ liệu giải nén khớp bản gốc. Hai ca Q13 đã sửa đều trả mã 1 và giữ nguyên đầu ra ở `seq`, `par static` và `par dynamic`, đạt 6/6 lượt. |
+
+Số liệu hiệu năng dùng để luyện hỏi đáp hiện lấy từ pilot. H09 chứa kết quả kiểm thử phát hành trên đúng tag. [Bàn giao T2-10](https://github.com/lttung-ai/TTSS_20261/pull/105) · [Benchmark chính thức T3-10](https://github.com/lttung-ai/TTSS_20261/issues/56)
 
 ## Bài 2 – Huffman song song
+
+Phần hỏi đáp và lượt chạy bên dưới ghi lại quá trình chuẩn bị trên `v0.2` và ứng viên trước phát hành. Dùng kịch bản `v1.0` ở trên khi tổng duyệt.
 
 ### Đếm tần suất và dựng mã
 

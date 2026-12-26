@@ -166,6 +166,24 @@
 - Kiểm chứng: Dựng lại `bai1-v1.0` và ứng viên Huffman `fee1c9e`. Bài 1 đạt 1.241 kiểm thử đơn vị và 64/64 ca CLI. Bài 2 đạt 7/7 CTest, 56/56 ca đối chiếu nén–giải nén và 15/15 lượt theo năm dạng Q13. Tái lập hai ca bổ sung mà `seq` chấp nhận còn `par` từ chối.
 - Tham chiếu: [Issue #45](https://github.com/lttung-ai/TTSS_20261/issues/45) · [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75).
 
+### T2-15 — Chạy thử tổng duyệt trên hai tag phát hành
+
+- Thời gian: 20/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ: Chuẩn bị kịch bản và chạy thử hai bài trước khi nhóm tổ chức tổng duyệt.
+- Phần đã sử dụng: Cập nhật [tài liệu T2-15](bai2-huffman/deliverables/T2-15_tong_duyet.md) theo `bai1-v1.0` và Huffman `v1.0`. Ghi lệnh trình bày và kết quả chạy thử. Biên bản hai buổi chờ kết quả thực tế và xác nhận TV1.
+- Kiểm chứng: Bài 1 đạt 1.241 kiểm thử đơn vị, 64/64 ca CLI mẫu và ví dụ block cuối. Huffman đạt 4/4 CTest, 56/56 lượt nén–giải nén và 6/6 lượt cho hai ca Q13 đã sửa. Đối chiếu SHA của hai gói nguồn với tag phát hành.
+- Tham chiếu: [T2-15](https://github.com/lttung-ai/TTSS_20261/issues/45) · [T1-16](https://github.com/lttung-ai/TTSS_20261/issues/29) · [Bản sửa Q13](https://github.com/lttung-ai/TTSS_20261/pull/103).
+
+### T2-15 — Đồng bộ PR tổng duyệt với main
+
+- Thời gian: 20/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ: Xử lý xung đột `AI_USAGE.md` để TV1 có thể duyệt PR chuẩn bị tổng duyệt T2-15.
+- Phần đã sử dụng: Hợp nhất nhật ký chạy thử T2-15 với các mục trên `main`.
+- Kiểm chứng: Đối chiếu nội dung nhật ký với `main`, xác nhận [tài liệu tổng duyệt](bai2-huffman/deliverables/T2-15_tong_duyet.md) giữ nguyên và kiểm tra diff sau hợp nhất.
+- Tham chiếu: [PR #106](https://github.com/lttung-ai/TTSS_20261/pull/106) · [Issue #45](https://github.com/lttung-ai/TTSS_20261/issues/45).
+
 ### T2-16
 
 - Thời gian: 17/12/2026
