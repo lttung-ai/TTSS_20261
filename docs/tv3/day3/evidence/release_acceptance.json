@@ -1,0 +1,32 @@
+{
+  "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+  "reviewed_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+  "pr_number": 104,
+  "review": {
+    "state": "RELEASE_MERGED",
+    "commit_id": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+    "html_url": "https://github.com/lttung-ai/TTSS_20261/pull/104"
+  },
+  "code_identical_to_reviewed": true,
+  "h09_url": "https://github.com/lttung-ai/TTSS_20261/blob/v1.0/bai2-huffman/docs/06_handoff_h09.md",
+  "logs": {
+    "release": {
+      "path": "bai2-huffman/logs/t2_10_v1_0_release.log",
+      "tested_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+      "status": "PASS",
+      "sha256": "23ee673187dcbc9cb17d53238f06e030c6417e8432108d21a7d37953bb8a6abd"
+    },
+    "asan": {
+      "path": "bai2-huffman/logs/t2_10_v1_0_asan.log",
+      "tested_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+      "status": "PASS",
+      "sha256": "240b21799b3a8a09a14560cee0dba20600e682006c44b64dd30540d6b01c8ff9"
+    },
+    "tsan": {
+      "path": "bai2-huffman/logs/t2_10_v1_0_tsan.log",
+      "tested_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+      "status": "PASS",
+      "sha256": "e3ae9081d328851202789dd9b995ba4746c4f46aafa75483af7a1ab784cde8c9"
+    }
+  }
+}

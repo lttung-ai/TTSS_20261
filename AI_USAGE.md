@@ -112,6 +112,24 @@
 - Kiểm chứng: Checkout sạch của commit `5ffc4fc` đạt 7/7 CTest, 213/213 ca CLI Release có Q16 và 37/37 ca tuần tự. TSan + Archer và ASan + UBSan đều đạt 7/7 CTest, 211/211 ca CLI và 0 chẩn đoán runtime. Đối chiếu SHA-256 file nén 600 MiB với minh chứng Q16 của TV3 trên `v0.2`. Chạy thử kiểm thống kê, `env.json` và điều kiện tag của benchmark. [H09](https://github.com/lttung-ai/TTSS_20261/blob/fee1c9efc78d61fcb93ee93c0076a427df9af509/bai2-huffman/docs/06_handoff_h09.md).
 - Tham chiếu: [Commit ứng viên](https://github.com/lttung-ai/TTSS_20261/commit/5ffc4fcadfbae572726493fce01d1e84f964bffe) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Nhật ký gốc và commit fee1c9e](https://github.com/lttung-ai/TTSS_20261/commit/fee1c9efc78d61fcb93ee93c0076a427df9af509).
 
+### T2-10 — Kiểm thử và bàn giao Huffman v1.0
+
+- Thời gian: 20/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ: TV2 chạy kiểm thử trên đúng tag `v1.0` và hoàn thiện H09 cho TV3.
+- Phần đã sử dụng: Dùng lại quy trình build và kiểm thử hiện có. Bổ sung ba log kết quả, SHA-256 của log và hồ sơ bàn giao tương thích công cụ benchmark ngày 3 của TV3. [H09](bai2-huffman/docs/06_handoff_h09.md).
+- Kiểm chứng: Release đạt 4/4 CTest và 219/219 CLI có hai lượt Q16. TSan + Archer và ASan + UBSan đều đạt 4/4 CTest và 217/217 CLI, mỗi lượt có đủ 21 ca Q13 và 0 chẩn đoán runtime. Đối chiếu SHA của tag với PR #104, kiểm lại nội dung và SHA-256 của log bằng điều kiện bàn giao của TV3.
+- Tham chiếu: [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [TV1 gộp H09 cho bản phát hành](https://github.com/lttung-ai/TTSS_20261/pull/104).
+
+### T2-10 — Xác nhận TV3 đã nhận bàn giao H09
+
+- Thời gian: 20/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Nhiệm vụ: Đồng bộ PR #105 với `main`, ghi nhận TV3 đã nhận H09 và hoàn thiện hồ sơ để TV1 duyệt.
+- Phần đã sử dụng: Cập nhật [H09](bai2-huffman/docs/06_handoff_h09.md) từ xác nhận của TV3. Hợp nhất nhật ký kiểm thử của TV2 với các mục trên `main`.
+- Kiểm chứng: Đối chiếu manifest của TV3 với manifest PR #105 và xác minh SHA-256 của cả ba log. Hồ sơ benchmark chính thức ghi `PASS` trên cùng SHA phát hành và có 12 tệp.
+- Tham chiếu: [PR #105](https://github.com/lttung-ai/TTSS_20261/pull/105) · [Xác nhận bàn giao ở PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40).
+
 ### Review PR #76 — Ứng viên và quy trình benchmark của TV3
 
 - Thời gian: 18/12/2026 (UTC+7)
