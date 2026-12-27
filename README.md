@@ -1,4 +1,4 @@
-# Đồ án nhóm — Lập trình tính toán song song (2026-1)
+# Đồ án nhóm — Tính toán song song (2026-1)
 
 Kho này gồm **hai phần**, mỗi phần tự đủ (mã tuần tự và song song, test, script chạy thí nghiệm, dữ liệu mẫu,
 kết quả, tài liệu, báo cáo, slide) và có `README.md` riêng:
