@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-16T16:02:25+07:00",
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+  "architecture": "aarch64",
+  "cpu_affinity_at_start": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "benchmark_threads": [
+    1,
+    2,
+    4,
+    8,
+    11
+  ],
+  "machine_selection": "User confirmed Mac M3 Pro / Docker from day 1 for both exercises",
+  "memory": {
+    "MemTotal": "8124320 kB",
+    "MemAvailable": "6826028 kB",
+    "SwapTotal": "1048572 kB"
+  },
+  "compiler": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "cmake": "cmake version 3.25.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+  "omp": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_PROC_BIND": "close",
+    "OMP_PLACES": "cores",
+    "OMP_THREAD_LIMIT": null
+  },
+  "tags": [
+    "bai1-v1.0",
+    "v0.1",
+    "v0.2"
+  ],
+  "limitations": [
+    "11 vCPU in Docker VM; host has heterogeneous cores. VM topology is not a claim about equal physical cores.",
+    "Warm filesystem cache; no privileged cache eviction. No other TV3 job runs concurrently."
+  ]
+}

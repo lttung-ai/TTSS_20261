@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-16T16:17:38+07:00",
+  "status": "PASS",
+  "purpose": "POST_HOC_DIAGNOSTIC",
+  "rule": "Recheck best observed non-seq configuration and seq where initial IQR/median >20%; same warmup=1, 15 processes.",
+  "original_samples_preserved": true,
+  "runs": [
+    {
+      "n": 1000000,
+      "selected_variant": "simd",
+      "threads": "4",
+      "original_iqr_over_median": 0.5074239449121768,
+      "directory": "bai1-dot-product/results/day2/stability_recheck/1000000",
+      "raw_rows": 30,
+      "summary_rows": 2,
+      "reps": 15,
+      "recomputed": [
+        {
+          "key": [
+            "seq",
+            "1000000",
+            "1",
+            "0"
+          ],
+          "median": 0.001075792,
+          "sample_count": 15,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "1000000",
+            "4",
+            "0"
+          ],
+          "median": 0.000144625,
+          "sample_count": 15,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics"
+    },
+    {
+      "n": 10000000,
+      "selected_variant": "simd",
+      "threads": "4",
+      "original_iqr_over_median": 0.4020842593332801,
+      "directory": "bai1-dot-product/results/day2/stability_recheck/10000000",
+      "raw_rows": 30,
+      "summary_rows": 2,
+      "reps": 15,
+      "recomputed": [
+        {
+          "key": [
+            "seq",
+            "10000000",
+            "1",
+            "0"
+          ],
+          "median": 0.010275125,
+          "sample_count": 15,
+          "status": "PASS"
+        },
+        {
+          "key": [
+            "simd",
+            "10000000",
+            "4",
+            "0"
+          ],
+          "median": 0.001468333,
+          "sample_count": 15,
+          "status": "PASS"
+        }
+      ],
+      "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics"
+    }
+  ]
+}

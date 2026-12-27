@@ -34,7 +34,8 @@
 - Vai trò: kiểm thử, benchmark, biểu đồ, README, AI_USAGE
 - Nội dung đã làm (kèm commit/PR/issue): chuẩn bị dữ liệu và công cụ kiểm chứng ngày 1 (PR #73); kiểm thử song song, điều phối benchmark và pilot Huffman ngày 2 (PR #74); benchmark và khảo sát Huffman `v1.0` ngày 3 (PR #76); slide có số liệu `v1.0` và hướng dẫn tái lập (PR #77); tái hiện lỗi Q13 (commit `4f4daf4`).
 - Minh chứng ngày 1: mẫu tích vô hướng được sinh lại và đối chiếu với `math.fsum`. Bộ dữ liệu Huffman có manifest cho 12 tệp sinh và nguồn công khai. Xem [hồ sơ ngày 1](docs/tv3/day1/README.md).
-- Phần mã/tài liệu chịu trách nhiệm giải thích khi bảo vệ: `scripts/gen_data.py`, `scripts/run_tests.sh`, `scripts/run_bench.py`, `scripts/plot.py`, `tests/README.md`, README tái lập.
+- Minh chứng ngày 2 gồm kiểm thử Huffman song song, Q16, log sanitizer, pilot Huffman và benchmark tích vô hướng trên tag đóng băng. [Hồ sơ ngày 2](docs/tv3/day2/README.md)
+- Khi bảo vệ, TV3 giải thích các script sinh dữ liệu, kiểm thử, benchmark và vẽ biểu đồ, tiêu chí dung sai và kiểm đúng, cách tính thống kê, chọn tag và giới hạn của môi trường Docker.
 
 ## Phần làm chung
 - Họp/tổng duyệt/hỏi đáp chéo (ngày, nội dung): tài liệu tổng duyệt T2-15 của TV2 ở `bai2-huffman/deliverables/T2-15_tong_duyet.md` (PR #98, #106); ngày họp thực tế: [nhóm tự điền]
