@@ -64,7 +64,7 @@ Minh chứng kiểm thử ban đầu của TV3 trên Mac/Docker nằm trong [h�
 
 ## Máy đo bổ sung của TV1 (máy ảo 2 vCPU)
 
-Số liệu hiệu năng trong báo cáo LaTeX và slide của TV1 được đo trên một máy ảo khác với máy cố định ở trên, trên đúng tag đóng băng. Giữ riêng để không lẫn với máy cố định.
+Báo cáo LaTeX và slide của TV1 lấy số liệu trên máy cố định ở trên làm kết quả chính (Máy A). Máy ảo dưới đây là máy đo bổ sung (Máy B), đo trên đúng tag đóng băng. Số liệu của hai máy được trình bày riêng, không gộp chung.
 
 | Mục | Giá trị |
 |---|---|
