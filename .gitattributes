@@ -3,3 +3,4 @@
 *.py text eol=lf
 *.cpp text eol=lf
 *.md text eol=lf
+bai2-huffman/logs/t2_10_v1_0_*.log text eol=lf
