@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-17T14:07:23+07:00",
+  "identity": {
+    "kind": "REHEARSAL_V0_2_NOT_OFFICIAL",
+    "source_sha": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+    "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+    "threads": [
+      11
+    ],
+    "chunk": 1048576,
+    "schedule": "dynamic",
+    "reps": 5,
+    "required_tag": "v0.2"
+  },
+  "raw_rows": 20,
+  "summary_rows": 4,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "seq",
+        "1",
+        "1048576",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.269125542,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "seq",
+        "1",
+        "1048576",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.560278042,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "par",
+        "11",
+        "1048576",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.095126709,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "par",
+        "11",
+        "1048576",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.102717875,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "e29ac753e71cc133ffc4a058f14aa56459a5a47c5b8a448bf7231d752198c238",
+    "summary.csv": "2d645fbeacba1ec9aaa7eb76ab9b3985956bdaab58f42a226c77330f1fad62be",
+    "env.json": "8f4bcd5709d5e11cc7fa7749eb5bb0fdae173f75407b25c9e85883528b368f49"
+  }
+}

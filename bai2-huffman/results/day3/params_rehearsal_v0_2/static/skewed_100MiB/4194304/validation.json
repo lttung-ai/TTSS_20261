@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-17T14:08:03+07:00",
+  "identity": {
+    "kind": "REHEARSAL_V0_2_NOT_OFFICIAL",
+    "source_sha": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+    "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+    "threads": [
+      11
+    ],
+    "chunk": 4194304,
+    "schedule": "static",
+    "reps": 5,
+    "required_tag": "v0.2"
+  },
+  "raw_rows": 20,
+  "summary_rows": 4,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "seq",
+        "1",
+        "4194304",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 0.448249542,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "seq",
+        "1",
+        "4194304",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.873583,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "par",
+        "11",
+        "4194304",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 0.113735042,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "par",
+        "11",
+        "4194304",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.168340375,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "fc38fe4365ee9a7a2d823a148343e7140a6b280352286cf8b783ed6abc55e7b8",
+    "summary.csv": "2c8706af4b1c96f4b24fef12f1a3ec1c1b59259da032469c289c3c71d844e4c3",
+    "env.json": "989c056bf80f964ee2b4a966aead65a36ebacf53c00bd8a09774551f1de1a046"
+  }
+}

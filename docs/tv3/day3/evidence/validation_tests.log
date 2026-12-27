@@ -1,0 +1,31 @@
+{"started_at": "2026-12-17T14:14:21+07:00", "cwd": ".", "argv": ["/usr/bin/python3", "-m", "unittest", "discover", "-s", "tests/tv3", "-v"]}
+test_bad_statistics_rejected (test_day2_validation.CSVValidation.test_bad_statistics_rejected) ... ok
+test_duplicate_process_repetition_rejected (test_day2_validation.CSVValidation.test_duplicate_process_repetition_rejected) ... ok
+test_duplicate_summary_rejected (test_day2_validation.CSVValidation.test_duplicate_summary_rejected) ... ok
+test_inclusive_quantile_even_sample (test_day2_validation.CSVValidation.test_inclusive_quantile_even_sample) ... ok
+test_low_repetition_count_rejected (test_day2_validation.CSVValidation.test_low_repetition_count_rejected) ... ok
+test_missing_configuration_rejected (test_day2_validation.CSVValidation.test_missing_configuration_rejected) ... ok
+test_nonfinite_or_negative_rejected (test_day2_validation.CSVValidation.test_nonfinite_or_negative_rejected) ... ok
+test_unverified_huffman_decompression_rejected (test_day2_validation.CSVValidation.test_unverified_huffman_decompression_rejected) ... ok
+test_valid_independent_fixture (test_day2_validation.CSVValidation.test_valid_independent_fixture) ... ok
+test_missing_final_sanitizer_rejected (test_day3_release.ReleaseGate.test_missing_final_sanitizer_rejected) ... ok
+test_missing_handoff_or_code_comparison_rejected (test_day3_release.ReleaseGate.test_missing_handoff_or_code_comparison_rejected) ... ok
+test_modified_log_rejected (test_day3_release.ReleaseGate.test_modified_log_rejected) ... ok
+test_moved_release_sha_rejected (test_day3_release.ReleaseGate.test_moved_release_sha_rejected) ... ok
+test_no_release_tag_rejected (test_day3_release.ReleaseGate.test_no_release_tag_rejected) ... ok
+test_nonapproved_review_rejected (test_day3_release.ReleaseGate.test_nonapproved_review_rejected) ... ok
+test_official_input_matrix_excludes_small_samples (test_day3_release.ReleaseGate.test_official_input_matrix_excludes_small_samples) ... ok
+test_previous_commit_logs_rejected (test_day3_release.ReleaseGate.test_previous_commit_logs_rejected) ... ok
+test_review_on_different_code_rejected (test_day3_release.ReleaseGate.test_review_on_different_code_rejected) ... ok
+test_valid_metadata_and_checksums (test_day3_release.ReleaseGate.test_valid_metadata_and_checksums) ... ok
+test_dotprod_summary_against_independent_statistics (test_measurement_contract.MeasurementContract.test_dotprod_summary_against_independent_statistics) ... ok
+test_huffman_csv_columns_match_timer_header (test_measurement_contract.MeasurementContract.test_huffman_csv_columns_match_timer_header) ... ok
+test_quartiles_for_both_runners (test_measurement_contract.MeasurementContract.test_quartiles_for_both_runners) ... ok
+test_timing_validator_rejects_bad_telemetry (test_measurement_contract.MeasurementContract.test_timing_validator_rejects_bad_telemetry) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.017s
+
+OK
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.071587

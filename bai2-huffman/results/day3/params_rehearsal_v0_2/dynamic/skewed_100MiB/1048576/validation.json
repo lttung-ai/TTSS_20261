@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-17T14:08:29+07:00",
+  "identity": {
+    "kind": "REHEARSAL_V0_2_NOT_OFFICIAL",
+    "source_sha": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+    "input_sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+    "threads": [
+      11
+    ],
+    "chunk": 1048576,
+    "schedule": "dynamic",
+    "reps": 5,
+    "required_tag": "v0.2"
+  },
+  "raw_rows": 20,
+  "summary_rows": 4,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "seq",
+        "1",
+        "1048576",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.458121292,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "seq",
+        "1",
+        "1048576",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.872425376,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "par",
+        "11",
+        "1048576",
+        "dynamic",
+        "pad",
+        "compress"
+      ],
+      "median": 0.108359833,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "skewed_100MiB.bin",
+        "skewed",
+        "104857600",
+        "par",
+        "11",
+        "1048576",
+        "dynamic",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.132610959,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "4d25ddb5dce8a619a67cab6f5d89493c2c550922e0ba07fea0d9d1be5f53602f",
+    "summary.csv": "230dec420b49e71378c38c6f662c63c6452ba03274db5bfc02ce7dda9421bfbf",
+    "env.json": "659906ecdedccf1efa1431867a575642e7006fee37859e1ebf488187a9a79bb4"
+  }
+}

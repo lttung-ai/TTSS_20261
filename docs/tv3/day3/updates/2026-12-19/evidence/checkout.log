@@ -1,0 +1,4 @@
+{"started_at": "2026-12-19T19:43:32+07:00", "cwd": "build/tv3/day3/release-preflight/checkout", "argv": ["git", "switch", "--detach", "v1.0"]}
+HEAD is now at 9c67da4 Merge pull request #104 from lttung-ai/docs/h09-release-sha
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.238697
