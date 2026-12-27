@@ -1,0 +1,4 @@
+{"started_at": "2026-12-19T19:57:16+07:00", "cwd": ".", "argv": ["git", "clone", "--no-local", "/work", "/work/build/tv3/day4-smoke-h1dg39iu/bai2/source"]}
+Cloning into '/work/build/tv3/day4-smoke-h1dg39iu/bai2/source'...
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.392824

@@ -1,0 +1,4 @@
+{"started_at": "2026-12-18T10:55:54+07:00", "cwd": "build/tv3/day4-smoke-8c6cblwq/bai2/source/bai2-huffman", "argv": ["/usr/bin/python3", "scripts/gen_data.py", "--type", "random", "--size", "256KB", "--seed", "1", "--out", "/work/build/tv3/day4-smoke-8c6cblwq/bai2/random_256KiB.bin"]}
+/work/build/tv3/day4-smoke-8c6cblwq/bai2/random_256KiB.bin: 262144 byte
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.076613

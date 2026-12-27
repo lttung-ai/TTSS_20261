@@ -18,4 +18,8 @@ if [ "${1:-}" = day3 ]; then
   shift
   exec "$DOCKER_BIN" run --rm --init -v "$ROOT:/work" -w /work "$IMAGE" python3 scripts/tv3/day3.py "$@"
 fi
+if [ "${1:-}" = day4 ]; then
+  shift
+  exec "$DOCKER_BIN" run --rm --init -v "$ROOT:/work" -w /work "$IMAGE" python3 scripts/tv3/day4.py "$@"
+fi
 exec "$DOCKER_BIN" run --rm --init -v "$ROOT:/work" -w /work "$IMAGE" python3 scripts/tv3/day1.py "$@"

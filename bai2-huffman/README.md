@@ -4,8 +4,9 @@
 Mọi lệnh dưới đây chạy **trong thư mục `bai2-huffman/`**: `cd bai2-huffman`. Bài chung (tích vô hướng) ở `../bai1-dot-product/`.
 Cài đặt C++17 gồm bản **tuần tự** và bản **song song OpenMP**, kèm bộ kiểm thử, script benchmark và script vẽ biểu đồ.
 
-> Trạng thái: **khung ban đầu** — các hàm lõi còn là `TODO`. Kết quả benchmark, biểu đồ, môi trường thực nghiệm
-> chỉ được điền sau khi nhóm **tự chạy thật**. Không có số liệu nào trong kho này được tạo hộ.
+[Hướng dẫn tái lập](../docs/tv3/day4/README.md) dùng tag `v1.0` (`9c67da4`) cho bản phát hành. [Báo cáo thực nghiệm](deliverables/report/04_results.md) dẫn tới CSV, môi trường đo, biểu đồ và giới hạn.
+
+> Ma trận chính trên `v1.0` có 720 lượt đo. Khảo sát chunk và lịch OpenMP có 320 lượt đo.
 
 ## Nhóm
 
@@ -44,11 +45,16 @@ cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=RelWithDebInfo -DSANITIZE=address &&
 ## Dùng chương trình
 
 ```bash
-build/huffman compress   --mode seq --in data/sample/x.bin --out x.huf
-build/huffman decompress --mode seq --in x.huf --out x.dec
+python3 scripts/gen_data.py --type random --size 256KB --seed 1 --out build/demo/random_256KiB.bin
+build/huffman compress   --mode seq --in build/demo/random_256KiB.bin --out build/demo/seq.huf
+build/huffman decompress --mode seq --in build/demo/seq.huf --out build/demo/seq.dec
 
-build/huffman compress   --mode par --threads 8 --chunk 1048576 --schedule static --in x.bin --out x.huf
-build/huffman decompress --mode par --threads 8 --in x.huf --out x.dec
+build/huffman compress   --mode par --threads 4 --chunk 65536 --schedule static \
+    --in build/demo/random_256KiB.bin --out build/demo/par.huf
+build/huffman decompress --mode par --threads 4 --schedule static \
+    --in build/demo/par.huf --out build/demo/par.dec
+cmp build/demo/random_256KiB.bin build/demo/seq.dec
+cmp build/demo/random_256KiB.bin build/demo/par.dec
 ```
 
 | Tham số | Ý nghĩa | Mặc định |
@@ -65,7 +71,7 @@ build/huffman decompress --mode par --threads 8 --in x.huf --out x.dec
 ## Sinh dữ liệu
 
 ```bash
-python3 scripts/gen_data.py --samples                       # dữ liệu mẫu nhỏ vào data/sample/ (được commit)
+python3 scripts/gen_data.py --type random --size 256KB --seed 1 --out build/demo/random_256KiB.bin
 python3 scripts/gen_data.py --type text   --size 100MB --out data/generated/text_100MB.bin
 python3 scripts/gen_data.py --type random --size 1GB   --out data/generated/random_1GB.bin
 ```
@@ -85,21 +91,18 @@ Log nằm ở `tests/logs/` (không commit; chép log đạt vào `results/` ho�
 
 ## Benchmark và biểu đồ
 
-Benchmark chính thức **chỉ chạy trên mã đã đóng băng (tag `v1.0`)**, trên một máy cố định.
+Ví dụ dưới đây đo nhỏ để kiểm quy trình. Dùng clone sạch ở tag `v1.0`. Chạy phần **Build** và sinh `build/demo/random_256KiB.bin` như ở trên trước khi đo.
 
 ```bash
-git checkout v1.0
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores \
+    python3 scripts/run_bench.py --bin build/huffman --files build/demo/random_256KiB.bin \
+    --threads 1,2 --chunks 65536 --schedules static --reps 5 --require-tag v1.0 \
+    --out build/demo/raw.csv --summary build/demo/summary.csv --env build/demo/env.json
 
-python3 scripts/run_bench.py --bin build/huffman --data-dir data/generated \
-    --threads 1,2,4,8 --chunks 1048576 --reps 5 --require-tag v1.0 \
-    --out results/bench_raw.csv --summary results/bench_summary.csv --env results/env.json
-
-python3 scripts/plot.py --summary results/bench_summary.csv --out results/figures
+python3 scripts/plot.py --summary build/demo/summary.csv --out build/demo/figures
 ```
 
-Mỗi cấu hình chạy ≥ 5 lần; báo median, min–max, IQR, độ lệch chuẩn. Môi trường (CPU, lõi, RAM, OS, compiler, cờ, thư viện)
-ghi ở [docs/04_environment.md](docs/04_environment.md) và `results/env.json`.
+Ví dụ ghi 30 dòng đo, 6 dòng thống kê và 7 hình. CSV ghi median, min–max, IQR và độ lệch chuẩn. [Quy trình đo chính thức](../docs/tv3/day4/README.md#đo-lại-ma-trận-đầy-đủ-trên-máy-đã-chốt) dùng máy cố định của nhóm và đúng tag. [Pilot v0.2](results/day2/pilot/) và [CSV, env, biểu đồ v1.0](results/day3/official_report/) đã được lưu theo phiên bản.
 
 ## Cấu trúc kho
 
@@ -115,11 +118,7 @@ deliverables/  report/, slides/
 
 ## Tái lập từ máy sạch (checklist)
 
-1. `git clone <url> && cd <tên-kho>/bai2-huffman`
-2. Cài phụ thuộc như mục *Yêu cầu*
-3. Build (mục *Build*)
-4. `python3 scripts/gen_data.py --samples` rồi `scripts/run_tests.sh build`
-5. Benchmark nhỏ để kiểm script: `python3 scripts/run_bench.py --bin build/huffman --data-dir data/sample --threads 1,2 --reps 5 --out /tmp/b.csv --summary /tmp/s.csv --env /tmp/e.json`
+Dùng [lệnh Docker từ checkout sạch](../docs/tv3/day4/README.md#chạy-nhanh-từ-checkout-sạch) để build, chạy test, sinh mẫu, benchmark nhỏ và vẽ biểu đồ. Các tệp thử trong `build/` giữ checkout sạch để `--require-tag` xác nhận đúng nguồn.
 
 ## Giấy phép
 
