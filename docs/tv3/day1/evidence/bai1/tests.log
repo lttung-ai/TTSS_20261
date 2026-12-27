@@ -1,0 +1,15 @@
+{"started_at": "2026-12-15T23:53:17+07:00", "cwd": "build/tv3/day1/checkouts/bai1/bai1-dot-product", "argv": ["bash", "scripts/run_tests.sh", "build"]}
+== 2026-12-15T23:53:17+07:00 commit=6cf2ac0
+-- [1] test đơn vị
+INFO  omp_reduction repeat x5: kết quả giống nhau từng bit
+INFO  omp_simd repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+INFO  block_simd(auto) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+INFO  block_simd(B=1000) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+INFO  block_simd(B=7) repeat x5: kết quả khác nhau ở bit cuối (thứ tự cộng không cố định) — ghi vào báo cáo
+== KẾT QUẢ: PASS=1241 FAIL=0
+-- [2] đối chiếu CLI với đáp án math.fsum (dữ liệu mẫu)
+
+== mẫu: 64/64 PASS
+== TỔNG: PASS   (log: /work/build/tv3/day1/checkouts/bai1/bai1-dot-product/tests/logs/tests_20261215_235317.log)
+
+EXIT_CODE=0 ELAPSED_SECONDS=11.145788

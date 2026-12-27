@@ -1,0 +1,3 @@
+{"started_at": "2026-12-15T23:53:30+07:00", "cwd": "build/tv3/day1/checkouts/bai2/bai2-huffman", "argv": ["/work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/huffman", "decompress", "--mode", "seq", "--in", "/work/build/tv3/day1/timing-smoke/x.huf", "--out", "/work/build/tv3/day1/timing-smoke/x.dec", "--timing-csv", "/work/build/tv3/day1/timing-smoke/alice_pg11_utf8_decompress.csv"]}
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.003727

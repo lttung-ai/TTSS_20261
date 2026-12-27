@@ -30,6 +30,8 @@
 - Mac M3 Pro có lõi hỗn hợp và chạy qua Docker nên 11 vCPU không tương đương 11 lõi có hiệu năng bằng nhau; chưa đo xung, nhiệt độ và governor của host.
 - Mã nguồn chỉ được coi là đo chính thức khi chạy đúng tag `v1.0` (`9c67da4`); số đo trên `v0.2` của TV3 chỉ là pilot.
 
+Các phép đo theo pha trong [hồ sơ ngày 1](../../docs/tv3/day1/evidence/verification.json) dùng để kiểm đầu ra telemetry của bản tuần tự trên `v0.2`.
+
 ## Máy đo bổ sung của TV1 (máy ảo 2 vCPU)
 
 Số liệu hiệu năng trong báo cáo LaTeX và slide của TV1 được đo trên một máy ảo khác với máy cố định ở trên, trên đúng tag đóng băng. Giữ riêng để không lẫn với máy cố định.

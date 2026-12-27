@@ -1,0 +1,3 @@
+{"started_at": "2026-12-15T23:53:29+07:00", "cwd": "build/tv3/day1/checkouts/bai2/bai2-huffman", "argv": ["g++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Isrc", "tests/test_format.cpp", "src/common/format.cpp", "-o", "/work/build/tv3/day1/checkouts/bai2/bai2-huffman/build/test_format"]}
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.378220

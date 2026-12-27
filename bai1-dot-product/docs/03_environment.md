@@ -58,6 +58,8 @@ Sáu lượt `scripts/run_tests.sh` đều thoát với mã `0`, và các lượ
 - Mac M3 Pro có lõi hỗn hợp và chạy qua Docker nên 11 vCPU không tương đương 11 lõi có hiệu năng bằng nhau; chưa đo xung, nhiệt độ và governor của host.
 - Bài toán bị giới hạn bởi băng thông bộ nhớ (cường độ số học khoảng 1/8 phép toán trên byte), nên speedup tối đa phụ thuộc băng thông của máy hơn là số lõi.
 
+Minh chứng kiểm thử ban đầu của TV3 trên Mac/Docker nằm trong [hồ sơ ngày 1](../../docs/tv3/day1/evidence/verification.json).
+
 ## Máy đo bổ sung của TV1 (máy ảo 2 vCPU)
 
 Số liệu hiệu năng trong báo cáo LaTeX và slide của TV1 được đo trên một máy ảo khác với máy cố định ở trên, trên đúng tag đóng băng. Giữ riêng để không lẫn với máy cố định.

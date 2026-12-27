@@ -1,0 +1,7 @@
+{"started_at": "2026-12-15T23:51:22+07:00", "cwd": ".", "argv": ["/usr/bin/python3", "/work/bai1-dot-product/scripts/gen_vectors.py"]}
+uniform_1000: n=1000 exact_sum=2561754.538254198
+cancel_5000: n=5000 exact_sum=-50.98871352603656
+integers_2000: n=2000 exact_sum=2997005.0
+tiny_7: n=7 exact_sum=-4.25
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.073398
