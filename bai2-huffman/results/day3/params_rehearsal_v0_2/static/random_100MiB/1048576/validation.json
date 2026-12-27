@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-17T14:06:59+07:00",
+  "identity": {
+    "kind": "REHEARSAL_V0_2_NOT_OFFICIAL",
+    "source_sha": "e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad",
+    "input_sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+    "threads": [
+      11
+    ],
+    "chunk": 1048576,
+    "schedule": "static",
+    "reps": 5,
+    "required_tag": "v0.2"
+  },
+  "raw_rows": 20,
+  "summary_rows": 4,
+  "reps": 5,
+  "recomputed": [
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "seq",
+        "1",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 0.265279999,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "seq",
+        "1",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.563477625,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "par",
+        "11",
+        "1048576",
+        "static",
+        "pad",
+        "compress"
+      ],
+      "median": 0.098118667,
+      "sample_count": 5,
+      "status": "PASS"
+    },
+    {
+      "key": [
+        "random_100MiB.bin",
+        "random",
+        "104857600",
+        "par",
+        "11",
+        "1048576",
+        "static",
+        "pad",
+        "decompress"
+      ],
+      "median": 0.107909542,
+      "sample_count": 5,
+      "status": "PASS"
+    }
+  ],
+  "validation": "PASS: complete matrix, independent repetitions, finite times and recomputed statistics",
+  "files": {
+    "raw.csv": "93dd10a6a6823bbc8891e63dabf9ea6b50108c246a0743e6bdad27cecd9c2286",
+    "summary.csv": "00be0904503bba98de2648582601c6824fee867bdec1f2290f090a4403a630d9",
+    "env.json": "263497a7d8fe33c7408bd23b581197c2869691421ceca5ed147700e59cf58ca2"
+  }
+}

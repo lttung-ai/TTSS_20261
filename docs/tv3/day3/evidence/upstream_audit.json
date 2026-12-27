@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-17T14:14:21+07:00",
+  "source_ref": "fee1c9efc78d61fcb93ee93c0076a427df9af509",
+  "logs": {
+    "release": {
+      "path": "docs/tv3/day3/evidence/upstream/t2_10_candidate_release.log",
+      "sha256": "897240a1500b235d7b33379e5218c38f5b40c15334212ea2d8cd5cb2109adf87",
+      "tested_sha": "5ffc4fcadfbae572726493fce01d1e84f964bffe",
+      "origin": "TV2 upstream, not TV3 execution",
+      "status": "LOG_REPORTED_PASS"
+    },
+    "asan": {
+      "path": "docs/tv3/day3/evidence/upstream/t2_10_candidate_asan.log",
+      "sha256": "d9717921c55ecea18522659086b530a3953f5cd1d93780541edb92c1fc5d436c",
+      "tested_sha": "5ffc4fcadfbae572726493fce01d1e84f964bffe",
+      "origin": "TV2 upstream, not TV3 execution",
+      "status": "LOG_REPORTED_PASS"
+    },
+    "tsan": {
+      "path": "docs/tv3/day3/evidence/upstream/t2_10_candidate_tsan.log",
+      "sha256": "6d06012c3ce83b76840a7b5163c4c3448b4fcc2fca8b67483b7f2b3fc60c17ae",
+      "tested_sha": "5ffc4fcadfbae572726493fce01d1e84f964bffe",
+      "origin": "TV2 upstream, not TV3 execution",
+      "status": "LOG_REPORTED_PASS"
+    }
+  }
+}

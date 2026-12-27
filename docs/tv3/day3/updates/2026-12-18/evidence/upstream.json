@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-18T10:35:07+07:00",
+  "files": [
+    {
+      "source_sha": "9e020efc9f48a40e9af2c60551382020ee519203",
+      "source_path": "bai2-huffman/scripts/run_tests.sh",
+      "saved_path": "docs/tv3/day3/updates/2026-12-18/evidence/upstream/run_tests.sh",
+      "sha256": "ed364b12c19ff1c6a9dbf6520b39a50ffebc6dea1fdb25079721f2a263f28222"
+    },
+    {
+      "source_sha": "9e020efc9f48a40e9af2c60551382020ee519203",
+      "source_path": "bai2-huffman/tests/README.md",
+      "saved_path": "docs/tv3/day3/updates/2026-12-18/evidence/upstream/README.md",
+      "sha256": "106a804c19e690f8b87231f2b7c851bcede1ad703aa8f65f4e1ea9f43c686d9a"
+    },
+    {
+      "source_sha": "58fb2369b9d2c043dd6e4ddc670e0f4098179f30",
+      "source_path": "bai2-huffman/deliverables/report/04a_t2_12_speedup.md",
+      "saved_path": "docs/tv3/day3/updates/2026-12-18/evidence/upstream/04a_t2_12_speedup.md",
+      "sha256": "415cd60a3bd727d9f64120f18594527b69522e87cd4a76d82261b06115d567fb"
+    },
+    {
+      "source_sha": "d18eaf30a896ba3acfee9c0204fcf0d09a73ecf8",
+      "source_path": "bai2-huffman/docs/03_parallel_notes.md",
+      "saved_path": "docs/tv3/day3/updates/2026-12-18/evidence/upstream/03_parallel_notes.md",
+      "sha256": "a94b4b02f40152de54685cc2c3e5018dfe1d38b7a72b66c1be77a5537a6a5281"
+    }
+  ]
+}

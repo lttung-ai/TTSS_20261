@@ -1,0 +1,196 @@
+{
+  "at": "2026-12-19T19:43:32+07:00",
+  "tag": "v1.0",
+  "source_sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+  "runner": "TV3, Mac M3 Pro / Docker aarch64",
+  "purpose": "preflight correctness and input verification",
+  "checks": {
+    "release": {
+      "status": "PASS",
+      "logs": {
+        "configure": {
+          "status": "PASS",
+          "log": "release/configure.log",
+          "sha256": "1801d46b9d4d70e4fc31bda4317aa0d0c109620232091ff707e23c41d7ef6620",
+          "finished_at": "2026-12-19T19:43:33+07:00"
+        },
+        "build": {
+          "status": "PASS",
+          "log": "release/build.log",
+          "sha256": "12f157e9f2fa2a04e538f95f37b1e44f5087c9fc6ed8481008ad423ad7fe6a79",
+          "finished_at": "2026-12-19T19:43:34+07:00"
+        },
+        "ctest": {
+          "status": "PASS",
+          "log": "release/ctest.log",
+          "sha256": "474547df51fc1c9ecab7cfe5af752ce8d8cc15e81d6acc86aa0ad69792b46f46",
+          "finished_at": "2026-12-19T19:43:34+07:00"
+        },
+        "cli": {
+          "status": "PASS",
+          "log": "release/cli.log",
+          "sha256": "4930f6dd80ceeae58bc44526b3f6768f16075bc26be721f09009886d0f49fb18",
+          "finished_at": "2026-12-19T19:43:58+07:00"
+        }
+      },
+      "env": {
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_THREAD_LIMIT": "16",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "8"
+      }
+    },
+    "asan": {
+      "status": "PASS",
+      "logs": {
+        "configure": {
+          "status": "PASS",
+          "log": "asan/configure.log",
+          "sha256": "0aeb0502f18f66560d7bad76d29d942d64340e598a8e24922284745c14d69c57",
+          "finished_at": "2026-12-19T19:43:59+07:00"
+        },
+        "build": {
+          "status": "PASS",
+          "log": "asan/build.log",
+          "sha256": "76fe3011c82fd6efc08d89917e1c339351907765bc207204f917eee54b294f70",
+          "finished_at": "2026-12-19T19:44:02+07:00"
+        },
+        "ctest": {
+          "status": "PASS",
+          "log": "asan/ctest.log",
+          "sha256": "4baa7896eb9c09ee8dd501b1a60d756e08d96013e5e45cad9fbfeecceedd82e0",
+          "finished_at": "2026-12-19T19:44:02+07:00"
+        },
+        "cli": {
+          "status": "PASS",
+          "log": "asan/cli.log",
+          "sha256": "14cc7ba273f075a9a5119bd8960e0da7c8e972e013322efcccadc8506764bfe2",
+          "finished_at": "2026-12-19T19:44:07+07:00"
+        }
+      },
+      "env": {
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_THREAD_LIMIT": "16",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "8",
+        "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      }
+    },
+    "tsan": {
+      "status": "PASS",
+      "logs": {
+        "configure": {
+          "status": "PASS",
+          "log": "tsan/configure.log",
+          "sha256": "bf0c87fbbe3d59d5f78c6763cfdfb4cc0a445489a8d5f8cad61c75f28660361e",
+          "finished_at": "2026-12-19T19:44:07+07:00"
+        },
+        "build": {
+          "status": "PASS",
+          "log": "tsan/build.log",
+          "sha256": "c6683f556ed8b48f32bdbcf278be9b76faea7b21c606984568e8f55e96f31f21",
+          "finished_at": "2026-12-19T19:44:09+07:00"
+        },
+        "ctest": {
+          "status": "PASS",
+          "log": "tsan/ctest.log",
+          "sha256": "fbab02dabdd91ea2ba36d882277f71fcbfbfa680683b82cdd5d86975781a8afb",
+          "finished_at": "2026-12-19T19:44:10+07:00"
+        },
+        "cli": {
+          "status": "PASS",
+          "log": "tsan/cli.log",
+          "sha256": "11daadca194af535da33693ced2e20d3508252a65231dcfec97362fa6fef578a",
+          "finished_at": "2026-12-19T19:44:20+07:00"
+        }
+      },
+      "env": {
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_THREAD_LIMIT": "16",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "8",
+        "TSAN_OPTIONS": "ignore_noninstrumented_modules=1:halt_on_error=1:exitcode=66",
+        "OMP_TOOL": "enabled",
+        "OMP_TOOL_LIBRARIES": "/usr/lib/llvm-16/lib/libarcher.so",
+        "ARCHER_OPTIONS": "verbose=1",
+        "OMP_WAIT_POLICY": "PASSIVE"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "path": "build/tv3/day1/data/text_10MiB.bin",
+      "bytes": 10485760,
+      "sha256": "1d4b0c02d96142077031239feda7d0b1316a291cb36011a074adb08bdfa5a2ea",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/text_100MiB.bin",
+      "bytes": 104857600,
+      "sha256": "ee0ce5c25dd4ef762756028c31f7f6d93fa65ca1f7bd42b2317aa3b2f623634b",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/text_1GiB.bin",
+      "bytes": 1073741824,
+      "sha256": "4c86c0032d0e977c762f0cc08212ea05ffefa0d159d9361f89f85361cf50a4f2",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/random_10MiB.bin",
+      "bytes": 10485760,
+      "sha256": "affd7d54c95b65ee9f39ae1e840baf77fd2f8a3dd0f0c274984bf0bf5af56b2a",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/random_100MiB.bin",
+      "bytes": 104857600,
+      "sha256": "0d6c02dee2c06cf5f5d8b52f83ffecf6c592f7f26dabde005f4946a38e4f5508",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/random_1GiB.bin",
+      "bytes": 1073741824,
+      "sha256": "5338e578f830624e6b15199310118a48e8bb1ae50bbe8c3fe158a1f2652ebc94",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/skewed_10MiB.bin",
+      "bytes": 10485760,
+      "sha256": "cf23195f90951ba05ce996c133aeede4c8a9ebe69389572e8c766e5f773c8e8a",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/skewed_100MiB.bin",
+      "bytes": 104857600,
+      "sha256": "21c8572ba825d74bb25e9ce3fa4b8a8993c5f8502f6733ceded4d62e082ec211",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/skewed_1GiB.bin",
+      "bytes": 1073741824,
+      "sha256": "036ea2f284b4662d8cb0c7a1dbde562b5552390fc1a1c903e8be7387214a49ec",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/binary_10MiB.bin",
+      "bytes": 10485760,
+      "sha256": "1c8b1f25679578aad8f334c72cfa57bb40cd5b55a5d66cfeae3c596fd772dd7f",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/binary_100MiB.bin",
+      "bytes": 104857600,
+      "sha256": "1b24ed6a58eb5f885bd839d702f5b8e4e8ef11ac6232f90f9485da7ecabdaff8",
+      "match": true
+    },
+    {
+      "path": "build/tv3/day1/data/binary_1GiB.bin",
+      "bytes": 1073741824,
+      "sha256": "464c987685f3a3bf19a7c1ed433654b63b1625cc4daa64640fe48d8c2988de79",
+      "match": true
+    }
+  ],
+  "source_clean": true
+}

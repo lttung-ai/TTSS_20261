@@ -1,0 +1,16 @@
+{"started_at": "2026-12-20T16:41:55+07:00", "cwd": "build/tv3/day3/checkouts/official_9c67da455f64/bai2-huffman", "argv": ["/usr/bin/python3", "scripts/run_bench.py", "--bin", "build/huffman", "--files", "/work/build/tv3/day1/data/text_100MiB.bin", "--threads", "1,2,4,8,11", "--chunks", "1048576", "--schedules", "static", "--boundaries", "pad", "--reps", "5", "--out", "/work/build/tv3/day3/measurements/official/static/text_100MiB/raw.csv", "--summary", "/work/build/tv3/day3/measurements/official/static/text_100MiB/summary.csv", "--env", "/work/build/tv3/day3/measurements/official/static/text_100MiB/env.json", "--require-tag", "v1.0"]}
+[5/60] text_100MiB.bin seq th=1 chunk=1048576 static/pad compress
+[10/60] text_100MiB.bin seq th=1 chunk=1048576 static/pad decompress
+[15/60] text_100MiB.bin par th=1 chunk=1048576 static/pad compress
+[20/60] text_100MiB.bin par th=1 chunk=1048576 static/pad decompress
+[25/60] text_100MiB.bin par th=2 chunk=1048576 static/pad compress
+[30/60] text_100MiB.bin par th=2 chunk=1048576 static/pad decompress
+[35/60] text_100MiB.bin par th=4 chunk=1048576 static/pad compress
+[40/60] text_100MiB.bin par th=4 chunk=1048576 static/pad decompress
+[45/60] text_100MiB.bin par th=8 chunk=1048576 static/pad compress
+[50/60] text_100MiB.bin par th=8 chunk=1048576 static/pad decompress
+[55/60] text_100MiB.bin par th=11 chunk=1048576 static/pad compress
+[60/60] text_100MiB.bin par th=11 chunk=1048576 static/pad decompress
+Đã ghi /work/build/tv3/day3/measurements/official/static/text_100MiB/raw.csv, /work/build/tv3/day3/measurements/official/static/text_100MiB/summary.csv, /work/build/tv3/day3/measurements/official/static/text_100MiB/env.json
+
+EXIT_CODE=0 ELAPSED_SECONDS=17.483929

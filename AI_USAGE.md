@@ -90,6 +90,44 @@
 - Kiểm độ ổn định: Giữ nguyên 240 mẫu bài 1; sau khi thấy IQR/median cao ở hai cỡ nhỏ, đo thêm riêng seq và cấu hình nhanh nhất bằng 15 tiến trình/cấu hình (60 mẫu). Ghi rõ đây là chẩn đoán sau đo; không thay mẫu ban đầu.
 - Truy vết: Nhánh `codex/tv3-day2`, tiếp nối PR #73 của ngày 1; đã công bố [PR nháp #74](https://github.com/lttung-ai/TTSS_20261/pull/74) với base `codex/tv3-day1`; không merge hoặc gửi tin nhắn cho thành viên khác.
 
+### 8 — TV3: công việc ngày 3 theo tiến độ GitHub mới
+- Thời gian: 17/12/2026; log ghi +07:00.
+- Người sử dụng: Trần Thanh Tùng (TV3), GitHub TrTung208.
+- Công cụ: OpenAI Codex, Git/GitHub API/CLI, Docker Debian12 aarch64/GCC12/OpenMP, Python/Matplotlib theo hồ sơ máy.
+- Prompt/tóm tắt: "tiếp tục thực hiện các công việc ngày thứ 3 theo kế hoạch (công việc phải cập nhật tiến độ mới nhất dựa vào link github mà tôi đã cung cấp)".
+- Phần sử dụng: Đối chiếu tag/PR/review/H09 mới; kiểm ứng viên PR75; pipeline lưu checkpoint, kiểm nguồn/SHA và gate chính thức; pilot ứng viên, chạy thử khảo sát v0.2; biểu đồ từ CSV thật, thống kê độc lập và bản thảo thực nghiệm hai bài.
+- Chỉnh sửa/giới hạn: Không tự tạo v1.0, merge PR hoặc xác nhận review. Không dùng 60 mẫu pilot ứng viên/320 mẫu khảo sát thử thay số liệu chính thức; giữ 240+60 mẫu bài 1 ngày 2. Không sửa thuật toán hoặc thêm cấu hình CLI chưa hỗ trợ. Không nhận log TV2 là log tự chạy của TV3.
+- Kiểm chứng: CTest7/7 và CLI211/211 trên head ứng viên; so code/tests/scripts/CMake với SHA TV2 đã kiểm; lưu log upstream nguyên byte; SHA từng lần giải nén, CSV/env/ma trận/thống kê/checksum; unit test các điều kiện từ chối release sai/thiếu bằng chứng. Không chạy lại sanitizer/Q16 ngày 3.
+- Đọc hiểu/review con người: TV3 cần tự đọc và giải thích mã; TV1/TV2 review thật còn chờ. T3-10/T3-11/T3-13 chưa hoàn tất vì thiếu v1.0/hồ sơ cuối.
+- Truy vết: nhánh codex/tv3-day3, hồ sơ docs/tv3/day3 và bản thảo deliverables/report/04_results.md của hai bài; đã công bố [PR nháp #76](https://github.com/lttung-ai/TTSS_20261/pull/76) với base codex/tv3-day2, chưa merge.
+
+### 9 — TV3: tiếp tục ngày3 theo cập nhật GitHub 18/12
+- Thời gian: 18/12/2026; log ghi +07:00.
+- Người sử dụng: Trần Thanh Tùng (TV3), GitHub TrTung208.
+- Công cụ: OpenAI Codex, Git/GitHub API/CLI, Docker GCC12/OpenMP và Python theo máy Mac/Docker đã chọn.
+- Prompt/tóm tắt: Người dùng kích hoạt lại mục tiêu ngày3; yêu cầu tiếp tục theo tiến độ GitHub mới nhất.
+- Phần sử dụng: Tải nhánh hồi quy Q13 và phân tích T2-12 mới của TV2, tái hiện file hỏng độc lập trên checkout sạch, đối chiếu52 ô số với CSV pilot, bổ sung cổng kiểm đúng trước benchmark và cập nhật bản thảo/tiến độ.
+- Kiểm chứng: CTest7/7 PASS nhưng bộ CLI mở rộng215PASS/2FAIL (seq chấp nhận hai file hỏng). Sáu control hợp lệ đạt; bốn ca hỏng par đạt, hai ca hỏng seq không đạt. LogFAIL/exit1 được giữ đúng. Code production giống head ứng viên fee1c9e. Gate mới đã chặn ứng viên với BLOCKED_Q13_CORRECTNESS. Không chạy benchmark mới, không tự sửa thuật toán TV1/TV2 hoặc phát hành tag.
+- Phạm vi số liệu: 52 ô số của T2-12 khớp trong độ làm tròn; dữ liệu vẫn thuộc pilot ứng viên, mô hình Amdahl chỉ minh họa. Hồ sơ ngày17 được giữ riêng, thông báo kết quả cũ211/211 chưa bao phủ lỗi mới.
+- Truy vết: nhánh codex/tv3-day3, PRnháp76; docs/tv3/day3/updates/2026-12-18 và mã q13_contract.py/day3_followup.py. Review con người còn chờ; T3-10/T3-11/T3-13 chưa hoàn tất.
+
+### 10 — TV3 bổ sung bước xuất kết quả Huffman chính thức
+- Ngày 18/12/2026. Trần Thanh Tùng dùng OpenAI Codex để tiếp tục nhiệm vụ ngày 3 theo trạng thái GitHub.
+- Codex bổ sung `official_report` để kiểm đủ ma trận, nguồn, mã băm và các lượt giải nén trước khi xuất bảng, CSV và hình.
+- Kiểm chứng trong Docker bằng dữ liệu tổng hợp đặt trong thư mục tạm. Lệnh từ chối khi thiếu tag, thiếu đợt đo hoặc có sai lệch mã băm. Trường hợp kiểm thử đủ 720 + 320 dòng cho 35 hình và kiểm mã băm thành công. 23 unit test hiện có đạt. Số liệu thực trên `v1.0` còn chờ bàn giao.
+- Truy vết trong [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) và [hướng dẫn ngày 3](docs/tv3/day3/README.md).
+
+### 12 — TV3 kiểm tag Huffman v1.0 đã phát hành
+- Ngày 19/12/2026. Trần Thanh Tùng dùng OpenAI Codex để đối chiếu tag và H09 trên GitHub rồi kiểm trước phép đo trên máy Mac/Docker của nhóm.
+- Codex điều phối build Release, ASan/UBSan, TSan/Archer và kiểm SHA đầu vào. Release đạt 219/219 CLI gồm Q16, mỗi build sanitizer đạt 217/217 CLI. Hai ca Q13 và đối chứng đều đạt trong phép kiểm riêng. Cả 12 tệp dữ liệu đúng SHA-256.
+- Bổ sung cách xác minh review của TV1 qua PR H09 đã merge vào tag. Bước benchmark chính thức vẫn chờ log bàn giao TV2. [Log và kết quả](docs/tv3/day3/updates/2026-12-19/README.md).
+
+### 14 — TV3 đo chính thức Huffman v1.0
+- Ngày 20/12/2026. Trần Thanh Tùng dùng OpenAI Codex với yêu cầu cập nhật công việc ngày 3 theo GitHub, tiếp tục sau bàn giao Huffman `v1.0` và hoàn thành việc đã đủ điều kiện.
+- Đã dùng Codex để đối chiếu H09, tổ chức chạy nối tiếp trên Docker, tổng hợp CSV, sinh biểu đồ, viết phần thực nghiệm và cập nhật hồ sơ bàn giao. Đo trực tiếp hai hàm histogram của TV2 bằng chương trình nhỏ riêng, trên cùng SHA phát hành.
+- Kiểm chứng bằng ba SHA-256 log bàn giao, 29 unit test, 28 checkpoint, 520 phép đối chiếu SHA-256 giải nén và checksum của bộ biểu đồ. Mỗi lượt đo histogram đối chiếu 256 bộ đếm với mốc tuần tự. Review nhóm còn chờ.
+- Tham chiếu [H09](https://github.com/lttung-ai/TTSS_20261/pull/105), [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) và [hồ sơ kiểm chứng](docs/tv3/day3/AUDIT.md).
+
 ### T2-12 — Phân tích hiệu năng Huffman
 
 - Thời gian: 18/12/2026

@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-17T14:06:29+07:00",
+  "status": "PASS",
+  "kind": "CANDIDATE_NOT_RELEASE",
+  "source_sha": "fee1c9efc78d61fcb93ee93c0076a427df9af509",
+  "tv2_tested_sha": "5ffc4fcadfbae572726493fce01d1e84f964bffe",
+  "code_tests_scripts_identical": true,
+  "checks": [
+    {
+      "status": "PASS",
+      "log": "docs/tv3/day3/evidence/candidate/ctest.log",
+      "sha256": "091fb79389de11d50f6587c0e8aa138d8db5b26b4d5535018a32fcc62ecb832e",
+      "finished_at": "2026-12-17T14:06:27+07:00"
+    },
+    {
+      "status": "PASS",
+      "log": "docs/tv3/day3/evidence/candidate/cli.log",
+      "sha256": "3090bb2867805f05304bb91a6a7f420b571ed3594cae41210171864b6bc81697",
+      "finished_at": "2026-12-17T14:06:29+07:00"
+    }
+  ],
+  "tag_guard": {
+    "returncode": 1,
+    "stderr": "HEAD không phải tag v1.0 (hiện: không có tag). Benchmark chính thức phải chạy trên mã đóng băng.\n",
+    "no_outputs": true
+  },
+  "source_clean_after": true
+}
