@@ -1,0 +1,14 @@
+{
+  "downloaded_at": "2026-12-15T23:51:23+07:00",
+  "url": "https://www.gutenberg.org/ebooks/11.txt.utf-8",
+  "resolved_url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+  "catalog_url": "https://www.gutenberg.org/ebooks/11",
+  "ebook_id": 11,
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "rights": "Catalog: Public domain in the USA. Original Gutenberg header/footer and terms retained.",
+  "processing": "Unmodified UTF-8 file; no repetition to manufacture a larger real-world corpus.",
+  "path": "build/tv3/day1/data/public/alice_pg11_utf8.txt",
+  "size_bytes": 174311,
+  "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+}

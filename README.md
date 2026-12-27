@@ -21,6 +21,13 @@ kết quả, tài liệu, báo cáo, slide) và có `README.md` riêng:
 Chi tiết: [CONTRIBUTIONS.md](CONTRIBUTIONS.md) · Khai báo dùng AI: [AI_USAGE.md](AI_USAGE.md) ·
 Nguồn/giấy phép ngoài: [THIRD_PARTY.md](THIRD_PARTY.md) · Quy ước làm việc: [CONTRIBUTING.md](CONTRIBUTING.md)
 
+## TV3 — hồ sơ ngày 1
+
+[Hướng dẫn, dữ liệu và minh chứng ngày 1](docs/tv3/day1/README.md) có lệnh Docker tái lập riêng.
+Các kiểm chứng dùng đúng tag `bai1-v1.0` và `v0.2`, không dùng phần thân hàm khung trên `main`.
+Phạm vi ngày 1 gồm chuẩn bị dữ liệu, kiểm thử bài 1 và Huffman **tuần tự**, rà soát bộ đo.
+Benchmark, Huffman song song, sanitizer và Q16 để lại ngày 2; Huffman chính thức chờ `v1.0`.
+
 ## Bắt đầu nhanh
 ```bash
 git clone <url> && cd <tên-kho>
