@@ -78,6 +78,18 @@
 - Kết quả công bố: Đã push nhánh và tạo https://github.com/lttung-ai/TTSS_20261/pull/73 ; xác minh PR mở, là draft và từ `codex/tv3-day1` vào `main`, tác giả `TrTung208`.
 - Giới hạn: Chỉ công bố phần ngày 1; không thực hiện công việc ngày 2, không merge main, không thay đổi tag hoặc tắt bảo vệ email. Nhánh sao lưu lịch sử trước khi đổi email chỉ giữ cục bộ.
 
+### 7 — TV3: thực hiện ngày 2
+- Thời gian: 16/12/2026; các log/CSV ghi giờ +07:00.
+- Người sử dụng: Trần Thanh Tùng, TV3, GitHub `TrTung208`.
+- Công cụ: OpenAI Codex, Docker ngày 1, GCC 12/libgomp, Clang 16/LLVM OpenMP/Archer, Python và thư viện theo hồ sơ máy.
+- Prompt/tóm tắt: "tiếp tục thực hiện các công việc ngày 2 theo kế hoạch". Khi được hỏi về máy cố định, người dùng chọn "Dùng máy Mac/Docker hiện tại".
+- Phần sử dụng: Lệnh ngày 2 điều phối kiểm thử par, SHA/offset 64-bit file 600 MiB, tất định/file hỏng; đối chiếu log TV2 và chạy sanitizer riêng; pilot/benchmark bài 1 theo tag; validator thống kê độc lập, biểu đồ từ CSV thật và hồ sơ bàn giao.
+- Chỉnh sửa của tác nhân: Giữ nguyên các clone/tag thuật toán, kiểm cả ma trận sau khi chia đợt theo kích thước; sửa nhãn KB/MB/GB thành KiB/MiB/GiB trong script vẽ khi chia theo lũy thừa 2. Không tự phát hành Huffman v1.0 hoặc tự xác nhận review của thành viên khác.
+- Kiểm chứng: Chạy CTest/CLI và các lượt bổ sung trên v0.2; TSan+Archer/ASan+UBSan; đối chiếu source SHA/log gốc; kiểm thống kê từ các lần đo thật, đơn vị, số mẫu và SHA-256. CSV, JSON, log và ảnh trong các thư mục results/day2 và docs/tv3/day2; fixture unit test chỉ ở thư mục tạm, không đưa vào results.
+- Giới hạn: Số liệu trên Mac/Docker và lõi hỗn hợp; speedup Huffman seq/par có khác biệt decoder. Bản chính thức Huffman vẫn phải nhận từ TV1/TV2, không dùng v0.2 để gắn nhãn số liệu v1.0. Phần đọc hiểu và nghiệm thu của TV3/TV1/TV2 còn cần review thật.
+- Kiểm độ ổn định: Giữ nguyên 240 mẫu bài 1; sau khi thấy IQR/median cao ở hai cỡ nhỏ, đo thêm riêng seq và cấu hình nhanh nhất bằng 15 tiến trình/cấu hình (60 mẫu). Ghi rõ đây là chẩn đoán sau đo; không thay mẫu ban đầu.
+- Truy vết: Nhánh `codex/tv3-day2`, tiếp nối PR #73 của ngày 1; đã công bố [PR nháp #74](https://github.com/lttung-ai/TTSS_20261/pull/74) với base `codex/tv3-day1`; không merge hoặc gửi tin nhắn cho thành viên khác.
+
 ### T2-12 — Phân tích hiệu năng Huffman
 
 - Thời gian: 18/12/2026

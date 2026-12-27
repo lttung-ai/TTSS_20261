@@ -10,4 +10,8 @@ fi
 if [ "${1:-}" = build ]; then
   exec "$DOCKER_BIN" build -t "$IMAGE" -f "$ROOT/scripts/tv3/Dockerfile" "$ROOT/scripts/tv3"
 fi
+if [ "${1:-}" = day2 ]; then
+  shift
+  exec "$DOCKER_BIN" run --rm --init -v "$ROOT:/work" -w /work "$IMAGE" python3 scripts/tv3/day2.py "$@"
+fi
 exec "$DOCKER_BIN" run --rm --init -v "$ROOT:/work" -w /work "$IMAGE" python3 scripts/tv3/day1.py "$@"

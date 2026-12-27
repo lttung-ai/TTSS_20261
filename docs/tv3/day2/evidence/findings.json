@@ -1,0 +1,146 @@
+{
+  "bai1": [
+    {
+      "n": 1000000,
+      "variant": "simd",
+      "threads": 4,
+      "seq_seconds": 0.001115917,
+      "par_seconds": 0.000148708,
+      "speedup": 7.50408182478414,
+      "iqr_over_median": 0.5074239449121768
+    },
+    {
+      "n": 10000000,
+      "variant": "simd",
+      "threads": 4,
+      "seq_seconds": 0.011066167,
+      "par_seconds": 0.001563625,
+      "speedup": 7.077251259093453,
+      "iqr_over_median": 0.4020842593332801
+    },
+    {
+      "n": 100000000,
+      "variant": "block_simd",
+      "threads": 4,
+      "seq_seconds": 0.10530225,
+      "par_seconds": 0.013867792,
+      "speedup": 7.593296034437205,
+      "iqr_over_median": 0.005453283406615922
+    }
+  ],
+  "pilot": [
+    {
+      "file": "text_10MiB.bin",
+      "schedule": "static",
+      "op": "compress",
+      "threads": 11,
+      "seq_total": 0.04231775,
+      "par_total": 0.015652125,
+      "speedup": 2.7036424766605176,
+      "iqr_over_median": 0.015296133911529614
+    },
+    {
+      "file": "text_10MiB.bin",
+      "schedule": "static",
+      "op": "decompress",
+      "threads": 11,
+      "seq_total": 0.070496791,
+      "par_total": 0.016825583,
+      "speedup": 4.189857254871941,
+      "iqr_over_median": 0.02237907595831901
+    },
+    {
+      "file": "random_100MiB.bin",
+      "schedule": "static",
+      "op": "compress",
+      "threads": 11,
+      "seq_total": 0.31557075,
+      "par_total": 0.10202425,
+      "speedup": 3.0930955140567074,
+      "iqr_over_median": 0.11976727101644942
+    },
+    {
+      "file": "random_100MiB.bin",
+      "schedule": "static",
+      "op": "decompress",
+      "threads": 11,
+      "seq_total": 0.583365167,
+      "par_total": 0.110993416,
+      "speedup": 5.255853797670305,
+      "iqr_over_median": 0.08747327859519166
+    },
+    {
+      "file": "text_10MiB.bin",
+      "schedule": "dynamic",
+      "op": "compress",
+      "threads": 11,
+      "seq_total": 0.040556,
+      "par_total": 0.014114833,
+      "speedup": 2.8732893970477726,
+      "iqr_over_median": 0.014131091738740343
+    },
+    {
+      "file": "text_10MiB.bin",
+      "schedule": "dynamic",
+      "op": "decompress",
+      "threads": 11,
+      "seq_total": 0.065828625,
+      "par_total": 0.013763875,
+      "speedup": 4.782710174278683,
+      "iqr_over_median": 0.04539964217925551
+    },
+    {
+      "file": "random_100MiB.bin",
+      "schedule": "dynamic",
+      "op": "compress",
+      "threads": 11,
+      "seq_total": 0.265400208,
+      "par_total": 0.104241917,
+      "speedup": 2.546002756261668,
+      "iqr_over_median": 0.10762585074102192
+    },
+    {
+      "file": "random_100MiB.bin",
+      "schedule": "dynamic",
+      "op": "decompress",
+      "threads": 11,
+      "seq_total": 0.569351208,
+      "par_total": 0.101795417,
+      "speedup": 5.593092742082878,
+      "iqr_over_median": 0.012874685704170647
+    }
+  ],
+  "stability_recheck": [
+    {
+      "n": 1000000,
+      "variant": "simd",
+      "threads": 4,
+      "speedup": 7.438492653414,
+      "iqr_over_median": 0.16378565254969749
+    },
+    {
+      "n": 10000000,
+      "variant": "simd",
+      "threads": 4,
+      "speedup": 6.997816571581514,
+      "iqr_over_median": 0.026787179747373494
+    }
+  ],
+  "independent_example": {
+    "config": "bai1 seq n=1000000 threads=1",
+    "raw_compute_seconds_sorted": [
+      0.001045416,
+      0.001066583,
+      0.001115917,
+      0.001120791,
+      0.001140709
+    ],
+    "median": 0.001115917,
+    "min": 0.001045416,
+    "max": 0.001140709,
+    "q1": 0.001066583,
+    "q3": 0.001120791,
+    "iqr": 5.4208000000000034e-05,
+    "n": 5
+  }
+}

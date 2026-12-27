@@ -21,8 +21,10 @@
 | Python + numpy/pandas/matplotlib (cho script) | Python 3.11.2; NumPy 1.24.2, pandas 1.5.3, Matplotlib 3.6.3 |
 | Biến môi trường OpenMP (`OMP_PROC_BIND`, `OMP_PLACES`, `OMP_NUM_THREADS`) | `OMP_DYNAMIC=FALSE`, `OMP_PROC_BIND=close`, `OMP_PLACES=cores`; `OMP_THREAD_LIMIT` không đặt; số luồng truyền bằng `--threads` (1, 2, 4, 8, 11) |
 | Tiến trình nền đã tắt / chế độ hiệu năng | Không chạy đồng thời test/sanitizer và benchmark; ứng dụng nền của macOS không được tự động đóng |
-| Commit/tag của mã khi đo | `bai1-v1.0` (xem mốc bàn giao bên dưới) |
-| Ngày đo | [điền khi chạy benchmark chính thức trên `bai1-v1.0` ở máy cố định] |
+| Commit/tag của mã khi đo | `bai1-v1.0` / `6cf2ac06bf2a8df48480d7023b6f5d71342d6d43`, checkout sạch |
+| Ngày đo | 16/12/2026, ma trận chính chạy từ 16:03 đến 16:04 (UTC+7 theo dấu thời gian bắt đầu các đợt) |
+
+Ba kích thước đã đo là 10⁶, 10⁷ và 10⁸ phần tử. Mỗi cấu hình có một lượt làm nóng và năm lượt lấy số liệu. Xem [CSV tóm tắt](../results/day2/summary.csv), [môi trường đợt đầu](../results/day2/1000000/env.json), [môi trường đợt cuối](../results/day2/100000000/env.json) và [hồ sơ máy đo](../../docs/tv3/day2/ENVIRONMENT.md). Lượt [kiểm độ ổn định ở hai cỡ nhỏ](../results/day2/stability_recheck/) được lưu riêng.
 
 ## Mốc bàn giao P1-10
 
@@ -80,4 +82,4 @@ Số liệu hiệu năng trong báo cáo LaTeX và slide của TV1 được đo 
 | Thẻ mã đo | Tag `bai1-v1.0`, commit `6cf2ac06bf2a8df48480d7023b6f5d71342d6d43`, cây làm việc sạch |
 | Ngày đo | 20/12/2026 (bắt đầu lúc 04:17, giờ UTC+7) |
 
-Giới hạn: máy chỉ có 2 luồng logic nên chỉ kết quả 1 và 2 luồng phản ánh khả năng mở rộng (4 và 8 luồng chạy quá số luồng phần cứng); máy ảo dùng chung máy chủ vật lý nên có dao động giữa các lần chạy; ở `n = 10^8` thời gian bản tuần tự trải từ 104 ms đến 145 ms giữa các lần chạy; dữ liệu Huffman là dữ liệu tổng hợp do `scripts/gen_data.py` sinh (seed 1). Máy ảo không cho đọc turbo, governor, loại RAM.
+Máy ảo có hai luồng logic. Các cấu hình 4 và 8 luồng chạy quá số luồng phần cứng. Ở `n = 10^8`, thời gian bản tuần tự dao động từ 104 ms đến 145 ms giữa các lần chạy. Máy ảo không cho đọc turbo, governor và loại RAM.

@@ -1,6 +1,8 @@
 * text=auto
 *.bin binary
 *.csv text eol=lf
+**/results/day2/** linguist-generated=true
+docs/tv3/day2/evidence/** linguist-generated=true
 *.sh text eol=lf
 *.py text eol=lf
 *.cpp text eol=lf
