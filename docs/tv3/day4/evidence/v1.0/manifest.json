@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-19T19:57:22+07:00",
+  "kind": "REPRODUCTION_SMOKE",
+  "source_sha": "9014bf845bdb8e2bbb475383035644eff5421942",
+  "results": {
+    "bai1": {
+      "tag": "bai1-v1.0",
+      "sha": "6cf2ac06bf2a8df48480d7023b6f5d71342d6d43",
+      "input": {
+        "n": 1000000,
+        "seed": 1
+      },
+      "test": {
+        "status": "PASS",
+        "log": "build/tv3/day4-smoke-h1dg39iu/bai1/test.log",
+        "sha256": "a3f371f85e980cbce5e17b9b830db746e2633a1549f5e9397635f40c12de8c43",
+        "finished_at": "2026-12-19T19:57:12+07:00"
+      },
+      "raw_rows": 35,
+      "summary_rows": 7,
+      "verified_decompressions": 0,
+      "figures": [
+        "bandwidth_GBps_block_simd_B4096.png",
+        "bandwidth_GBps_omp.png",
+        "bandwidth_GBps_simd.png",
+        "efficiency_block_simd_B4096.png",
+        "efficiency_omp.png",
+        "efficiency_simd.png",
+        "speedup_block_simd_B4096.png",
+        "speedup_omp.png",
+        "speedup_simd.png",
+        "time_vs_n.png"
+      ],
+      "files": {
+        "raw.csv": "22ccd56e4a1bc7e1c85eba7e5e9437e4646a0e97f74ecb80f1882a3a7737cd4b",
+        "summary.csv": "42f440c4c492605d7c638e673d2950438f24ec3dbad019534d17a5a55ca1f49f",
+        "env.json": "2d5ec3033a420dbd96f21e2879a5a8266a6b2d887e924a98078a8c7fe947df2c",
+        "figures/bandwidth_GBps_block_simd_B4096.png": "a7407bc3a0a1029949ca8417428a5c3a576f44acd4352cc18409fddc05a09424",
+        "figures/bandwidth_GBps_omp.png": "f0722e080c172e58557ef33424dccf83ba672e0634dda3fd7965f22f2c0352f0",
+        "figures/bandwidth_GBps_simd.png": "19a8fdbd145da3f387ada935ae50b8df93b8c98420e34c32203591963be71d9c",
+        "figures/efficiency_block_simd_B4096.png": "a4f387f5174f3cbaa3e89347a95c699a1fcf76e524434933ace3b7a5f0fe3ed7",
+        "figures/efficiency_omp.png": "930f3fa348a5a6778334f70aac5401f3a1874f19d4402a0df0de54798461bf2a",
+        "figures/efficiency_simd.png": "de7ed77379853718e56d8aa5b3da419e38272749826041e8c8e0c4e955bbfb85",
+        "figures/speedup_block_simd_B4096.png": "a851e9324673ccd55890709c374aa5ee656f15bec40d4d4803028d8972ca7e63",
+        "figures/speedup_omp.png": "d89a124e88bfccd9d922e8f4550eccb4864013d0e2234655e4497e78a974c04a",
+        "figures/speedup_simd.png": "8a1fc1659950579ffcb69a572cb9e07cd79cf92e6f8fe1f54d74e46064d1d637",
+        "figures/time_vs_n.png": "06badeb68bc91dd5849fe3755897c45fa275411f186ae82aee8181d2b5947e56"
+      },
+      "source_clean": true
+    },
+    "bai2": {
+      "tag": "v1.0",
+      "sha": "9c67da455f6444b19fccb49beb664cb3b803e25d",
+      "input": {
+        "path": "bai2-huffman/data/sample/random_256KiB.bin",
+        "kind": "random",
+        "size_bytes": 262144,
+        "seed": 1,
+        "sha256": "2b7e4e01e031d00e4fb2aae938f71d9d3cad4817cd20b87a52dbd81275791ab5",
+        "sample": true,
+        "repeated_seed_sha256_matches": true
+      },
+      "test": {
+        "status": "PASS",
+        "log": "build/tv3/day4-smoke-h1dg39iu/bai2/test.log",
+        "sha256": "c574c699abdc710f33f366c58ae0dbcbb6356be2550575c4f9175c238b00fd3e",
+        "finished_at": "2026-12-19T19:57:21+07:00"
+      },
+      "raw_rows": 30,
+      "summary_rows": 6,
+      "verified_decompressions": 15,
+      "figures": [
+        "compression_ratio.png",
+        "efficiency_random_compress.png",
+        "efficiency_random_decompress.png",
+        "speedup_random_compress.png",
+        "speedup_random_decompress.png",
+        "throughput_random_compress.png",
+        "throughput_random_decompress.png"
+      ],
+      "files": {
+        "raw.csv": "faf5f9004e45a1268ac579d38d9ef5b0f3fef2d20edcbc48459d6bf649e55f52",
+        "summary.csv": "6d6e2a573447786c611e8ea26f841717d8b5141618ac54777e0839f4a5c7bfa6",
+        "env.json": "c0c2aa28a315ab2a8d78a225372dd141df636c89bbfcb334fede1e7a7f4bb6ae",
+        "figures/compression_ratio.png": "a7c6a955c621b6a8d2fd05b02aac507ff6ca96ed2762bc6ed007a38e62378348",
+        "figures/efficiency_random_compress.png": "a4809f2e707a1ecce53332236a41ccb07d696254e7590ea021cc74dd3645eec7",
+        "figures/efficiency_random_decompress.png": "207bd9ddef68c29af29ace9de8a92c9c1ea21c8bed76ee21f3f73198eb8088e4",
+        "figures/speedup_random_compress.png": "0439c2e43e9a4c63fb35e8f0a34ec4f5415a62deda2610c919a30d3081d63fce",
+        "figures/speedup_random_decompress.png": "292e94d3aa68c22972b1900e18a068543f00cb5013fcbaf94f2f18422202e068",
+        "figures/throughput_random_compress.png": "f409ae75ea8739246ad427360c4430a446e1c3b17966e642ba47541c43bd7a42",
+        "figures/throughput_random_decompress.png": "f5b9ba935cdc25b86c1bc4fd9ad51bf81a6caaaca40789adfe0d8d4ddce51ee6"
+      },
+      "source_clean": true
+    }
+  }
+}
