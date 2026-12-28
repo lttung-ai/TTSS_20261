@@ -153,15 +153,6 @@
 - Kiểm chứng: Build sạch GCC 14.2 và OpenMP 4.5 với `-Werror` đạt 4/4 CTest và 203/203 ca CLI có file 600 MiB. Chạy thêm 15 lượt kiểm file hỏng, đọc offset thật vượt 32 bit, kiểm thử xuất CSV/JSON và xác nhận script chặn tag phát hành sai. Đối chiếu log TSan/ASan T2-08 trên cùng SHA. [Log kiểm tra](https://github.com/lttung-ai/TTSS_20261/blob/9f2cfc50c947f05cdad22a3c5c102c8d3f438d64/bai2-huffman/logs/t2_10_preflight.log).
 - Tham chiếu: [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40) · [Commit được kiểm tra](https://github.com/lttung-ai/TTSS_20261/commit/e4bd8d3437bd1f9122898cbf8e0dcd03bbc6dcad) · [Nhật ký gốc và commit 9f2cfc5](https://github.com/lttung-ai/TTSS_20261/commit/9f2cfc50c947f05cdad22a3c5c102c8d3f438d64).
 
-### Review PR #74 — Kiểm thử và pilot của TV3
-
-- Thời gian: 17/12/2026 (UTC+7)
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: TV2 rà phần kiểm thử sanitizer, pilot Huffman và minh chứng Q16 của TV3 tại `4d8f68f`.
-- Phần đã sử dụng: Review chỉ ra hai vấn đề ở điều kiện báo lỗi Q13 và cách truyền lỗi sanitizer ra runner.
-- Kiểm chứng: Chạy 13/13 unit test, đối chiếu SHA-256 của 116 tệp và tính lại 48 nhóm từ 240 dòng pilot. Chạy lại Q16 600 MiB trên Windows Release tại `v0.2`, cấu hình `par dynamic` 8 luồng. Hash tệp và offset cuối khớp minh chứng của PR. Đối chiếu sanitizer ARM64 qua log đã công bố.
-- Tham chiếu: [Review đã gửi trên GitHub](https://github.com/lttung-ai/TTSS_20261/pull/74#pullrequestreview-6376873386).
-
 ### T2-16
 
 - Thời gian: 17/12/2026
@@ -209,15 +200,6 @@
 - Phần đã sử dụng: Cập nhật [H09](bai2-huffman/docs/06_handoff_h09.md) từ xác nhận của TV3. Hợp nhất nhật ký kiểm thử của TV2 với các mục trên `main`.
 - Kiểm chứng: Đối chiếu manifest của TV3 với manifest PR #105 và xác minh SHA-256 của cả ba log. Hồ sơ benchmark chính thức ghi `PASS` trên cùng SHA phát hành và có 12 tệp.
 - Tham chiếu: [PR #105](https://github.com/lttung-ai/TTSS_20261/pull/105) · [Xác nhận bàn giao ở PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) · [Issue #40](https://github.com/lttung-ai/TTSS_20261/issues/40).
-
-### Review PR #76 — Ứng viên và quy trình benchmark của TV3
-
-- Thời gian: 18/12/2026 (UTC+7)
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: TV2 đối chiếu ứng viên PR #75, pilot, khảo sát thử và điều kiện chạy benchmark chính thức của TV3 tại `19ec261`.
-- Phần đã sử dụng: Gửi review yêu cầu thay đổi về xác minh nội dung log nghiệm thu, ràng buộc checkpoint với môi trường OpenMP và kiểm đầu vào trước khảo sát chính thức.
-- Kiểm chứng: Đối chiếu 142 mã băm và log H09, Release, ASan, TSan với PR #75. Tính lại 60 lượt pilot và 320 lượt khảo sát thử, kiểm 190 lượt giải nén có cờ xác minh. Chạy đạt 23/23 unit test Python trên Windows với mô-đun thay thế cho khóa Linux ở các test thuần. Các số đo lấy từ hồ sơ Mac/Docker của TV3.
-- Tham chiếu: [Review đã gửi trên GitHub](https://github.com/lttung-ai/TTSS_20261/pull/76#pullrequestreview-6396343975) · [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75).
 
 ### T2-12 — Phân tích hiệu năng Huffman
 
@@ -398,17 +380,6 @@ Các mục dưới đây giữ nguyên nội dung khai báo do TV2 tự ghi tron
 - Issue liên quan: #38.
 
 [Ghi chép do TV2 tự commit](https://github.com/lttung-ai/TTSS_20261/commit/9d9f8ae170eabe9710d7310065d1b74bfa168d6b)
-
-### Review T1-17 — TV2, 13/12/2026
-
-- Thời gian: 13/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: TV2 review PR #72 của TV1.
-- Phần đã sử dụng: Bổ sung test hồi quy sát biên chunk và ghi [kết quả review tương thích](bai2-huffman/tests/README.md#t1-17--review-tương-thích-pr-72).
-- Kiểm chứng: Ghép đúng bảng tra của commit `c47392e` với mã TV2. Release đạt 4/4 CTest, 11/11 ca bảng tra và 201/201 ca CLI. Test giải nén dùng cả hai lịch OpenMP và đạt khi chạy với AddressSanitizer. Đối chiếu lại đường giải nén tuần tự và điều kiện đọc ở biên chunk trong mã.
-- Issue liên quan: #30.
-
-[Ghi chép do TV2 tự commit](https://github.com/lttung-ai/TTSS_20261/commit/8f233fecc71c6ca0dca99d8575bc125a0f13185d)
 
 ### T2-14 — TV2, 13/12/2026
 
