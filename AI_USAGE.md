@@ -143,15 +143,6 @@
 - Kiểm chứng: Đối chiếu SHA-256 của hai CSV với hồ sơ TV3, tính lại thống kê từ 60 lượt chạy, kiểm tra các vùng đo trong mã nguồn đúng SHA và ghi rõ phần chờ benchmark v1.0.
 - Tham chiếu: [Issue #42](https://github.com/lttung-ai/TTSS_20261/issues/42) · [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76).
 
-### T2-13
-
-- Thời gian: 13/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: T2-13 (TV2)
-- Phần đã sử dụng: Soạn [slide Huffman song song](bai2-huffman/deliverables/slides/03_parallel_T2-13.pptx) về cách triển khai OpenMP và kết quả kiểm thử `v0.2`, dựa trên báo cáo T2-11 và log bàn giao H05.
-- Kiểm chứng: Đối chiếu ví dụ `pad`, dung lượng bộ nhớ phụ và số ca đạt với mã và log. Rà bản render của từng slide, bảng có thể chỉnh sửa và nguồn trong ghi chú thuyết trình.
-- Issue liên quan: #43.
-
 ### T2-10 — Chuẩn bị H09
 
 - Thời gian: 14/12/2026
@@ -237,24 +228,6 @@
 - Kiểm chứng: Đối chiếu SHA-256 của hai CSV với hồ sơ TV3, tính lại thống kê từ 60 lượt chạy, kiểm tra các vùng đo trong mã nguồn đúng SHA và ghi rõ phần chờ benchmark v1.0.
 - Tham chiếu: [Issue #42](https://github.com/lttung-ai/TTSS_20261/issues/42) · [PR #76](https://github.com/lttung-ai/TTSS_20261/pull/76) · [Nhật ký gốc và commit 58fb236](https://github.com/lttung-ai/TTSS_20261/commit/58fb2369b9d2c043dd6e4ddc670e0f4098179f30).
 
-### T2-15 — Rà soát trên ứng viên Huffman
-
-- Thời gian: 18/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: Cập nhật câu hỏi tổng duyệt T2-15 của TV2 và đánh giá lại các ví dụ trên bản dựng Release mới.
-- Phần đã sử dụng: Cập nhật câu hỏi về bộ đệm bit, cách giải thích speedup và hai ca kiểm đầu vào sai định dạng. [Tài liệu T2-15](https://github.com/lttung-ai/TTSS_20261/blob/ed45c0284e041730674c96c4125f412671a81610/bai2-huffman/deliverables/T2-15_tong_duyet.md).
-- Kiểm chứng: Dựng lại `bai1-v1.0` và ứng viên Huffman `fee1c9e`. Bài 1 đạt 1.241 kiểm thử đơn vị và 64/64 ca CLI. Bài 2 đạt 7/7 CTest, 56/56 ca đối chiếu nén–giải nén và 15/15 lượt theo năm dạng Q13. Tái lập hai ca bổ sung mà `seq` chấp nhận còn `par` từ chối.
-- Tham chiếu: [Issue #45](https://github.com/lttung-ai/TTSS_20261/issues/45) · [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75) · [Nhật ký gốc và commit ed45c02](https://github.com/lttung-ai/TTSS_20261/commit/ed45c0284e041730674c96c4125f412671a81610).
-
-### T2-11 — Cập nhật báo cáo theo ứng viên Huffman
-
-- Thời gian: 18/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: T2-11 (TV2). Cập nhật mô tả bộ đệm bit, ranh giới chunk, đồng bộ và bộ nhớ phụ theo ứng viên ở PR #75.
-- Phần đã sử dụng: [Báo cáo cài đặt song song](https://github.com/lttung-ai/TTSS_20261/blob/d18eaf30a896ba3acfee9c0204fcf0d09a73ecf8/bai2-huffman/deliverables/report/03_parallel.md), có liên kết mã theo SHA, kết quả kiểm thử ứng viên và hai ca cần TV1 rà soát từ T2-15.
-- Kiểm chứng: So báo cáo với mã tại SHA đã kiểm, đối chiếu H09 và log Release/ASan/TSan, chạy lại CTest và ví dụ BAACA trên bản dựng ứng viên, kiểm đường dẫn Git và diff.
-- Tham chiếu: [Issue #41](https://github.com/lttung-ai/TTSS_20261/issues/41) · [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75) · [Commit rà soát T2-15](https://github.com/lttung-ai/TTSS_20261/commit/ed45c0284e041730674c96c4125f412671a81610) · [Nhật ký gốc và commit d18eaf3](https://github.com/lttung-ai/TTSS_20261/commit/d18eaf30a896ba3acfee9c0204fcf0d09a73ecf8).
-
 ### T2-14 — Gom nhật ký cập nhật của TV2
 
 - Thời gian: 18/12/2026
@@ -263,15 +236,6 @@
 - Phần đã sử dụng: Bổ sung kiểm tra H09 trước phát hành, tối ưu T2-16, tích hợp ứng viên T2-10, hai lượt review PR #74 và #76, phân tích T2-12, rà soát lại T2-15 và cập nhật T2-11. Các mục có liên kết tới commit, báo cáo hoặc review gốc.
 - Kiểm chứng: So các mục với nhật ký nhánh gốc và review trên GitHub, kiểm đường dẫn theo SHA và rà trùng tiêu đề. Phần rà soát của TV3 chờ xác nhận ở issue T2-14.
 - Tham chiếu: [Bản rà soát ngày 13/12](https://github.com/lttung-ai/TTSS_20261/commit/2639252f6478f7b9becab972ff87712abf076f43) · [Báo cáo T2-11 cập nhật](https://github.com/lttung-ai/TTSS_20261/commit/d18eaf30a896ba3acfee9c0204fcf0d09a73ecf8) · [Issue #44](https://github.com/lttung-ai/TTSS_20261/issues/44).
-
-### T2-15 — Rà soát trên ứng viên Huffman
-
-- Thời gian: 18/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: Cập nhật câu hỏi tổng duyệt T2-15 của TV2 và đánh giá lại các ví dụ trên bản dựng Release mới.
-- Phần đã sử dụng: Cập nhật câu hỏi về bộ đệm bit, cách giải thích speedup và hai ca kiểm đầu vào sai định dạng. [Tài liệu T2-15](bai2-huffman/deliverables/T2-15_tong_duyet.md).
-- Kiểm chứng: Dựng lại `bai1-v1.0` và ứng viên Huffman `fee1c9e`. Bài 1 đạt 1.241 kiểm thử đơn vị và 64/64 ca CLI. Bài 2 đạt 7/7 CTest, 56/56 ca đối chiếu nén–giải nén và 15/15 lượt theo năm dạng Q13. Tái lập hai ca bổ sung mà `seq` chấp nhận còn `par` từ chối.
-- Tham chiếu: [Issue #45](https://github.com/lttung-ai/TTSS_20261/issues/45) · [PR #75](https://github.com/lttung-ai/TTSS_20261/pull/75).
 
 ### T2-16
 
@@ -329,25 +293,6 @@
 - Kiểm chứng: Build CMake trên Windows với GCC 14.2 và OpenMP 4.5. Đạt 1211 kiểm thử đơn vị, 64 cấu hình dữ liệu mẫu và 16 cấu hình dữ liệu sinh từ CLI. Kiểm thêm file cũ có BOM, file rỗng, input sai và block lớn hơn chiều dài vector. Cần xác nhận build trên Linux.
 - Commit liên quan: `feat(bai1/omp): chuyển mã tích vô hướng P1-01`.
 
-### P1-04
-
-- Thời gian: 07/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: P1-04 (TV2)
-- Tóm tắt yêu cầu: Rà soát ba biến thể OpenMP, kiểm các trường hợp biên rồi push kết quả.
-- Phần đã sử dụng: Điều chỉnh `block_simd` để chỉ tạo nhóm đa luồng khi có từ hai block. Bổ sung ca kiểm tra phần đuôi và trường hợp số luồng lớn hơn số phần tử. Ghi đề xuất về biến thể tùy chọn `comp` để TV1 duyệt.
-- Kiểm chứng: Build CMake trên Windows với GCC 14.2, OpenMP 4.5 và `-Werror`. Đạt 1241/1241 kiểm thử đơn vị ở mỗi lượt với `OMP_THREAD_LIMIT=16` và `3`. Cả 64 cấu hình CLI đạt `--verify` và khớp đáp án mẫu trong dung sai quy định.
-- Issue liên quan: #4.
-
-### P1-05
-
-- Thời gian: 07/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: P1-05 (TV2)
-- Phần đã sử dụng: Cho `block_simd` đọc lịch từ OpenMP, giữ mặc định CLI là `static` và đổi đồng hồ đo để xử lý các lần chạy ngắn trên Windows. Codex chạy script của repo và đối chiếu các CSV.
-- Kiểm chứng: CMake Release với GCC 14.2/OpenMP và `-Werror`. CSV cuối gồm 72 cấu hình, 1080 mẫu thực đo và tất cả tiến trình đều qua `--verify`. Tính lại median từ CSV thô để đối chiếu với CSV tóm tắt.
-- Issue liên quan: #5.
-
 ### P1-07
 
 - Thời gian: 07/12/2026
@@ -357,15 +302,6 @@
 - Phần đã sử dụng: Chuẩn bị máy ảo Debian, chạy TSan và Archer trên bản mã `a7a0d52`, rà soát log ASan đã tạo trên Windows và ghi cách tái lập.
 - Kiểm chứng: Với từng lịch `static` và `dynamic,1`, cả TSan và ASan đều đạt 1.241 kiểm thử đơn vị và 64 cấu hình CLI. TSan chạy với Clang 16.0.6 và Archer trên Debian 12. Kết quả và giới hạn của mỗi lượt được ghi trong [ghi chú P1-07](bai1-dot-product/docs/06_sanitizer_checks.md).
 - Issue liên quan: #7.
-
-### P1-10
-
-- Thời gian: 08/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: P1-10 (TV2)
-- Phần đã sử dụng: Chuẩn bị mốc `bai1-v1.0`, chạy lại bộ test Bài 1 trên commit được chọn và ghi hướng dẫn bàn giao cho TV3.
-- Kiểm chứng: Đối chiếu SHA của commit và SHA-256 của gói mã. Chạy Release, ASan + UBSan, TSan + Archer trên Debian 12 với cả hai lịch OpenMP. Sáu lượt đạt 1.241/1.241 test đơn vị và 64/64 cấu hình CLI mỗi lượt. Ghi kết quả và điều kiện build trong [tài liệu môi trường Bài 1](bai1-dot-product/docs/03_environment.md#mốc-bàn-giao-p1-10).
-- Issue liên quan: #10.
 
 ### 15 — TV3 cập nhật slide bằng số liệu Huffman v1.0
 - Ngày 20/12/2026. Trần Thanh Tùng dùng OpenAI Codex để hoàn thiện slide thực nghiệm sau khi có số đo chính thức và cập nhật các liên kết bàn giao.
@@ -463,28 +399,6 @@ Các mục dưới đây giữ nguyên nội dung khai báo do TV2 tự ghi tron
 
 [Ghi chép do TV2 tự commit](https://github.com/lttung-ai/TTSS_20261/commit/9d9f8ae170eabe9710d7310065d1b74bfa168d6b)
 
-### T2-09 — TV2, 11/12/2026
-
-- Thời gian: 11/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: T2-09 (TV2)
-- Phần đã sử dụng: Đối chiếu Q01–Q12, xác minh kết quả trên commit sẽ gắn tag `v0.2` và soạn [bàn giao H05](bai2-huffman/docs/05_handoff_h05.md).
-- Kiểm chứng: Chạy lại 4 bài CTest và 201 ca CLI trên bản clone sạch. Xác minh offset và thêm 40 lượt nén lặp theo số luồng và lịch OpenMP. Đối chiếu SHA trong log TSan/ASan và chạy thử kiểm tra tag của script benchmark.
-- Issue liên quan: #39.
-
-[Ghi chép do TV2 tự commit](https://github.com/lttung-ai/TTSS_20261/commit/dde7b3c17665c979c8662f8ea97c7f7e362a2ac6)
-
-### T2-11 — TV2, 11/12/2026
-
-- Thời gian: 11/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: T2-11 (TV2)
-- Phần đã sử dụng: Soạn [phần báo cáo cài đặt Huffman song song](bai2-huffman/deliverables/report/03_parallel.md) từ mã tại `v0.2`, đặc tả `HUFP` và các log đã có trong repo.
-- Kiểm chứng: Đối chiếu thứ tự pha, phạm vi ghi theo chunk, phép gộp OpenMP và cách cấp bộ nhớ với mã nguồn. Kiểm các liên kết trong báo cáo và so số liệu với log Release, TSan và ASan của cùng commit. Chạy lại 4 bài CTest và xác nhận ví dụ `pad` bằng lệnh nén, giải nén trên checkout `v0.2`.
-- Issue liên quan: #41.
-
-[Ghi chép do TV2 tự commit](https://github.com/lttung-ai/TTSS_20261/commit/d4815a550c66ce3115f1232dd8ad956964a8f742)
-
 ### Review T1-17 — TV2, 13/12/2026
 
 - Thời gian: 13/12/2026
@@ -507,17 +421,6 @@ Các mục dưới đây giữ nguyên nội dung khai báo do TV2 tự ghi tron
 - Tham chiếu: [Issue #44](https://github.com/lttung-ai/TTSS_20261/issues/44).
 
 [Ghi chép do TV2 tự commit](https://github.com/lttung-ai/TTSS_20261/commit/2639252f6478f7b9becab972ff87712abf076f43)
-
-### T2-15 — TV2, 13/12/2026
-
-- Thời gian: 13/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: T2-15 (TV2)
-- Phần đã sử dụng: Soạn [tài liệu hỏi đáp và biên bản tổng duyệt](bai2-huffman/deliverables/T2-15_tong_duyet.md) theo mã nguồn `bai1-v1.0` và `v0.2`. Biên bản ghi trạng thái chờ cho hai buổi hỏi đáp của nhóm.
-- Kiểm chứng: Bài 1 đạt 1.241 bài kiểm thử đơn vị và 64/64 ca CLI so với dữ liệu mẫu. Bài 2 đạt 4/4 CTest và 56/56 ca CLI đối chiếu nén tuần tự, nén song song và giải nén. Kiểm lại offset, bit đệm của `BAACA` và ba đường báo lỗi đầu vào hỏng.
-- Issue liên quan: #45.
-
-[Ghi chép do TV2 tự commit](https://github.com/lttung-ai/TTSS_20261/commit/e181051c82d453bbe3460da4dac6e4c8b498897b)
 
 ## TV3 — Đồng bộ và bàn giao, 20/12/2026
 
