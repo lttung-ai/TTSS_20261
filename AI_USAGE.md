@@ -392,18 +392,6 @@
 
 Các mục dưới đây giữ nguyên nội dung khai báo do TV2 tự ghi trong commit gốc. Tiêu đề có thêm ngày để đối chiếu với các phiên cập nhật sau.
 
-### T2-01 — TV2, 04/12/2026
-
-- Thời gian: 04/12/2026
-- Công cụ: OpenAI Codex
-- Nhiệm vụ: T2-01 (TV2)
-- Tóm tắt yêu cầu: Hoàn thiện ghi chú nghiên cứu OpenMP cho Huffman, tự rà soát rồi đẩy lên GitHub.
-- Phần đã sử dụng: Bản ghi chú về hai cách đếm tần suất, tổng tiền tố, byte biên và kế hoạch kiểm thử trong [03_parallel_notes.md](bai2-huffman/docs/03_parallel_notes.md).
-- Kiểm chứng trong phiên: Đối chiếu tài liệu OpenMP chính thức, đặc tả file nén và danh sách Q08/Q09/Q11/Q13. Kiểm lại offset và byte đầu ra của ví dụ `pad`/`pack` bằng Python. Điểm cần TV1 xác nhận về giới hạn offset ở chế độ `pad` được ghi trong tài liệu.
-- Commit liên quan: `docs(bai2/omp): hoàn thiện ghi chú T2-01`.
-
-[Ghi chép do TV2 tự commit](https://github.com/lttung-ai/TTSS_20261/commit/d0d5ba079ca3b305b2b66907c8626ea37db01412)
-
 ### T2-02 — TV2, 04/12/2026
 
 - Thời gian: 04/12/2026
